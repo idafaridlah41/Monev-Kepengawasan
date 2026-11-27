@@ -36,7 +36,8 @@
 
         /* Skala Perbesaran Tampilan Layar (Tidak memengaruhi Cetak PDF / Ekspor .docx) */
         @media screen {
-            #document-container.zoom-active {
+            #document-container.zoom-active,
+            #guide-container.zoom-active {
                 font-size: calc(1rem * var(--screen-zoom));
             }
             #document-container.zoom-active table.monev-table {
@@ -52,13 +53,15 @@
             #document-container.zoom-active select.preset-select {
                 font-size: calc(0.74rem * var(--screen-zoom));
             }
-            #document-container.zoom-active .text-xs {
+            #document-container.zoom-active .text-xs,
+            #guide-container.zoom-active .text-xs {
                 font-size: calc(0.75rem * var(--screen-zoom)) !important;
                 line-height: 1.45 !important;
             }
-            #document-container.zoom-active .text-sm {
+            #document-container.zoom-active .text-sm,
+            #guide-container.zoom-active .text-sm {
                 font-size: calc(0.875rem * var(--screen-zoom)) !important;
-                line-height: 1.45 !important;
+                line-height: 1.5 !important;
             }
             #document-container.zoom-active .text-\[11px\] {
                 font-size: calc(11px * var(--screen-zoom)) !important;
@@ -192,6 +195,12 @@
             color: #ffffff !important;
             border-color: #1e3a8a !important;
             box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+        }
+        .program-tab.guide-tab.active {
+            background-color: #047857 !important;
+            color: #ffffff !important;
+            border-color: #047857 !important;
+            box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25);
         }
 
         /* Pengaturan Cetak / Print PDF — Presisi 3 Halaman Portrait (Identik dengan .docx) */
@@ -396,7 +405,7 @@
         <div class="max-w-7xl mx-auto flex items-center gap-2">
             <i class="fa-solid fa-triangle-exclamation text-sm shrink-0"></i>
             <span>
-                <strong>Perhatian:</strong> Anda sedang membuka file ini dari penyimpanan lokal HP/Tablet (<code>content://</code>), sehingga browser memblokir tombol navigasi otomatis. Buka melalui tautan <strong>GitHub Pages</strong> atau <strong>Google Apps Script</strong> agar semua 7 tab menu &amp; penyimpanan Google Sheets aktif.
+                <strong>Perhatian:</strong> Anda sedang membuka file ini dari penyimpanan lokal HP/Tablet (<code>content://</code>), sehingga browser memblokir tombol navigasi otomatis. Buka melalui tautan web daring agar semua tab menu &amp; fitur unduh Word (.docx) aktif.
             </span>
         </div>
     </div>
@@ -419,11 +428,14 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Instrumen Monev Terpadu SMP</h1>
-                        <span id="db-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                        <span id="db-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                             GitHub ↔ Sheets Aktif
                         </span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <i class="fa-solid fa-check-circle mr-1"></i>Tersimpan Otomatis di Perangkat
+                        </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 truncate">Skor &amp; Catatan Bukti tersinkronisasi dua arah • Hasil Word (.docx) &amp; PDF presisi 3 halaman portrait</p>
+                    <p class="text-[11px] text-slate-500 truncate">Skor &amp; Catatan Bukti tersinkronisasi dua arah • Hasil Word (.docx) &amp; PDF presisi</p>
                 </div>
             </div>
 
@@ -451,18 +463,19 @@
                     </button>
                 </div>
 
-                <button type="button" id="btn-save-db" onclick="saveToGoogleSheets()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                <!-- Tombol Google Sheets (Disembunyikan untuk penggunaan publik/umum; muncul otomatis jika URL memiliki ?admin=1) -->
+                <button type="button" id="btn-save-db" onclick="saveToGoogleSheets()" class="sheets-admin-only hidden px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <span>Simpan Sheets</span>
                 </button>
 
-                <button type="button" onclick="openHistoryModal()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1">
+                <button type="button" onclick="openHistoryModal()" class="sheets-admin-only hidden px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1">
                     <i class="fa-solid fa-database"></i>
                     <span class="hidden sm:inline">Riwayat</span>
                 </button>
 
                 <!-- Pemilih Mode Output Cetak / Unduh (Lengkap vs Partisi Perencanaan & Pelaksanaan) -->
-                <div class="inline-flex items-center rounded-lg border border-blue-200 bg-blue-50/80 px-2 py-1 text-[11px] font-semibold text-blue-950" title="Pilih cakupan dokumen saat Unduh Word (.docx) atau Cetak/PDF">
+                <div id="export-scope-wrapper" class="inline-flex items-center rounded-lg border border-blue-200 bg-blue-50/80 px-2 py-1 text-[11px] font-semibold text-blue-950" title="Pilih cakupan dokumen saat Unduh Word (.docx) atau Cetak/PDF">
                     <i class="fa-solid fa-layer-group text-blue-700 mr-1.5"></i>
                     <select id="export-scope-select" onchange="onExportScopeChange()" class="bg-transparent font-semibold text-blue-950 focus:outline-none cursor-pointer">
                         <option value="all">Output: Lengkap (Aspek 1–4)</option>
@@ -480,40 +493,43 @@
                     <span class="hidden md:inline">Cetak / PDF</span>
                 </button>
 
-                <button type="button" onclick="openResetModal()" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium transition" title="Kosongkan formulir aktif">
+                <button type="button" id="btn-reset-form" onclick="openResetModal()" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium transition" title="Kosongkan formulir aktif">
                     <i class="fa-solid fa-rotate-left"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Baris 2: Menu Navigasi 7 Jenis Instrumen Monev -->
+        <!-- Baris 2: Menu Navigasi Sistematis (1. Panduan Singkat + 2–8 Instrumen Monev) -->
         <div class="bg-slate-50 border-t border-slate-200 relative z-30">
             <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="program-tabs-container" role="tablist">
+                <button type="button" role="tab" onclick="window.showGuideTab()" data-prog="PANDUAN" class="program-tab guide-tab px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs font-semibold hover:bg-emerald-100">
+                    <i class="fa-solid fa-book-open mr-1"></i>1. Panduan Singkat
+                </button>
                 <button type="button" role="tab" onclick="window.switchProgram('ASAS', true)" data-prog="ASAS" class="program-tab active px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
-                    1. ASAS
+                    2. ASAS
                 </button>
                 <button type="button" role="tab" onclick="window.switchProgram('ASAT', true)" data-prog="ASAT" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    2. ASAT
+                    3. ASAT
                 </button>
                 <button type="button" role="tab" onclick="window.switchProgram('ASAJ', true)" data-prog="ASAJ" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    3. ASAJ (Kelas IX)
+                    4. ASAJ (Kelas IX)
                 </button>
                 <button type="button" role="tab" onclick="window.switchProgram('TKA', true)" data-prog="TKA" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    4. Monev TKA
+                    5. Monev TKA
                 </button>
                 <button type="button" role="tab" onclick="window.switchProgram('SPMB', true)" data-prog="SPMB" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    5. PPDB / SPMB
+                    6. PPDB / SPMB
                 </button>
                 <button type="button" role="tab" onclick="window.switchProgram('MPLS', true)" data-prog="MPLS" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    6. MPLS Ramah
+                    7. MPLS Ramah
                 </button>
                 <button type="button" role="tab" onclick="window.switchProgram('SUPERVISI', true)" data-prog="SUPERVISI" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    7. Supervisi Pembelajaran
+                    8. Supervisi Pembelajaran
                 </button>
             </div>
         </div>
 
-        <!-- Baris 3: Info Nama File Unduhan Otomatis (.docx & .pdf) & Pengaturan Koneksi -->
+        <!-- Baris 3: Info Nama File Unduhan Otomatis (.docx & .pdf) -->
         <div class="bg-blue-50/90 border-t border-blue-100 px-3 sm:px-5 py-1.5">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-blue-950">
                 <div class="flex items-center gap-1.5 min-w-0 max-w-full">
@@ -523,7 +539,7 @@
                         Instrumen_Monev_ASAS_SMP_Ida_Faridlah_MAg.docx
                     </code>
                 </div>
-                <div class="flex items-center gap-3 shrink-0">
+                <div class="sheets-admin-only hidden flex items-center gap-3 shrink-0">
                     <span class="text-slate-600">ID: <strong id="current-session-id" class="font-mono text-blue-900">Baru</strong></span>
                     <button type="button" onclick="openApiConfigModal()" class="text-blue-700 hover:underline font-semibold">
                         <i class="fa-solid fa-link mr-1"></i>Atur URL Sheets
@@ -535,6 +551,110 @@
 
     <!-- Area Utama Dokumen -->
     <main class="px-2 sm:px-6 pt-5">
+        <!-- Wadah Khusus Tab 1: Panduan Singkat Penggunaan Aplikasi -->
+        <div id="guide-container" class="hidden paper-sheet paper-portrait p-5 sm:p-10 rounded-xl border border-emerald-200/90">
+            <div class="border-b-2 border-emerald-800 pb-4 mb-6 flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 mb-1.5">
+                        Petunjuk Praktis Pengguna
+                    </span>
+                    <h2 class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+                        PANDUAN SINGKAT PENGGUNAAN APLIKASI
+                    </h2>
+                    <p class="text-xs sm:text-sm font-semibold text-emerald-900 mt-0.5">
+                        Instrumen Monitoring dan Evaluasi (Monev) Terpadu Jenjang SMP • Dinas Pendidikan Kabupaten Garut
+                    </p>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <button type="button" onclick="downloadGuideDocx()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                        <i class="fa-solid fa-file-word"></i>
+                        <span>Unduh Panduan (.docx)</span>
+                    </button>
+                    <button type="button" onclick="window.switchProgram(activeProgramKey || 'ASAS', false)" class="px-3 py-2 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>Mulai Isi Instrumen</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-5 text-sm text-slate-800 leading-relaxed">
+                <!-- Langkah 1 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">1</span>
+                        Membuka Aplikasi &amp; Mengatur Tampilan Layar
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                        <li><strong>Buka Tautan Web:</strong> Akses aplikasi melalui browser (Chrome/Edge/Safari) lewat tautan web aplikasi yang dibagikan (<em>hindari membuka file langsung dari folder unduhan HP agar seluruh menu dan tombol unduh aktif</em>).</li>
+                        <li><strong>Atur Besar Tulisan di Layar:</strong> Gunakan tombol <code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900">A-</code> dan <code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900">A+</code> di pojok kiri atas untuk memperbesar tulisan layar hingga <strong>140%</strong> agar nyaman dibaca (tidak mengubah ukuran cetak PDF/Word).</li>
+                        <li><strong>Simpan Otomatis di Perangkat:</strong> Seluruh ketikan dan pilihan skor otomatis tersimpan di perangkat Anda sehingga aman saat berpindah antar menu.</li>
+                    </ul>
+                </div>
+
+                <!-- Langkah 2 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">2</span>
+                        Memilih Menu &amp; Mengisi Identitas Sekolah dan Pengawas
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                        <li><strong>Pilih Menu Instrumen:</strong> Klik salah satu dari <strong>7 tab instrumen</strong> di bagian atas (<code>2. ASAS</code>, <code>3. ASAT</code>, <code>4. ASAJ</code>, <code>5. Monev TKA</code>, <code>6. PPDB/SPMB</code>, <code>7. MPLS Ramah</code>, atau <code>8. Supervisi Pembelajaran</code>).</li>
+                        <li><strong>Isi Identitas Sekolah &amp; Pengawas (Bagian A):</strong>
+                            <ul class="list-circle pl-5 mt-1 space-y-1">
+                                <li>Ketik <strong>Nama Sekolah, NPSN, Kecamatan, Alamat, Nama &amp; NIP Kepala Sekolah</strong>, serta <strong>Jumlah Murid Kelas VII, VIII, dan IX</strong> (total murid otomatis terhitung).</li>
+                                <li>Sesuaikan <strong>Nama Pengawas Sekolah, NIP Pengawas, serta Jabatan/Instansi</strong> sesuai identitas Anda.</li>
+                                <li><strong>Otomatis Berlaku Semua Menu:</strong> Data identitas sekolah dan pengawas di atas otomatis tersalin ke seluruh 7 menu instrumen, kolom tanda tangan, dan penamaan file unduhan.</li>
+                                <li>Isi kolom khusus kegiatan (<em>Nama Koordinator/Guru, Jumlah Mapel/Objek, Tanggal Pelaksanaan, dan Tanggal Monev</em>).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Langkah 3 -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">3</span>
+                        Mengisi Skor &amp; Catatan Bukti (Aspek 1 – 4)
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                        <li><strong>Skor &rarr; Catatan Otomatis:</strong> Pilih skor <strong>4</strong>, <strong>3</strong>, <strong>2</strong>, <strong>1</strong>, atau <strong>NA</strong> pada kolom <em>Skor (1–4)</em>. Kolom <em>Catatan Bukti</em> di sebelahnya otomatis terisi kalimat yang sesuai (tetap bisa diedit manual).</li>
+                        <li><strong>Catatan &rarr; Skor Otomatis:</strong> Atau pilih kalimat pada dropdown <span class="text-blue-800 font-medium">✨ Pilih kalimat bukti (otomatis set skor)...</span>, maka angka <em>Skor</em> di sebelahnya otomatis menyesuaikan.</li>
+                        <li><strong>Isi Cepat:</strong> Klik tombol <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-900 rounded font-semibold text-xs">Isi Semua Skor 4</span> di pojok kanan atas judul aspek untuk mengisi cepat semua baris, lalu sesuaikan baris yang berbeda.</li>
+                        <li><strong>Rekap Otomatis &amp; RTL:</strong> Bagian <strong>C (Rekapitulasi)</strong> menghitung total skor, persentase, dan predikat secara otomatis. Pada <strong>Bagian D–F</strong>, pilih rekomendasi dari dropdown atau ketik langsung catatan pengawas.</li>
+                    </ul>
+                </div>
+
+                <!-- Langkah 4 -->
+                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <h3 class="text-sm sm:text-base font-bold text-emerald-950 mb-2 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center shrink-0">4</span>
+                        Memilih Mode Output &amp; Mengunduh Dokumen (.docx / .pdf)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mb-2">
+                        Sebelum mengunduh atau mencetak, pilih cakupan dokumen pada dropdown <code class="px-1.5 py-0.5 bg-white border border-blue-200 rounded font-semibold text-blue-950">Output:</code> di toolbar atas:
+                    </p>
+                    <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 mb-3">
+                        <li><strong>Output: Lengkap (Aspek 1–4)</strong> &rarr; Menghasilkan <strong>3 halaman portrait presisi</strong> (Identitas, seluruh Aspek 1–4, Rekapitulasi, Temuan, RTL &amp; Pengesahan).</li>
+                        <li><strong>Output: Perencanaan &amp; Pelaksanaan (Aspek 1 &amp; 3)</strong> &rarr; Menghasilkan <strong>2 halaman portrait presisi</strong> khusus memonitor persiapan &amp; pelaksanaan (Identitas, Aspek 1, Aspek 3, Rekapitulasi Aspek 1 &amp; 3, serta Pengesahan).</li>
+                    </ol>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-emerald-200 text-xs">
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                            <div class="font-bold text-blue-800 mb-0.5"><i class="fa-solid fa-file-word mr-1"></i>Unduh Word (.docx)</div>
+                            <p class="text-slate-600">Klik tombol biru untuk mengunduh file Word asli siap edit dengan tata letak presisi.</p>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                            <div class="font-bold text-slate-900 mb-0.5"><i class="fa-solid fa-file-pdf mr-1"></i>Cetak / PDF</div>
+                            <p class="text-slate-600">Klik tombol hitam &rarr; pilih kertas <strong>A4 Portrait</strong> &rarr; Simpan sebagai PDF.</p>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                            <div class="font-bold text-rose-700 mb-0.5"><i class="fa-solid fa-rotate-left mr-1"></i>Reset Sekolah Baru</div>
+                            <p class="text-slate-600">Klik ikon putar ulang di pojok kanan atas untuk mengosongkan isian saat berpindah sekolah binaan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div id="document-container" class="paper-sheet paper-portrait p-4 sm:p-9 rounded-xl border border-slate-200/80">
             
             <!-- Kop Resmi Dinas Pendidikan Kabupaten Garut -->
@@ -1521,10 +1641,13 @@
 
         // State Aplikasi
         let activeProgramKey = "ASAS";
+        let isGuideTabOpen = false;
         let currentOrientation = "portrait";
         let currentExportScope = "all"; // 'all' (Lengkap Aspek 1-4) atau 'plan_exec' (Partisi Aspek 1 & 3)
         let currentRecordId = "";
         let currentZoomPercent = 100;
+        const SHARED_IDENTITY_KEY = "monev_shared_identity_v1";
+        const LOCAL_DRAFT_PREFIX = "monev_draft_prog_v2_";
         const ZOOM_STORAGE_KEY = "monev_screen_zoom_pct";
         const EXPORT_SCOPE_STORAGE_KEY = "monev_export_scope_v1";
         const GAS_URL_STORAGE_KEY = "monev_gas_webapp_url";
@@ -1596,16 +1719,17 @@
         // Pengaturan Perbesaran Tampilan Teks di Layar (90% - 140%, khusus layar)
         function applyScreenZoom(pct, savePref = true) {
             currentZoomPercent = Math.min(140, Math.max(90, pct));
-            const container = document.getElementById("document-container");
             const label = document.getElementById("zoom-level-label");
-            if (container) {
-                container.style.setProperty("--screen-zoom", (currentZoomPercent / 100).toFixed(2));
+            ["document-container", "guide-container"].forEach(cid => {
+                const el = document.getElementById(cid);
+                if (!el) return;
+                el.style.setProperty("--screen-zoom", (currentZoomPercent / 100).toFixed(2));
                 if (currentZoomPercent !== 100) {
-                    container.classList.add("zoom-active");
+                    el.classList.add("zoom-active");
                 } else {
-                    container.classList.remove("zoom-active");
+                    el.classList.remove("zoom-active");
                 }
-            }
+            });
             if (label) {
                 label.textContent = `${currentZoomPercent}%`;
             }
@@ -1624,14 +1748,123 @@
             showToast("Ukuran tampilan tulisan dikembalikan ke 100%.");
         };
 
+        // Membuka Tab 1: Panduan Singkat Penggunaan Aplikasi
+        window.showGuideTab = function() {
+            if (!isGuideTabOpen && activeProgramKey) {
+                saveLocalDraftForProgram(activeProgramKey);
+            }
+            isGuideTabOpen = true;
+
+            document.querySelectorAll("#program-tabs-container .program-tab").forEach(btn => {
+                const isMatch = btn.dataset.prog === "PANDUAN";
+                btn.classList.toggle("active", isMatch);
+                btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+                if (isMatch && typeof btn.scrollIntoView === "function") {
+                    btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                }
+            });
+
+            document.getElementById("document-container").classList.add("hidden");
+            document.getElementById("guide-container").classList.remove("hidden");
+
+            const previewEl = document.getElementById("filename-preview");
+            if (previewEl) {
+                previewEl.textContent = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP.docx";
+            }
+            document.title = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP";
+        };
+
+        // Unduh Panduan Singkat Penggunaan Aplikasi sebagai File Word (.docx)
+        window.downloadGuideDocx = async function() {
+            if (typeof window.docx === "undefined") {
+                showToast("Pustaka pembuat Word sedang dimuat. Silakan coba sesaat lagi.", true);
+                return;
+            }
+            try {
+                const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
+                const makeBullet = (boldPrefix, text) => new Paragraph({
+                    bullet: { level: 0 },
+                    spacing: { before: 20, after: 40, line: 260 },
+                    children: [
+                        new TextRun({ text: boldPrefix, bold: true, size: 21, font: "Calibri", color: "0F172A" }),
+                        new TextRun({ text: text, size: 21, font: "Calibri", color: "1E293B" })
+                    ]
+                });
+                const makeSecTitle = (text) => new Paragraph({
+                    heading: HeadingLevel.HEADING_2,
+                    spacing: { before: 160, after: 60 },
+                    children: [new TextRun({ text, bold: true, size: 24, font: "Calibri", color: "1E3A8A" })]
+                });
+
+                const doc = new Document({
+                    creator: "Dinas Pendidikan Kabupaten Garut",
+                    title: "Panduan Singkat Penggunaan Aplikasi Monev Terpadu SMP",
+                    sections: [{
+                        properties: {
+                            page: {
+                                size: { width: 11906, height: 16838 },
+                                margin: { top: 850, bottom: 850, left: 950, right: 950 }
+                            }
+                        },
+                        children: [
+                            new Paragraph({
+                                alignment: AlignmentType.CENTER,
+                                spacing: { after: 40 },
+                                children: [new TextRun({ text: "PANDUAN SINGKAT PENGGUNAAN APLIKASI", bold: true, size: 30, font: "Calibri", color: "0F172A" })]
+                            }),
+                            new Paragraph({
+                                alignment: AlignmentType.CENTER,
+                                spacing: { after: 140 },
+                                children: [new TextRun({ text: "INSTRUMEN MONITORING DAN EVALUASI (MONEV) TERPADU JENJANG SMP • DINAS PENDIDIKAN KABUPATEN GARUT", bold: true, size: 20, font: "Calibri", color: "047857" })]
+                            }),
+                            makeSecTitle("1. Membuka Aplikasi & Mengatur Tampilan Layar"),
+                            makeBullet("Buka Tautan Web: ", "Akses aplikasi melalui browser (Chrome/Edge/Safari) lewat tautan web aplikasi yang dibagikan (hindari membuka file langsung dari folder unduhan HP agar seluruh menu dan tombol unduh aktif)."),
+                            makeBullet("Atur Besar Tulisan di Layar: ", "Gunakan tombol A- dan A+ di pojok kiri atas untuk memperbesar tulisan layar hingga 140% agar nyaman dibaca (tidak mengubah ukuran cetak PDF/Word)."),
+                            makeBullet("Simpan Otomatis di Perangkat: ", "Seluruh ketikan dan pilihan skor otomatis tersimpan di perangkat Anda sehingga aman saat berpindah antar menu."),
+                            makeSecTitle("2. Memilih Menu & Mengisi Identitas Sekolah dan Pengawas"),
+                            makeBullet("Pilih Menu Instrumen: ", "Klik salah satu dari 7 tab instrumen di bagian atas (2. ASAS, 3. ASAT, 4. ASAJ, 5. Monev TKA, 6. PPDB/SPMB, 7. MPLS Ramah, atau 8. Supervisi Pembelajaran)."),
+                            makeBullet("Isi Identitas Sekolah & Pengawas (Bagian A): ", "Ketik Nama Sekolah, NPSN, Kecamatan, Alamat, Nama & NIP Kepala Sekolah, serta Jumlah Murid Kelas VII, VIII, dan IX (total murid otomatis terhitung). Sesuaikan Nama Pengawas Sekolah, NIP Pengawas, serta Jabatan/Instansi sesuai identitas Anda."),
+                            makeBullet("Otomatis Berlaku Semua Menu: ", "Data identitas sekolah dan pengawas di atas otomatis tersalin ke seluruh 7 menu instrumen, kolom tanda tangan, dan penamaan file unduhan."),
+                            makeBullet("Isi Kolom Khusus Kegiatan: ", "Lengkapi Nama Koordinator/Guru, Jumlah Mapel/Objek, Tanggal Pelaksanaan, dan Tanggal Monev."),
+                            makeSecTitle("3. Mengisi Skor & Catatan Bukti (Aspek 1 – 4)"),
+                            makeBullet("Skor → Catatan Otomatis: ", "Pilih skor 4, 3, 2, 1, atau NA pada kolom Skor (1–4). Kolom Catatan Bukti di sebelahnya otomatis terisi kalimat yang sesuai (tetap bisa diedit manual)."),
+                            makeBullet("Catatan → Skor Otomatis: ", "Atau pilih kalimat pada dropdown '✨ Pilih kalimat bukti...', maka angka Skor di sebelahnya otomatis menyesuaikan."),
+                            makeBullet("Isi Cepat & Rekap Otomatis: ", "Klik 'Isi Semua Skor 4' di pojok kanan atas judul aspek untuk mengisi cepat semua baris, lalu sesuaikan baris yang berbeda. Bagian C (Rekapitulasi) menghitung total skor, persentase, dan predikat secara otomatis."),
+                            makeSecTitle("4. Memilih Mode Output & Mengunduh Dokumen (.docx / .pdf)"),
+                            makeBullet("Output: Lengkap (Aspek 1–4): ", "Menghasilkan 3 halaman portrait presisi (Identitas, seluruh Aspek 1–4, Rekapitulasi, Temuan, RTL & Pengesahan)."),
+                            makeBullet("Output: Perencanaan & Pelaksanaan (Aspek 1 & 3): ", "Menghasilkan 2 halaman portrait presisi khusus memonitor persiapan & pelaksanaan (Identitas, Aspek 1, Aspek 3, Rekapitulasi Aspek 1 & 3, serta Pengesahan)."),
+                            makeBullet("Unduh Word (.docx) & Cetak PDF: ", "Klik tombol biru 'Unduh Word (.docx)' untuk menyimpan file Word siap edit, atau klik tombol hitam 'Cetak / PDF' (pilih kertas A4 Portrait) untuk menyimpan PDF. Klik ikon putar ulang (Reset) saat berpindah sekolah binaan.")
+                        ]
+                    }]
+                });
+
+                const blob = await Packer.toBlob(doc);
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP.docx";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast("File Word Panduan Singkat berhasil diunduh!");
+            } catch (e) {
+                showToast("Gagal mengunduh panduan: " + e.message, true);
+            }
+        };
+
         // Berpindah Antar 7 Jenis Instrumen Monev & Merender Aspek 1, 2, 3, 4 Lengkap
         window.switchProgram = function(progKey, saveCurrentFirst = true) {
             try {
                 if (!MONEV_PROGRAMS[progKey]) return;
 
-                if (saveCurrentFirst && activeProgramKey && activeProgramKey !== progKey) {
+                if (!isGuideTabOpen && saveCurrentFirst && activeProgramKey && activeProgramKey !== progKey) {
                     saveLocalDraftForProgram(activeProgramKey);
                 }
+
+                isGuideTabOpen = false;
+                document.getElementById("guide-container").classList.add("hidden");
+                document.getElementById("document-container").classList.remove("hidden");
 
                 activeProgramKey = progKey;
                 const prog = MONEV_PROGRAMS[progKey];
@@ -1726,6 +1959,12 @@
 
         // Inisialisasi Aplikasi
         window.addEventListener("DOMContentLoaded", () => {
+            // Tampilkan menu Google Sheets hanya jika diakses dengan mode admin (?admin=1)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("admin") === "1") {
+                document.querySelectorAll(".sheets-admin-only").forEach(el => el.classList.remove("hidden"));
+            }
+
             const savedZoom = parseInt(localStorage.getItem(ZOOM_STORAGE_KEY), 10);
             if (!isNaN(savedZoom) && savedZoom >= 90 && savedZoom <= 140) {
                 applyScreenZoom(savedZoom, false);
@@ -2215,12 +2454,12 @@
         }
 
         function updateFilenamePreview() {
+            if (isGuideTabOpen) return;
             const baseName = generateSmartBaseFilename();
             const previewEl = document.getElementById("filename-preview");
             if (previewEl) {
                 previewEl.textContent = `${baseName}.docx`;
             }
-            // Sinkronkan judul halaman browser agar "Simpan sebagai PDF" langsung memakai nama file ini
             document.title = baseName;
         }
 
@@ -2241,6 +2480,11 @@
 
         // Fungsi Cetak / Simpan sebagai PDF dengan Penamaan File Otomatis
         window.printAsPdf = function() {
+            if (isGuideTabOpen) {
+                document.title = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP";
+                window.print();
+                return;
+            }
             const baseName = generateSmartBaseFilename();
             document.title = baseName;
             recalculateScores(false);
@@ -2254,6 +2498,10 @@
         };
 
         window.addEventListener("beforeprint", () => {
+            if (isGuideTabOpen) {
+                document.title = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP";
+                return;
+            }
             document.title = generateSmartBaseFilename();
             recalculateScores(false);
             if (currentExportScope === "plan_exec") {
@@ -2269,26 +2517,37 @@
 
         function setOrientation(mode) {
             currentOrientation = mode;
-            const container = document.getElementById("document-container");
             const btnP = document.getElementById("btn-portrait");
             const btnL = document.getElementById("btn-landscape");
 
+            ["document-container", "guide-container"].forEach(cid => {
+                const el = document.getElementById(cid);
+                if (!el) return;
+                if (mode === "landscape") {
+                    el.classList.remove("paper-portrait");
+                    el.classList.add("paper-landscape");
+                } else {
+                    el.classList.remove("paper-landscape");
+                    el.classList.add("paper-portrait");
+                }
+            });
+
             if (mode === "landscape") {
-                container.classList.remove("paper-portrait");
-                container.classList.add("paper-landscape");
                 btnL.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition";
                 btnP.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
             } else {
-                container.classList.remove("paper-landscape");
-                container.classList.add("paper-portrait");
                 btnP.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition";
                 btnL.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
             }
             autoSaveLocalDraft();
         }
 
-        // Generator File Microsoft Word (.DOCX) Asli — Presisi 3 Halaman Portrait
+        // Generator File Microsoft Word (.DOCX) Asli — Presisi 3 Halaman Portrait (Lengkap) atau 2 Halaman (Partisi)
         async function downloadWordDocx() {
+            if (isGuideTabOpen) {
+                return window.downloadGuideDocx();
+            }
+
             if (typeof window.docx === "undefined") {
                 showToast("Pustaka pembuat Word sedang dimuat. Silakan coba sesaat lagi atau gunakan Cetak / PDF.", true);
                 return;
@@ -2578,7 +2837,7 @@
                     children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 15.5, font: "Calibri", color: "334155" })]
                 }));
 
-                // ==================== ASPEK 1 (LANJUT HALAMAN 1) & ASPEK 2, 3, 4 (HALAMAN 2) ====================
+                // ==================== ASPEK 1 (HALAMAN 1) & ASPEK 2, 3, 4 ====================
                 const isPartialExport = (currentExportScope === "plan_exec");
                 const wNo = 480;
                 const wSkor = 900;
@@ -2610,6 +2869,62 @@
                         spacing: { before: startNewPage ? 0 : 85, after: 20 },
                         children: [new TextRun({ text: h3Text, bold: true, size: 18, font: "Calibri", color: "1E3A8A" })]
                     }));
+
+                    sectionChildren.push(new Paragraph({
+                        keepNext: true,
+                        spacing: { before: 0, after: 35 },
+                        children: [new TextRun({ text: goalText, italics: true, size: 15.5, font: "Calibri", color: "475569" })]
+                    }));
+
+                    const rows = [
+                        new TableRow({
+                            tableHeader: true,
+                            cantSplit: true,
+                            children: [
+                                makeHeaderCell(ths[0]?.innerText.trim() || "No.", wNo),
+                                makeHeaderCell(ths[1]?.innerText.trim() || "Indikator", wInd),
+                                makeHeaderCell(ths[2]?.innerText.trim() || "Skor", wSkor),
+                                makeHeaderCell(ths[3]?.innerText.trim() || "Catatan Bukti", wBukti)
+                            ]
+                        })
+                    ];
+
+                    trs.forEach((tr, rIdx) => {
+                        const tds = tr.querySelectorAll("td");
+                        const noVal = tds[0]?.innerText.trim() || String(rIdx + 1);
+                        const indVal = tds[1]?.innerText.trim() || "";
+                        const selEl = tds[2]?.querySelector("select");
+                        const skorVal = selEl ? selEl.value : (tds[2]?.innerText.trim() || "");
+                        const buktiDiv = tds[3]?.querySelector("[contenteditable]");
+                        const buktiVal = buktiDiv ? buktiDiv.innerText.trim() : (tds[3]?.innerText.trim() || "");
+                        const rowFill = rIdx % 2 === 1 ? "F8FAFC" : undefined;
+
+                        rows.push(new TableRow({
+                            cantSplit: true,
+                            children: [
+                                makeBodyCell(noVal, wNo, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
+                                makeBodyCell(indVal, wInd, { fill: rowFill }),
+                                makeBodyCell(skorVal, wSkor, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
+                                makeBodyCell(buktiVal, wBukti, { fill: rowFill })
+                            ]
+                        }));
+                    });
+
+                    sectionChildren.push(new Table({
+                        width: { size: totalWidthTwips, type: WidthType.DXA },
+                        columnWidths: [wNo, wInd, wSkor, wBukti],
+                        rows: rows
+                    }));
+
+                    sectionChildren.push(new Paragraph({
+                        spacing: { before: 34, after: 75 },
+                        children: [
+                            new TextRun({ text: noteTitle + " ", bold: true, size: 16.5, font: "Calibri", color: "1E293B" }),
+                            new TextRun({ text: noteVal || "-", size: 16.5, font: "Calibri", color: "111827" })
+                        ]
+                    }));
+                });
+
                 // ==================== HALAMAN 3 (LENGKAP) / HALAMAN 2 LANJUTAN (PARTISI): REKAP + PENGESAHAN ====================
                 const page3CellMargins = { top: 55, bottom: 55, left: 90, right: 90 };
 
@@ -2790,223 +3105,6 @@
                     keepNext: true,
                     spacing: { before: isPartialExport ? 85 : 105, after: 40 },
                     children: [new TextRun({ text: pengesahanTitle, bold: true, size: 18.5, font: "Calibri", color: "1E3A8A" })]
-                }));
-
-                    const rows = [
-                        new TableRow({
-                            tableHeader: true,
-                            cantSplit: true,
-                            children: [
-                                makeHeaderCell(ths[0]?.innerText.trim() || "No.", wNo),
-                                makeHeaderCell(ths[1]?.innerText.trim() || "Indikator", wInd),
-                                makeHeaderCell(ths[2]?.innerText.trim() || "Skor", wSkor),
-                                makeHeaderCell(ths[3]?.innerText.trim() || "Catatan Bukti", wBukti)
-                            ]
-                        })
-                    ];
-
-                    trs.forEach((tr, rIdx) => {
-                        const tds = tr.querySelectorAll("td");
-                        const noVal = tds[0]?.innerText.trim() || String(rIdx + 1);
-                        const indVal = tds[1]?.innerText.trim() || "";
-                        const selEl = tds[2]?.querySelector("select");
-                        const skorVal = selEl ? selEl.value : (tds[2]?.innerText.trim() || "");
-                        const buktiDiv = tds[3]?.querySelector("[contenteditable]");
-                        const buktiVal = buktiDiv ? buktiDiv.innerText.trim() : (tds[3]?.innerText.trim() || "");
-                        const rowFill = rIdx % 2 === 1 ? "F8FAFC" : undefined;
-
-                        rows.push(new TableRow({
-                            cantSplit: true,
-                            children: [
-                                makeBodyCell(noVal, wNo, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
-                                makeBodyCell(indVal, wInd, { fill: rowFill }),
-                                makeBodyCell(skorVal, wSkor, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
-                                makeBodyCell(buktiVal, wBukti, { fill: rowFill })
-                            ]
-                        }));
-                    });
-
-                    sectionChildren.push(new Table({
-                        width: { size: totalWidthTwips, type: WidthType.DXA },
-                        columnWidths: [wNo, wInd, wSkor, wBukti],
-                        rows: rows
-                    }));
-
-                    sectionChildren.push(new Paragraph({
-                        spacing: { before: 34, after: 75 },
-                        children: [
-                            new TextRun({ text: noteTitle + " ", bold: true, size: 16.5, font: "Calibri", color: "1E293B" }),
-                            new TextRun({ text: noteVal || "-", size: 16.5, font: "Calibri", color: "111827" })
-                        ]
-                    }));
-                });
-
-                // ==================== HALAMAN 3: BAGIAN C + D + E + F (PENGESAHAN) ====================
-                const page3CellMargins = { top: 55, bottom: 55, left: 90, right: 90 };
-
-                sectionChildren.push(new Paragraph({
-                    pageBreakBefore: true,
-                    keepNext: true,
-                    spacing: { before: 0, after: 50 },
-                    children: [new TextRun({ text: "C. REKAPITULASI HASIL MONITORING DAN EVALUASI", bold: true, size: 18.5, font: "Calibri", color: "1E3A8A" })]
-                }));
-
-                const wRec1 = Math.round(totalWidthTwips * 0.31);
-                const wRec2 = Math.round(totalWidthTwips * 0.12);
-                const wRec3 = Math.round(totalWidthTwips * 0.12);
-                const wRec4 = Math.round(totalWidthTwips * 0.12);
-                const wRec5 = totalWidthTwips - wRec1 - wRec2 - wRec3 - wRec4;
-
-                const recapTrs = document.querySelectorAll("#recap-tbody tr");
-                const recapRows = [
-                    new TableRow({
-                        tableHeader: true,
-                        cantSplit: true,
-                        children: [
-                            makeHeaderCell("Aspek / Tahapan Monev", wRec1),
-                            makeHeaderCell("Skor Diperoleh", wRec2),
-                            makeHeaderCell("Skor Maksimal", wRec3),
-                            makeHeaderCell("Persentase", wRec4),
-                            makeHeaderCell("Catatan & Rekomendasi", wRec5)
-                        ]
-                    })
-                ];
-
-                recapTrs.forEach((tr, idx) => {
-                    const tds = tr.querySelectorAll("td");
-                    const isTotal = idx === recapTrs.length - 1;
-                    const fillCol = isTotal ? "DBEAFE" : (idx % 2 === 1 ? "F8FAFC" : undefined);
-                    const noteDiv = tds[4]?.querySelector("[contenteditable]");
-                    const noteStr = noteDiv ? noteDiv.innerText.trim() : (tds[4]?.innerText.trim() || "");
-                    recapRows.push(new TableRow({
-                        cantSplit: true,
-                        children: [
-                            makeBodyCell(tds[0]?.innerText.trim() || "", wRec1, { bold: true, fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(tds[1]?.innerText.trim() || "0", wRec2, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(tds[2]?.innerText.trim() || "0", wRec3, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(tds[3]?.innerText.trim() || "0,0%", wRec4, { alignment: AlignmentType.CENTER, bold: true, color: "1E3A8A", fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(noteStr, wRec5, { bold: isTotal, fill: fillCol, margins: page3CellMargins })
-                        ]
-                    }));
-                });
-
-                sectionChildren.push(new Table({
-                    width: { size: totalWidthTwips, type: WidthType.DXA },
-                    columnWidths: [wRec1, wRec2, wRec3, wRec4, wRec5],
-                    rows: recapRows
-                }));
-
-                sectionChildren.push(new Paragraph({
-                    spacing: { before: 35, after: 105 },
-                    children: [new TextRun({ text: document.getElementById("keterangan-predikat-text").innerText.trim(), italics: true, size: 15.5, font: "Calibri", color: "475569" })]
-                }));
-
-                // Bagian D: Ringkasan Temuan & Dialog Reflektif
-                sectionChildren.push(new Paragraph({
-                    keepNext: true,
-                    spacing: { before: 60, after: 50 },
-                    children: [new TextRun({ text: "D. RINGKASAN TEMUAN, DIALOG REFLEKTIF & REKOMENDASI", bold: true, size: 18.5, font: "Calibri", color: "1E3A8A" })]
-                }));
-
-                const wTem1 = Math.round(totalWidthTwips * 0.24);
-                const wTem2 = Math.round(totalWidthTwips * 0.38);
-                const wTem3 = totalWidthTwips - wTem1 - wTem2;
-
-                const temuanTrs = document.querySelectorAll("#table-temuan tbody tr");
-                const temuanRows = [
-                    new TableRow({
-                        tableHeader: true,
-                        cantSplit: true,
-                        children: [
-                            makeHeaderCell("Fokus Refleksi & Temuan", wTem1),
-                            makeHeaderCell("Temuan Faktual / Hasil Dialog", wTem2),
-                            makeHeaderCell("Analisis & Rekomendasi Pembinaan", wTem3)
-                        ]
-                    })
-                ];
-
-                temuanTrs.forEach((tr, idx) => {
-                    const tds = tr.querySelectorAll("td");
-                    const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
-                    const d1 = tds[1]?.querySelector("[contenteditable]");
-                    const d2 = tds[2]?.querySelector("[contenteditable]");
-                    temuanRows.push(new TableRow({
-                        cantSplit: true,
-                        children: [
-                            makeBodyCell(tds[0]?.innerText.trim() || "", wTem1, { bold: true, fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(d1 ? d1.innerText.trim() : "", wTem2, { fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(d2 ? d2.innerText.trim() : "", wTem3, { fill: fillCol, margins: page3CellMargins })
-                        ]
-                    }));
-                });
-
-                sectionChildren.push(new Table({
-                    width: { size: totalWidthTwips, type: WidthType.DXA },
-                    columnWidths: [wTem1, wTem2, wTem3],
-                    rows: temuanRows
-                }));
-
-                // Bagian E: Rencana Tindak Lanjut (RTL)
-                sectionChildren.push(new Paragraph({
-                    keepNext: true,
-                    spacing: { before: 105, after: 50 },
-                    children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 18.5, font: "Calibri", color: "1E3A8A" })]
-                }));
-
-                const wRtl1 = 460;
-                const wRtl2 = Math.round((totalWidthTwips - wRtl1) * 0.25);
-                const wRtl3 = Math.round((totalWidthTwips - wRtl1) * 0.29);
-                const wRtl4 = Math.round((totalWidthTwips - wRtl1) * 0.17);
-                const wRtl5 = Math.round((totalWidthTwips - wRtl1) * 0.13);
-                const wRtl6 = totalWidthTwips - wRtl1 - wRtl2 - wRtl3 - wRtl4 - wRtl5;
-
-                const rtlTrs = document.querySelectorAll("#rtl-tbody tr");
-                const rtlRows = [
-                    new TableRow({
-                        tableHeader: true,
-                        cantSplit: true,
-                        children: [
-                            makeHeaderCell("No.", wRtl1),
-                            makeHeaderCell("Temuan Prioritas", wRtl2),
-                            makeHeaderCell("Tindak Lanjut", wRtl3),
-                            makeHeaderCell("Penanggung Jawab", wRtl4),
-                            makeHeaderCell("Target Waktu", wRtl5),
-                            makeHeaderCell("Bukti Progres", wRtl6)
-                        ]
-                    })
-                ];
-
-                rtlTrs.forEach((tr, idx) => {
-                    const tds = tr.querySelectorAll("td");
-                    const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
-                    const getCellEditText = (td) => {
-                        const div = td?.querySelector("[contenteditable]");
-                        return div ? div.innerText.trim() : (td?.innerText.trim() || "");
-                    };
-                    rtlRows.push(new TableRow({
-                        cantSplit: true,
-                        children: [
-                            makeBodyCell(getCellEditText(tds[0]) || String(idx + 1), wRtl1, { alignment: AlignmentType.CENTER, bold: true, fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(getCellEditText(tds[1]), wRtl2, { fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(getCellEditText(tds[2]), wRtl3, { fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(getCellEditText(tds[3]), wRtl4, { fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(getCellEditText(tds[4]), wRtl5, { fill: fillCol, margins: page3CellMargins }),
-                            makeBodyCell(getCellEditText(tds[5]), wRtl6, { fill: fillCol, margins: page3CellMargins })
-                        ]
-                    }));
-                });
-
-                sectionChildren.push(new Table({
-                    width: { size: totalWidthTwips, type: WidthType.DXA },
-                    columnWidths: [wRtl1, wRtl2, wRtl3, wRtl4, wRtl5, wRtl6],
-                    rows: rtlRows
-                }));
-
-                // Bagian F: Catatan Kunjungan, Titi Mangsa & Tanda Tangan
-                sectionChildren.push(new Paragraph({
-                    keepNext: true,
-                    spacing: { before: 105, after: 40 },
-                    children: [new TextRun({ text: "F. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 18.5, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const catAkhir = document.getElementById("field-catatan-akhir").innerText.trim() || "-";
