@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Pustaka Pembuat File .DOCX Asli (Standar OOXML Microsoft Word & Google Docs) -->
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -235,10 +237,10 @@
                     <span class="hidden sm:inline">Riwayat</span>
                 </button>
 
-                <!-- Unduh Word Otomatis -->
-                <button type="button" onclick="downloadWordDoc()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                <!-- Unduh Word (.docx) Asli -->
+                <button type="button" id="btn-download-docx" onclick="downloadWordDocx()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                     <i class="fa-solid fa-file-word"></i>
-                    <span>Unduh Word</span>
+                    <span>Unduh Word (.docx)</span>
                 </button>
 
                 <!-- Cetak PDF -->
@@ -287,7 +289,7 @@
                     <i class="fa-solid fa-file-signature text-blue-600 shrink-0"></i>
                     <span class="shrink-0">File Unduhan:</span>
                     <code id="filename-preview" class="font-mono font-semibold bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-950 truncate">
-                        Instrumen_Monev_ASAS_SMP_Ida_Faridlah_M_Ag.doc
+                        Instrumen_Monev_ASAS_SMP_Ida_Faridlah_M_Ag.docx
                     </code>
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
@@ -431,8 +433,8 @@
                 <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 mb-2 tracking-wide">
                     B. PETUNJUK PENGISIAN &amp; KRITERIA SKOR
                 </h3>
-                <p contenteditable="true" class="text-xs text-slate-700 mb-2 leading-relaxed">
-                    Isilah skor berdasarkan bukti faktual (telaah dokumen, observasi, dan wawancara): <strong>4</strong> = Sangat Baik (konsisten &amp; bukti lengkap); <strong>3</strong> = Baik (sesuai standar &amp; bukti cukup); <strong>2</strong> = Cukup/Perlu Perbaikan (sebagian/belum konsisten); <strong>1</strong> = Perlu Pembinaan (belum terlaksana/bukti minim); <strong>NA</strong> = Tidak Relevan/Tidak Teramati (tidak dihitung sebagai pembagi).
+                <p id="petunjuk-text" contenteditable="true" class="text-xs text-slate-700 mb-2 leading-relaxed">
+                    Isilah skor berdasarkan bukti faktual (telaah dokumen, observasi, dan wawancara): 4 = Sangat Baik (konsisten &amp; bukti lengkap); 3 = Baik (sesuai standar &amp; bukti cukup); 2 = Cukup/Perlu Perbaikan (sebagian/belum konsisten); 1 = Perlu Pembinaan (belum terlaksana/bukti minim); NA = Tidak Relevan/Tidak Teramati (tidak dihitung sebagai pembagi).
                 </p>
             </section>
 
@@ -469,8 +471,8 @@
                     </thead>
                     <tbody id="recap-tbody"></tbody>
                 </table>
-                <p contenteditable="true" class="text-[11px] italic text-slate-600 mb-3">
-                    Keterangan Predikat: <strong>90–100%</strong> = Sangat Baik (Pertahankan); <strong>80–89%</strong> = Baik (Penguatan spesifik); <strong>70–79%</strong> = Cukup (Pembinaan terarah); <strong>60–69%</strong> = Perlu Perbaikan Intensif; <strong>&lt;60%</strong> = Prioritas Pendampingan.
+                <p id="keterangan-predikat-text" contenteditable="true" class="text-[11px] italic text-slate-600 mb-3">
+                    Keterangan Predikat: 90–100% = Sangat Baik (Pertahankan); 80–89% = Baik (Penguatan spesifik); 70–79% = Cukup (Pembinaan terarah); 60–69% = Perlu Perbaikan Intensif; &lt;60% = Prioritas Pendampingan.
                 </p>
             </section>
 
@@ -495,18 +497,18 @@
                     <tbody>
                         <tr>
                             <td class="font-medium"><div contenteditable="true">1. Praktik Baik yang Dipertahankan</div></td>
-                            <td><div contenteditable="true" data-placeholder="Praktik baik yang ditemukan..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Penguatan & pengimbasan praktik baik..."></div></td>
+                            <td><div id="temuan-1-a" contenteditable="true" data-placeholder="Praktik baik yang ditemukan..."></div></td>
+                            <td><div id="temuan-1-b" contenteditable="true" data-placeholder="Penguatan & pengimbasan praktik baik..."></div></td>
                         </tr>
                         <tr>
                             <td class="font-medium"><div contenteditable="true">2. Temuan Prioritas &amp; Kesenjangan</div></td>
-                            <td><div contenteditable="true" data-placeholder="Kesenjangan utama terhadap regulasi..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Akar penyebab & solusi disepakati..."></div></td>
+                            <td><div id="temuan-2-a" contenteditable="true" data-placeholder="Kesenjangan utama terhadap regulasi..."></div></td>
+                            <td><div id="temuan-2-b" contenteditable="true" data-placeholder="Akar penyebab & solusi disepakati..."></div></td>
                         </tr>
                         <tr>
                             <td class="font-medium"><div contenteditable="true">3. Kebutuhan Pendampingan / Komitmen</div></td>
-                            <td><div contenteditable="true" data-placeholder="Area yang memerlukan pembinaan lanjut..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Bentuk pendampingan & komitmen sekolah..."></div></td>
+                            <td><div id="temuan-3-a" contenteditable="true" data-placeholder="Area yang memerlukan pembinaan lanjut..."></div></td>
+                            <td><div id="temuan-3-b" contenteditable="true" data-placeholder="Bentuk pendampingan & komitmen sekolah..."></div></td>
                         </tr>
                     </tbody>
                 </table>
@@ -663,14 +665,13 @@
         /**
          * ============================================================================
          * BANK DATA 7 INSTRUMEN MONEV TERPADU (DISEDERHANAKAN & BERBASIS REGULASI)
-         * Setiap instrumen disusun ringkas menjadi 4 Aspek Utama × 6 Indikator Kunci
-         * agar efektif di lapangan tanpa mengurangi cakupan regulasi Kemendikdasmen.
          * ============================================================================
          */
         const MONEV_PROGRAMS = {
             ASAS: {
                 code: "ASAS",
                 filePrefix: "Instrumen_Monev_ASAS_SMP",
+                titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nASESMEN SUMATIF AKHIR SEMESTER (ASAS)",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR SEMESTER (ASAS)",
                 subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Permendikbudristek No. 21/2022, Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025 & Panduan Pembelajaran dan Asesmen Revisi 2025",
@@ -744,6 +745,7 @@
             ASAT: {
                 code: "ASAT",
                 filePrefix: "Instrumen_Monev_ASAT_SMP",
+                titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nASESMEN SUMATIF AKHIR TAHUN (ASAT)",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR TAHUN (ASAT)",
                 subTitle: "Jenjang SMP (Kelas VII & VIII — Kenaikan Kelas) • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Permendikbudristek No. 21/2022 (Standar Penilaian), Permendikdasmen No. 10 & 13 Tahun 2025, Panduan Pembelajaran dan Asesmen Revisi 2025",
@@ -817,6 +819,7 @@
             ASAJ: {
                 code: "ASAJ",
                 filePrefix: "Instrumen_Monev_ASAJ_Kelas_IX_SMP",
+                titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nASESMEN SUMATIF AKHIR JENJANG (ASAJ) MURID KELAS IX",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR JENJANG (ASAJ) MURID KELAS IX",
                 subTitle: "Jenjang SMP (Penilaian Akhir Jenjang & Penentuan Kelulusan) • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Permendikbudristek No. 21/2022 (Pasal 9–10 Kelulusan), Permendikdasmen No. 10/2025 (SKL), Permendikdasmen No. 12 & 13/2025, Panduan Pembelajaran & Asesmen Revisi 2025",
@@ -890,6 +893,7 @@
             TKA: {
                 code: "TKA",
                 filePrefix: "Instrumen_Monev_TKA_SMP",
+                titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nTES KEMAMPUAN AKADEMIK (TKA) JENJANG SMP",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>TES KEMAMPUAN AKADEMIK (TKA) JENJANG SMP",
                 subTitle: "Asesmen Terstandar Capaian Akademik Murid • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Kepka BSKAP No. 059/H/M/2025 (Juknis TKA), Juknis TKA-AN Pusmendik Tahun 2026, SE Mendikdasmen No. 18 & 22 Tahun 2026",
@@ -963,6 +967,7 @@
             SPMB: {
                 code: "SPMB",
                 filePrefix: "Instrumen_Monev_SPMB_PPDB_SMP",
+                titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nSISTEM PENERIMAAN MURID BARU (SPMB / PPDB) SMP",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>SISTEM PENERIMAAN MURID BARU (SPMB / PPDB) SMP",
                 subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Peraturan Menteri Pendidikan Dasar dan Menengah (Permendikdasmen) No. 3 Tahun 2025 tentang Sistem Penerimaan Murid Baru (SPMB) & Juknis SPMB Pemda",
@@ -1036,6 +1041,7 @@
             MPLS: {
                 code: "MPLS",
                 filePrefix: "Instrumen_Monev_MPLS_Ramah_SMP",
+                titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nMASA PENGENALAN LINGKUNGAN SEKOLAH (MPLS) RAMAH SMP",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>MASA PENGENALAN LINGKUNGAN SEKOLAH (MPLS) RAMAH SMP",
                 subTitle: "Jenjang SMP (Penguatan Karakter & Budaya Sekolah Aman Nyaman) • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Permendikdasmen No. 12 Tahun 2026 tentang Masa Pengenalan Lingkungan Sekolah (MPLS), Kepmendikdasmen No. 198 Tahun 2026 & Panduan MPLS Ramah",
@@ -1109,6 +1115,7 @@
             SUPERVISI: {
                 code: "SUPERVISI",
                 filePrefix: "Instrumen_Supervisi_Pembelajaran_SMP",
+                titlePlain: "INSTRUMEN SUPERVISI PEMBELAJARAN MENDALAM\n(PERENCANAAN, PELAKSANAAN & ASESMEN PEMBELAJARAN)",
                 titleHtml: "INSTRUMEN SUPERVISI PEMBELAJARAN MENDALAM<br>(PERENCANAAN, PELAKSANAAN & ASESMEN PEMBELAJARAN)",
                 subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
                 regulasi: "Regulasi: Permendikbudristek No. 16/2022 (Standar Proses) & No. 21/2022 (Standar Penilaian), Permendikdasmen No. 10, 12, 13/2025, Kepka BSKAP No. 046/H/Kr/2025 & PPA Revisi 2025",
@@ -1495,7 +1502,7 @@
         }
 
         /**
-         * Penamaan File Unduhan Otomatis Menyesuaikan Jenis Program, Nama Pengawas & Sekolah
+         * Penamaan File Unduhan Otomatis (.docx Asli) Menyesuaikan Jenis Program, Nama Pengawas & Sekolah
          */
         function generateSmartFilename() {
             const prog = MONEV_PROGRAMS[activeProgramKey] || MONEV_PROGRAMS.ASAS;
@@ -1511,9 +1518,9 @@
             const cleanSekolah = sanitize(rawSekolah);
 
             if (cleanSekolah) {
-                return `${prog.filePrefix}_${cleanPengawas}_${cleanSekolah}.doc`;
+                return `${prog.filePrefix}_${cleanPengawas}_${cleanSekolah}.docx`;
             }
-            return `${prog.filePrefix}_${cleanPengawas}.doc`;
+            return `${prog.filePrefix}_${cleanPengawas}.docx`;
         }
 
         function updateFilenamePreview() {
@@ -1544,6 +1551,555 @@
                 btnL.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
             }
             autoSaveLocalDraft();
+        }
+
+        /**
+         * ============================================================================
+         * GENERATOR FILE MICROSOFT WORD (.DOCX) ASLI (OOXML)
+         * Dijamin terbuka mulus di Google Dokumen, WPS Office, & Microsoft Word Mobile/PC
+         * ============================================================================
+         */
+        async function downloadWordDocx() {
+            if (typeof window.docx === "undefined") {
+                showToast("Pustaka pembuat Word sedang dimuat. Silakan coba sesaat lagi atau gunakan Cetak / PDF.", true);
+                return;
+            }
+
+            const btn = document.getElementById("btn-download-docx");
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Membuat .docx...</span>`;
+
+            try {
+                const {
+                    Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+                    WidthType, AlignmentType, BorderStyle, PageOrientation, ShadingType,
+                    VerticalAlign
+                } = window.docx;
+
+                const isLandscape = currentOrientation === "landscape";
+                // Ukuran A4 dalam satuan twips (1 cm = 566.929 twips -> ~567 twips)
+                // Portrait: lebar 21cm (11906 twips), margin kiri/kanan 1.4cm (794 twips) -> area cetak 18.2cm = 10318 twips
+                // Landscape: lebar 29.7cm (16838 twips), margin kiri/kanan 1.4cm (794 twips) -> area cetak 26.9cm = 15250 twips
+                const totalWidthTwips = isLandscape ? 15250 : 10318;
+
+                const borderDef = {
+                    style: BorderStyle.SINGLE,
+                    size: 6,
+                    color: "475569"
+                };
+                const cellBorders = {
+                    top: borderDef,
+                    bottom: borderDef,
+                    left: borderDef,
+                    right: borderDef
+                };
+
+                const cellMargins = {
+                    top: 80,
+                    bottom: 80,
+                    left: 110,
+                    right: 110
+                };
+
+                const makeParagraphs = (text, opts = {}) => {
+                    const lines = String(text || "").split(/\r?\n/);
+                    return lines.map(line => new Paragraph({
+                        alignment: opts.alignment || AlignmentType.LEFT,
+                        spacing: { before: opts.spaceBefore || 0, after: opts.spaceAfter || 40, line: 260 },
+                        children: [
+                            new TextRun({
+                                text: line,
+                                bold: !!opts.bold,
+                                italics: !!opts.italics,
+                                underline: opts.underline ? {} : undefined,
+                                size: opts.size || 20, // 20 half-points = 10pt
+                                color: opts.color || "111827",
+                                font: "Calibri"
+                            })
+                        ]
+                    }));
+                };
+
+                const makeHeaderCell = (text, widthTwips) => new TableCell({
+                    width: { size: widthTwips, type: WidthType.DXA },
+                    borders: cellBorders,
+                    margins: cellMargins,
+                    verticalAlign: VerticalAlign.CENTER,
+                    shading: { fill: "1E3A8A", type: ShadingType.CLEAR, color: "auto" },
+                    children: makeParagraphs(text, {
+                        bold: true,
+                        color: "FFFFFF",
+                        size: 19,
+                        alignment: AlignmentType.CENTER,
+                        spaceAfter: 0
+                    })
+                });
+
+                const makeBodyCell = (text, widthTwips, opts = {}) => new TableCell({
+                    width: { size: widthTwips, type: WidthType.DXA },
+                    borders: cellBorders,
+                    margins: cellMargins,
+                    verticalAlign: VerticalAlign.TOP,
+                    shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR, color: "auto" } : undefined,
+                    children: makeParagraphs(text, {
+                        bold: !!opts.bold,
+                        italics: !!opts.italics,
+                        underline: !!opts.underline,
+                        color: opts.color || "111827",
+                        size: opts.size || 19,
+                        alignment: opts.alignment || AlignmentType.LEFT,
+                        spaceAfter: 0
+                    })
+                });
+
+                const sectionChildren = [];
+
+                // 1. Judul & Regulasi
+                const rawTitle = document.getElementById("doc-main-title").innerText.trim();
+                const rawSub = document.getElementById("doc-sub-title").innerText.trim();
+                const rawReg = document.getElementById("doc-regulasi-badge").innerText.trim();
+
+                rawTitle.split(/\r?\n/).forEach(line => {
+                    sectionChildren.push(new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 0, after: 40 },
+                        children: [new TextRun({ text: line, bold: true, size: 26, font: "Calibri", color: "0F172A" })]
+                    }));
+                });
+
+                sectionChildren.push(new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 60 },
+                    children: [new TextRun({ text: rawSub, bold: true, size: 21, font: "Calibri", color: "334155" })]
+                }));
+
+                sectionChildren.push(new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 180 },
+                    children: [new TextRun({ text: rawReg, italics: true, size: 18, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                // 2. Bagian A: Identitas Sekolah Binaan
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 80, after: 80 },
+                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                const v7 = document.getElementById("jml-vii").value || "0";
+                const v8 = document.getElementById("jml-viii").value || "0";
+                const v9 = document.getElementById("jml-ix").value || "0";
+                const vTot = document.getElementById("jml-total-siswa").innerText.trim() || "0";
+
+                const npsnVal = document.getElementById("field-npsn").innerText.trim();
+                const kecVal = document.getElementById("field-kecamatan").innerText.trim();
+                const npsnKecStr = [npsnVal, kecVal].filter(Boolean).join(" / ") || "-";
+
+                const identitasRowsData = [
+                    ["Nama Sekolah", document.getElementById("field-sekolah").innerText.trim()],
+                    ["NPSN / Kecamatan", npsnKecStr],
+                    ["Alamat Sekolah", document.getElementById("field-alamat").innerText.trim()],
+                    ["Nama Kepala Sekolah", document.getElementById("field-kepsek").innerText.trim()],
+                    ["NIP Kepala Sekolah", document.getElementById("field-nip-kepsek").innerText.trim()],
+                    [document.getElementById("label-koordinator").innerText.trim(), document.getElementById("field-koordinator").innerText.trim()],
+                    ["Jumlah Peserta Didik per Kelas", `Kelas VII: ${v7} org | Kelas VIII: ${v8} org | Kelas IX: ${v9} org (Total: ${vTot} orang)`],
+                    [document.getElementById("label-objek-sasaran").innerText.trim(), document.getElementById("field-objek-sasaran").innerText.trim()],
+                    [document.getElementById("label-tanggal-kegiatan").innerText.trim(), document.getElementById("field-tgl-kegiatan").innerText.trim()],
+                    ["Tanggal Monev", document.getElementById("field-tgl-monev").innerText.trim()],
+                    ["Semester / Tahun Pelajaran", document.getElementById("field-periode").innerText.trim()],
+                    ["Pengawas Sekolah", document.getElementById("field-pengawas").innerText.trim()],
+                    ["NIP Pengawas", document.getElementById("field-nip").innerText.trim()],
+                    ["Jabatan / Instansi", document.getElementById("field-instansi").innerText.trim()]
+                ];
+
+                const wId1 = Math.round(totalWidthTwips * 0.35);
+                const wId2 = totalWidthTwips - wId1;
+
+                const identitasTableRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("Komponen Data", wId1),
+                            makeHeaderCell("Isian / Keterangan", wId2)
+                        ]
+                    }),
+                    ...identitasRowsData.map((pair, idx) => new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(pair[0], wId1, { bold: true, fill: idx % 2 === 1 ? "F8FAFC" : undefined }),
+                            makeBodyCell(pair[1], wId2, { bold: pair[0] === "Pengawas Sekolah", fill: idx % 2 === 1 ? "F8FAFC" : undefined })
+                        ]
+                    }))
+                ];
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wId1, wId2],
+                    rows: identitasTableRows
+                }));
+
+                // 3. Bagian B: Petunjuk Pengisian
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 160, after: 60 },
+                    children: [new TextRun({ text: "B. PETUNJUK PENGISIAN & KRITERIA SKOR", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 0, after: 140 },
+                    children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 19, font: "Calibri", color: "334155" })]
+                }));
+
+                // 4. Instrumen 4 Aspek (Kolom No. Ramping & Presisi)
+                const wNo = 580; // ~1.02 cm presisi
+                const wSkor = 1150; // ~2.03 cm
+                const wInd = Math.round((totalWidthTwips - wNo - wSkor) * 0.62);
+                const wBukti = totalWidthTwips - wNo - wSkor - wInd;
+
+                const instSections = document.querySelectorAll("#instruments-wrapper .instrument-section");
+                instSections.forEach(sec => {
+                    const h3Text = sec.querySelector("h3").innerText.trim();
+                    const goalText = sec.querySelector("p").innerText.trim();
+                    const tableEl = sec.querySelector("table");
+                    const ths = tableEl.querySelectorAll("thead th");
+                    const trs = tableEl.querySelectorAll("tbody tr");
+                    const noteTitle = sec.querySelector("div p").innerText.trim();
+                    const noteVal = sec.querySelector(".inst-summary-note").innerText.trim();
+
+                    sectionChildren.push(new Paragraph({
+                        spacing: { before: 160, after: 40 },
+                        children: [new TextRun({ text: h3Text, bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    }));
+
+                    sectionChildren.push(new Paragraph({
+                        spacing: { before: 0, after: 80 },
+                        children: [new TextRun({ text: goalText, italics: true, size: 18, font: "Calibri", color: "475569" })]
+                    }));
+
+                    const rows = [
+                        new TableRow({
+                            tableHeader: true,
+                            cantSplit: true,
+                            children: [
+                                makeHeaderCell(ths[0]?.innerText.trim() || "No.", wNo),
+                                makeHeaderCell(ths[1]?.innerText.trim() || "Indikator", wInd),
+                                makeHeaderCell(ths[2]?.innerText.trim() || "Skor", wSkor),
+                                makeHeaderCell(ths[3]?.innerText.trim() || "Catatan Bukti", wBukti)
+                            ]
+                        })
+                    ];
+
+                    trs.forEach((tr, rIdx) => {
+                        const tds = tr.querySelectorAll("td");
+                        const noVal = tds[0]?.innerText.trim() || String(rIdx + 1);
+                        const indVal = tds[1]?.innerText.trim() || "";
+                        const selEl = tds[2]?.querySelector("select");
+                        const skorVal = selEl ? selEl.value : (tds[2]?.innerText.trim() || "");
+                        const buktiVal = tds[3]?.innerText.trim() || "";
+                        const rowFill = rIdx % 2 === 1 ? "F8FAFC" : undefined;
+
+                        rows.push(new TableRow({
+                            cantSplit: true,
+                            children: [
+                                makeBodyCell(noVal, wNo, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
+                                makeBodyCell(indVal, wInd, { fill: rowFill }),
+                                makeBodyCell(skorVal, wSkor, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
+                                makeBodyCell(buktiVal, wBukti, { fill: rowFill })
+                            ]
+                        }));
+                    });
+
+                    sectionChildren.push(new Table({
+                        width: { size: totalWidthTwips, type: WidthType.DXA },
+                        columnWidths: [wNo, wInd, wSkor, wBukti],
+                        rows: rows
+                    }));
+
+                    sectionChildren.push(new Paragraph({
+                        spacing: { before: 60, after: 120 },
+                        children: [
+                            new TextRun({ text: noteTitle + " ", bold: true, size: 19, font: "Calibri", color: "1E293B" }),
+                            new TextRun({ text: noteVal || "-", size: 19, font: "Calibri", color: "111827" })
+                        ]
+                    }));
+                });
+
+                // 5. Bagian C: Rekapitulasi Hasil Monev
+                sectionChildren.push(new Paragraph({
+                    pageBreakBefore: true,
+                    spacing: { before: 80, after: 80 },
+                    children: [new TextRun({ text: "C. REKAPITULASI HASIL MONITORING DAN EVALUASI", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                const wRec1 = Math.round(totalWidthTwips * 0.34);
+                const wRec2 = Math.round(totalWidthTwips * 0.12);
+                const wRec3 = Math.round(totalWidthTwips * 0.12);
+                const wRec4 = Math.round(totalWidthTwips * 0.12);
+                const wRec5 = totalWidthTwips - wRec1 - wRec2 - wRec3 - wRec4;
+
+                const recapTrs = document.querySelectorAll("#recap-tbody tr");
+                const recapRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("Aspek / Tahapan Monev", wRec1),
+                            makeHeaderCell("Skor Diperoleh", wRec2),
+                            makeHeaderCell("Skor Maksimal", wRec3),
+                            makeHeaderCell("Persentase", wRec4),
+                            makeHeaderCell("Catatan", wRec5)
+                        ]
+                    })
+                ];
+
+                recapTrs.forEach((tr, idx) => {
+                    const tds = tr.querySelectorAll("td");
+                    const isTotal = idx === recapTrs.length - 1;
+                    const fillCol = isTotal ? "DBEAFE" : (idx % 2 === 1 ? "F8FAFC" : undefined);
+                    recapRows.push(new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(tds[0]?.innerText.trim() || "", wRec1, { bold: true, fill: fillCol }),
+                            makeBodyCell(tds[1]?.innerText.trim() || "0", wRec2, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol }),
+                            makeBodyCell(tds[2]?.innerText.trim() || "0", wRec3, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol }),
+                            makeBodyCell(tds[3]?.innerText.trim() || "0,0%", wRec4, { alignment: AlignmentType.CENTER, bold: true, color: "1E3A8A", fill: fillCol }),
+                            makeBodyCell(tds[4]?.innerText.trim() || "", wRec5, { bold: isTotal, fill: fillCol })
+                        ]
+                    }));
+                });
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wRec1, wRec2, wRec3, wRec4, wRec5],
+                    rows: recapRows
+                }));
+
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 60, after: 140 },
+                    children: [new TextRun({ text: document.getElementById("keterangan-predikat-text").innerText.trim(), italics: true, size: 18, font: "Calibri", color: "475569" })]
+                }));
+
+                // 6. Bagian D: Ringkasan Temuan & Dialog Reflektif
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 100, after: 80 },
+                    children: [new TextRun({ text: "D. RINGKASAN TEMUAN, DIALOG REFLEKTIF & REKOMENDASI", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                const wTem1 = Math.round(totalWidthTwips * 0.24);
+                const wTem2 = Math.round(totalWidthTwips * 0.38);
+                const wTem3 = totalWidthTwips - wTem1 - wTem2;
+
+                const temuanTrs = document.querySelectorAll("#table-temuan tbody tr");
+                const temuanRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("Fokus Refleksi & Temuan", wTem1),
+                            makeHeaderCell("Temuan Faktual / Hasil Dialog", wTem2),
+                            makeHeaderCell("Analisis & Rekomendasi Pembinaan", wTem3)
+                        ]
+                    })
+                ];
+
+                temuanTrs.forEach((tr, idx) => {
+                    const tds = tr.querySelectorAll("td");
+                    const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
+                    temuanRows.push(new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(tds[0]?.innerText.trim() || "", wTem1, { bold: true, fill: fillCol }),
+                            makeBodyCell(tds[1]?.innerText.trim() || "", wTem2, { fill: fillCol }),
+                            makeBodyCell(tds[2]?.innerText.trim() || "", wTem3, { fill: fillCol })
+                        ]
+                    }));
+                });
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wTem1, wTem2, wTem3],
+                    rows: temuanRows
+                }));
+
+                // 7. Bagian E: Rencana Tindak Lanjut (RTL)
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 160, after: 80 },
+                    children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                const wRtl1 = 580;
+                const wRtl2 = Math.round((totalWidthTwips - wRtl1) * 0.25);
+                const wRtl3 = Math.round((totalWidthTwips - wRtl1) * 0.29);
+                const wRtl4 = Math.round((totalWidthTwips - wRtl1) * 0.17);
+                const wRtl5 = Math.round((totalWidthTwips - wRtl1) * 0.13);
+                const wRtl6 = totalWidthTwips - wRtl1 - wRtl2 - wRtl3 - wRtl4 - wRtl5;
+
+                const rtlTrs = document.querySelectorAll("#rtl-tbody tr");
+                const rtlRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("No.", wRtl1),
+                            makeHeaderCell("Temuan Prioritas", wRtl2),
+                            makeHeaderCell("Tindak Lanjut", wRtl3),
+                            makeHeaderCell("Penanggung Jawab", wRtl4),
+                            makeHeaderCell("Target Waktu", wRtl5),
+                            makeHeaderCell("Bukti Progres", wRtl6)
+                        ]
+                    })
+                ];
+
+                rtlTrs.forEach((tr, idx) => {
+                    const tds = tr.querySelectorAll("td");
+                    const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
+                    rtlRows.push(new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(tds[0]?.innerText.trim() || String(idx + 1), wRtl1, { alignment: AlignmentType.CENTER, bold: true, fill: fillCol }),
+                            makeBodyCell(tds[1]?.innerText.trim() || "", wRtl2, { fill: fillCol }),
+                            makeBodyCell(tds[2]?.innerText.trim() || "", wRtl3, { fill: fillCol }),
+                            makeBodyCell(tds[3]?.innerText.trim() || "", wRtl4, { fill: fillCol }),
+                            makeBodyCell(tds[4]?.innerText.trim() || "", wRtl5, { fill: fillCol }),
+                            makeBodyCell(tds[5]?.innerText.trim() || "", wRtl6, { fill: fillCol })
+                        ]
+                    }));
+                });
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wRtl1, wRtl2, wRtl3, wRtl4, wRtl5, wRtl6],
+                    rows: rtlRows
+                }));
+
+                // 8. Bagian F: Catatan Kunjungan, Titi Mangsa & Tanda Tangan
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 160, after: 60 },
+                    children: [new TextRun({ text: "F. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                }));
+
+                const catAkhir = document.getElementById("field-catatan-akhir").innerText.trim() || "-";
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 0, after: 140 },
+                    children: [
+                        new TextRun({ text: "Catatan tambahan pengawas: ", bold: true, size: 19, font: "Calibri" }),
+                        new TextRun({ text: catAkhir, size: 19, font: "Calibri" })
+                    ]
+                }));
+
+                const titiMangsa = document.getElementById("field-titimangsa").innerText.trim();
+                sectionChildren.push(new Paragraph({
+                    alignment: AlignmentType.RIGHT,
+                    spacing: { before: 60, after: 80 },
+                    children: [new TextRun({ text: titiMangsa, bold: true, size: 20, font: "Calibri" })]
+                }));
+
+                const wSign1 = Math.floor(totalWidthTwips / 2);
+                const wSign2 = totalWidthTwips - wSign1;
+
+                const namaPengawas = document.getElementById("sign-pengawas").innerText.trim();
+                const nipPengawas = document.getElementById("sign-nip").innerText.trim();
+                const namaKepsek = document.getElementById("sign-kepsek").innerText.trim();
+                const nipKepsek = document.getElementById("sign-nip-kepsek").innerText.trim();
+
+                const signTable = new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wSign1, wSign2],
+                    rows: [
+                        new TableRow({
+                            tableHeader: true,
+                            cantSplit: true,
+                            children: [
+                                makeHeaderCell("Pengawas Sekolah,", wSign1),
+                                makeHeaderCell("Kepala Sekolah,", wSign2)
+                            ]
+                        }),
+                        new TableRow({
+                            cantSplit: true,
+                            children: [
+                                new TableCell({
+                                    width: { size: wSign1, type: WidthType.DXA },
+                                    borders: cellBorders,
+                                    margins: { top: 100, bottom: 100, left: 140, right: 140 },
+                                    children: [
+                                        new Paragraph({ spacing: { before: 0, after: 550 }, children: [new TextRun({ text: "" })] }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 20 },
+                                            children: [new TextRun({ text: namaPengawas, bold: true, underline: {}, size: 20, font: "Calibri" })]
+                                        }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 0 },
+                                            children: [new TextRun({ text: "NIP. " + nipPengawas, size: 19, font: "Calibri" })]
+                                        })
+                                    ]
+                                }),
+                                new TableCell({
+                                    width: { size: wSign2, type: WidthType.DXA },
+                                    borders: cellBorders,
+                                    margins: { top: 100, bottom: 100, left: 140, right: 140 },
+                                    children: [
+                                        new Paragraph({ spacing: { before: 0, after: 550 }, children: [new TextRun({ text: "" })] }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 20 },
+                                            children: [new TextRun({ text: namaKepsek, bold: true, underline: {}, size: 20, font: "Calibri" })]
+                                        }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 0 },
+                                            children: [new TextRun({ text: "NIP. " + nipKepsek, size: 19, font: "Calibri" })]
+                                        })
+                                    ]
+                                })
+                            ]
+                        })
+                    ]
+                });
+
+                sectionChildren.push(signTable);
+
+                // Bangun Dokumen .DOCX Resmi
+                const doc = new Document({
+                    creator: namaPengawas || "Pengawas Sekolah SMP",
+                    title: generateSmartFilename(),
+                    description: "Instrumen Monitoring dan Evaluasi Terpadu Jenjang SMP",
+                    sections: [{
+                        properties: {
+                            page: {
+                                size: {
+                                    width: isLandscape ? 16838 : 11906,
+                                    height: isLandscape ? 11906 : 16838,
+                                    orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT
+                                },
+                                margin: {
+                                    top: 794,    // ~1.4 cm
+                                    right: 794,  // ~1.4 cm
+                                    bottom: 794, // ~1.4 cm
+                                    left: 794    // ~1.4 cm
+                                }
+                            }
+                        },
+                        children: sectionChildren
+                    }]
+                });
+
+                const blob = await Packer.toBlob(doc);
+                const filename = generateSmartFilename();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                showToast(`File Word asli "${filename}" berhasil diunduh!`);
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal membuat file .docx: " + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
         }
 
         /**
@@ -1887,136 +2443,6 @@
             updateConnectionBadge();
             closeApiConfigModal();
             showToast("Konfigurasi URL Apps Script disimpan!");
-        }
-
-        /**
-         * ============================================================================
-         * UNDUH WORD (.DOC) PRESISI DENGAN PENAMAAN OTOMATIS NAMA PENGAWAS
-         * ============================================================================
-         */
-        function downloadWordDoc() {
-            try {
-                const clone = document.getElementById("document-container").cloneNode(true);
-
-                clone.querySelectorAll(".no-print").forEach(el => el.remove());
-
-                const origInputs = document.getElementById("document-container").querySelectorAll("input.kelas-input");
-                const cloneInputs = clone.querySelectorAll("input.kelas-input");
-                origInputs.forEach((inp, idx) => {
-                    const span = document.createElement("span");
-                    span.style.fontWeight = "bold";
-                    span.textContent = inp.value ? inp.value : "0";
-                    if (cloneInputs[idx] && cloneInputs[idx].parentNode) {
-                        cloneInputs[idx].parentNode.replaceChild(span, cloneInputs[idx]);
-                    }
-                });
-
-                const origSelects = document.getElementById("document-container").querySelectorAll("select.score-select");
-                const cloneSelects = clone.querySelectorAll("select.score-select");
-                origSelects.forEach((sel, idx) => {
-                    const span = document.createElement("span");
-                    span.style.fontWeight = "bold";
-                    span.textContent = sel.value === "" ? "" : sel.value;
-                    if (cloneSelects[idx] && cloneSelects[idx].parentNode) {
-                        cloneSelects[idx].parentNode.replaceChild(span, cloneSelects[idx]);
-                    }
-                });
-
-                clone.querySelectorAll("[contenteditable]").forEach(el => {
-                    el.removeAttribute("contenteditable");
-                    el.removeAttribute("data-placeholder");
-                });
-
-                const isLandscape = currentOrientation === "landscape";
-                const pageSizeCss = isLandscape ? "29.7cm 21.0cm" : "21.0cm 29.7cm";
-                const pageOrientationCss = isLandscape ? "landscape" : "portrait";
-
-                const htmlDoc = `
-                    <html xmlns:o='urn:schemas-microsoft-com:office:office'
-                          xmlns:w='urn:schemas-microsoft-com:office:word'
-                          xmlns='http://www.w3.org/TR/REC-html40'>
-                    <head>
-                        <meta charset='utf-8'>
-                        <title>${generateSmartFilename()}</title>
-                        <style>
-                            @page Section1 {
-                                size: ${pageSizeCss};
-                                mso-page-orientation: ${pageOrientationCss};
-                                margin: 1.4cm 1.4cm 1.4cm 1.4cm;
-                            }
-                            div.Section1 { page: Section1; }
-                            body {
-                                font-family: 'Calibri', 'Arial', sans-serif;
-                                font-size: 10pt;
-                                color: #111827;
-                                line-height: 1.35;
-                            }
-                            h2 {
-                                font-size: 12.5pt;
-                                text-align: center;
-                                margin-bottom: 4pt;
-                                text-transform: uppercase;
-                            }
-                            h3 {
-                                font-size: 10.5pt;
-                                font-weight: bold;
-                                color: #1e3a8a;
-                                margin-top: 12pt;
-                                margin-bottom: 4pt;
-                                text-transform: uppercase;
-                            }
-                            p { margin: 2pt 0 6pt 0; }
-                            table {
-                                width: 100%;
-                                border-collapse: collapse;
-                                table-layout: fixed;
-                                margin-bottom: 8pt;
-                                font-size: 9.5pt;
-                            }
-                            th, td {
-                                border: 1px solid #334155;
-                                padding: 4pt 6pt;
-                                vertical-align: top;
-                                word-wrap: break-word;
-                            }
-                            th {
-                                background-color: #1e3a8a;
-                                color: #ffffff;
-                                font-weight: bold;
-                                text-align: center;
-                            }
-                            .text-center { text-align: center; }
-                            .font-bold { font-weight: bold; }
-                            .underline { text-decoration: underline; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="Section1">
-                            ${clone.innerHTML}
-                        </div>
-                    </body>
-                    </html>
-                `;
-
-                const blob = new Blob(['\ufeff', htmlDoc], {
-                    type: 'application/msword;charset=utf-8'
-                });
-
-                const filename = generateSmartFilename();
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-
-                showToast(`File "${filename}" otomatis terunduh!`);
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal mengunduh file Word.", true);
-            }
         }
 
         /**
