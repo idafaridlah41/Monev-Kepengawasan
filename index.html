@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -130,6 +129,8 @@
             transition: all 0.18s ease;
             white-space: nowrap;
             flex-shrink: 0;
+            cursor: pointer;
+            touch-action: manipulation;
         }
         .program-tab.active {
             background-color: #1e3a8a;
@@ -187,6 +188,16 @@
 </head>
 <body class="pb-14">
 
+    <!-- Peringatan Jika Dibuka Offline dari Folder Unduhan (content:// atau file://) -->
+    <div id="offline-warning-banner" class="hidden no-print bg-amber-500 text-slate-950 px-4 py-2.5 text-xs font-medium border-b border-amber-600">
+        <div class="max-w-7xl mx-auto flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-sm shrink-0"></i>
+            <span>
+                <strong>Perhatian:</strong> Anda sedang membuka file ini dari penyimpanan lokal HP/Tablet (<code>content://</code>), sehingga browser memblokir tombol navigasi otomatis. Buka melalui tautan <strong>GitHub Pages</strong> atau <strong>Google Apps Script</strong> agar semua 7 tab menu & penyimpanan Google Sheets aktif.
+            </span>
+        </div>
+    </div>
+
     <!-- Notifikasi Toast -->
     <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
         <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium max-w-md ml-auto">
@@ -195,9 +206,8 @@
         </div>
     </div>
 
-    <!-- Header Ringkas & Navigasi Rapi (Tidak Menutupi Layar) -->
+    <!-- Header Ringkas & Navigasi Rapi -->
     <header class="no-print bg-white border-b border-slate-200 shadow-xs">
-        <!-- Baris 1: Identitas Aplikasi & Tombol Aksi Utama -->
         <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-blue-900 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -206,8 +216,8 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Instrumen Monev Terpadu SMP</h1>
-                        <span id="db-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                            Mode Lokal / GitHub
+                        <span id="db-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                            GitHub ↔ Sheets Aktif
                         </span>
                     </div>
                     <p class="text-[11px] text-slate-500 truncate">Regulasi Terbaru Kemendikdasmen • Klik kolom mana saja untuk mengedit</p>
@@ -216,7 +226,6 @@
 
             <!-- Grup Tombol Aksi -->
             <div class="flex flex-wrap items-center gap-1.5">
-                <!-- Toggle Portrait / Landscape -->
                 <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-medium">
                     <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition">
                         Portrait
@@ -226,37 +235,32 @@
                     </button>
                 </div>
 
-                <!-- Simpan ke Google Sheets -->
                 <button type="button" id="btn-save-db" onclick="saveToGoogleSheets()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <span>Simpan Sheets</span>
                 </button>
 
-                <!-- Riwayat DB -->
                 <button type="button" onclick="openHistoryModal()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1">
                     <i class="fa-solid fa-database"></i>
                     <span class="hidden sm:inline">Riwayat</span>
                 </button>
 
-                <!-- Unduh Word (.docx) Asli -->
                 <button type="button" id="btn-download-docx" onclick="downloadWordDocx()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                     <i class="fa-solid fa-file-word"></i>
                     <span>Unduh Word (.docx)</span>
                 </button>
 
-                <!-- Cetak PDF -->
                 <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition flex items-center gap-1" title="Cetak atau Simpan PDF">
                     <i class="fa-solid fa-print"></i>
                 </button>
 
-                <!-- Reset -->
                 <button type="button" onclick="openResetModal()" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium transition" title="Kosongkan formulir aktif">
                     <i class="fa-solid fa-rotate-left"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Baris 2: Menu Navigasi 7 Jenis Instrumen Monev (Scroll Horizontal Rapi) -->
+        <!-- Baris 2: Menu Navigasi 7 Jenis Instrumen Monev -->
         <div class="bg-slate-50 border-t border-slate-200">
             <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="program-tabs-container">
                 <button type="button" onclick="switchProgram('ASAS')" data-prog="ASAS" class="program-tab active px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
@@ -366,10 +370,9 @@
                             <td><div id="field-nip-kepsek" contenteditable="true" data-placeholder="Ketik NIP Kepala Sekolah..." oninput="syncKepsekNip()"></div></td>
                         </tr>
                         <tr>
-                            <td class="font-medium"><div id="label-koordinator" contenteditable="true">Nama Ketua / Koordinator Panitia</div></td>
+                            <td class="font-medium"><div id="label-koordinator" contenteditable="true">Nama Ketua / Koordinator Panitia ASAS</div></td>
                             <td><div id="field-koordinator" contenteditable="true" data-placeholder="Ketik nama Ketua/Koordinator Pelaksana..."></div></td>
                         </tr>
-                        <!-- Rincian Jumlah Peserta Didik per Kelas (VII, VIII, IX) + Total Otomatis -->
                         <tr>
                             <td class="font-medium"><div contenteditable="true">Jumlah Peserta Didik per Kelas</div></td>
                             <td>
@@ -402,7 +405,7 @@
                             <td><div id="field-objek-sasaran" contenteditable="true" data-placeholder="Contoh: 24 guru / 11 mata pelajaran"></div></td>
                         </tr>
                         <tr>
-                            <td class="font-medium"><div id="label-tanggal-kegiatan" contenteditable="true">Tanggal Pelaksanaan Kegiatan</div></td>
+                            <td class="font-medium"><div id="label-tanggal-kegiatan" contenteditable="true">Tanggal Pelaksanaan ASAS</div></td>
                             <td><div id="field-tgl-kegiatan" contenteditable="true" data-placeholder="Ketik tanggal/rentang pelaksanaan..."></div></td>
                         </tr>
                         <tr>
@@ -439,17 +442,50 @@
                 </p>
             </section>
 
-            <!-- WADAH DINAMIS 4 ASPEK INSTRUMEN MONEV (RINGKAS, PADAT & SESUAI REGULASI) -->
-            <div id="instruments-wrapper" class="space-y-6"></div>
+            <!-- WADAH 4 ASPEK INSTRUMEN MONEV (SUDAH TERISI AWAL SEHINGGA TIDAK PERNAH KOSONG) -->
+            <div id="instruments-wrapper" class="space-y-6">
+                <section class="instrument-section" data-inst-id="1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 tracking-wide">ASPEK 1 — PERENCANAAN DAN KESIAPAN ASAS</h3>
+                        <button type="button" onclick="addIndicatorRow(1)" class="no-print text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-300 px-2 py-0.5 rounded font-medium transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Tambah Baris
+                        </button>
+                    </div>
+                    <p contenteditable="true" class="text-xs italic text-slate-600 mb-2">Memverifikasi kesiapan administrasi, kepanitiaan, dan keselarasan perencanaan dengan TP semester berjalan.</p>
+                    <table class="monev-table mb-2" id="table-inst-1">
+                        <colgroup>
+                            <col style="width: 6%;">
+                            <col style="width: 50%;">
+                            <col style="width: 14%;">
+                            <col style="width: 30%;">
+                        </colgroup>
+                        <thead>
+                            <tr><th>No.</th><th>Indikator</th><th>Skor</th><th>Catatan Bukti</th></tr>
+                        </thead>
+                        <tbody id="tbody-inst-1">
+                            <tr><td class="text-center font-medium"><div contenteditable="true">1</div></td><td><div contenteditable="true">SK panitia, program kerja, jadwal, dan pembagian tugas penyusun/penelaah/pengawas tersedia jelas dan disosialisasikan.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
+                            <tr><td class="text-center font-medium"><div contenteditable="true">2</div></td><td><div contenteditable="true">Perencanaan asesmen mengacu pada CP terbaru (Kepka BSKAP No. 046/H/Kr/2025) dan Tujuan Pembelajaran (TP) yang telah diajarkan.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
+                            <tr><td class="text-center font-medium"><div contenteditable="true">3</div></td><td><div contenteditable="true">Kisi-kisi soal memuat identitas mapel, CP/TP, indikator soal, variasi level kognitif, bentuk soal, dan proporsi yang tepat.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
+                            <tr><td class="text-center font-medium"><div contenteditable="true">4</div></td><td><div contenteditable="true">Kunci jawaban, rubrik penskoran uraian/kinerja, dan pedoman pengolahan nilai tersedia lengkap sebelum pelaksanaan.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
+                            <tr><td class="text-center font-medium"><div contenteditable="true">5</div></td><td><div contenteditable="true">SOP pelaksanaan, pakta integritas, serta kesiapan ruang/perangkat CBT atau naskah cetak telah diverifikasi.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
+                            <tr><td class="text-center font-medium"><div contenteditable="true">6</div></td><td><div contenteditable="true">Perencanaan menyediakan akomodasi yang layak bagi murid berkebutuhan khusus / penyandang disabilitas.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="inst-note-box border border-slate-300 rounded p-2 bg-slate-50/50">
+                        <p contenteditable="true" class="text-xs font-semibold text-slate-700 mb-0.5">Catatan telaah perencanaan ASAS:</p>
+                        <div class="inst-summary-note min-h-[2.2rem] text-xs sm:text-sm text-slate-800" contenteditable="true" data-placeholder="Tuliskan ringkasan catatan di sini..."></div>
+                    </div>
+                </section>
+            </div>
 
-            <!-- LEMBAR REKAPITULASI HASIL MONEV -->
+            <!-- LEMBAR REKAPITULASI HASIL MONEV (BAGIAN C) -->
             <section class="mt-7 mb-6 page-break-before">
                 <div class="flex items-center justify-between mb-2">
                     <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 tracking-wide">
                         C. REKAPITULASI HASIL MONITORING DAN EVALUASI
                     </h3>
                     <span class="no-print text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
-                        Otomatis
+                        Terhitung Otomatis dari Skor Aspek 1–4
                     </span>
                 </div>
 
@@ -470,7 +506,43 @@
                             <th>Catatan</th>
                         </tr>
                     </thead>
-                    <tbody id="recap-tbody"></tbody>
+                    <tbody id="recap-tbody">
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">1. Perencanaan &amp; Kesiapan</div></td>
+                            <td class="text-center font-semibold" id="recap-obt-1">0</td>
+                            <td class="text-center" id="recap-max-1">0</td>
+                            <td class="text-center font-bold text-blue-900" id="recap-pct-1">0,0%</td>
+                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 1..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">2. Kualitas Instrumen</div></td>
+                            <td class="text-center font-semibold" id="recap-obt-2">0</td>
+                            <td class="text-center" id="recap-max-2">0</td>
+                            <td class="text-center font-bold text-blue-900" id="recap-pct-2">0,0%</td>
+                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 2..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">3. Observasi Pelaksanaan</div></td>
+                            <td class="text-center font-semibold" id="recap-obt-3">0</td>
+                            <td class="text-center" id="recap-max-3">0</td>
+                            <td class="text-center font-bold text-blue-900" id="recap-pct-3">0,0%</td>
+                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 3..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">4. Pengolahan &amp; Tindak Lanjut</div></td>
+                            <td class="text-center font-semibold" id="recap-obt-4">0</td>
+                            <td class="text-center" id="recap-max-4">0</td>
+                            <td class="text-center font-bold text-blue-900" id="recap-pct-4">0,0%</td>
+                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 4..."></div></td>
+                        </tr>
+                        <tr class="bg-blue-50 font-bold">
+                            <td class="bg-blue-100/70"><div contenteditable="true">TOTAL CAPAIAN</div></td>
+                            <td class="text-center bg-blue-100/70" id="recap-obt-total">0</td>
+                            <td class="text-center bg-blue-100/70" id="recap-max-total">0</td>
+                            <td class="text-center bg-blue-100/70 text-blue-950" id="recap-pct-total">0,0%</td>
+                            <td class="bg-blue-100/70"><div id="recap-predikat-total" contenteditable="true" class="text-blue-900 font-semibold" data-placeholder="Predikat otomatis"></div></td>
+                        </tr>
+                    </tbody>
                 </table>
                 <p id="keterangan-predikat-text" contenteditable="true" class="text-[11px] italic text-slate-600 mb-3">
                     Keterangan Predikat: 90–100% = Sangat Baik (Pertahankan); 80–89% = Baik (Penguatan spesifik); 70–79% = Cukup (Pembinaan terarah); 60–69% = Perlu Perbaikan Intensif; &lt;60% = Prioritas Pendampingan.
@@ -541,7 +613,32 @@
                             <th>Bukti Progres</th>
                         </tr>
                     </thead>
-                    <tbody id="rtl-tbody"></tbody>
+                    <tbody id="rtl-tbody">
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">1</div></td>
+                            <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">2</div></td>
+                            <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">3</div></td>
+                            <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
+                        </tr>
+                    </tbody>
                 </table>
             </section>
 
@@ -632,10 +729,10 @@
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200">
             <h4 class="text-base font-bold text-slate-900 mb-1">Koneksi Database Google Apps Script</h4>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-                Jika aplikasi ini dijalankan melalui <strong>GitHub Pages</strong>, tempelkan URL Web App dari Google Apps Script (<code>Code.gs</code>) di bawah ini agar tombol <em>Simpan Sheets</em> dan <em>Riwayat</em> terhubung langsung ke Google Spreadsheet Anda.
+                Aplikasi ini telah terhubung ke Web App Google Apps Script Anda untuk menyimpan dan memuat riwayat Monev ke Google Sheets.
             </p>
             <label class="block text-xs font-semibold text-slate-700 mb-1">URL Web App Google Apps Script:</label>
-            <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTtXVwT/exec" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono mb-4 focus:outline-none focus:border-blue-600">
+            <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono mb-4 focus:outline-none focus:border-blue-600">
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeApiConfigModal()" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
                 <button type="button" onclick="saveGasUrl()" class="px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold">Simpan URL</button>
@@ -663,11 +760,7 @@
     </div>
 
     <script>
-        /**
-         * ============================================================================
-         * BANK DATA 7 INSTRUMEN MONEV TERPADU (DISEDERHANAKAN & BERBASIS REGULASI)
-         * ============================================================================
-         */
+        // BANK DATA 7 INSTRUMEN MONEV TERPADU (BERBASIS REGULASI TERBARU KEMENDIKDASMEN)
         const MONEV_PROGRAMS = {
             ASAS: {
                 code: "ASAS",
@@ -1192,51 +1285,565 @@
         let activeProgramKey = "ASAS";
         let currentOrientation = "portrait";
         let currentRecordId = "";
-        const LOCAL_DRAFT_PREFIX = "monev_kemendikdasmen_v2_";
+        const LOCAL_DRAFT_PREFIX = "monev_kemendikdasmen_v3_";
         const GAS_URL_STORAGE_KEY = "monev_gas_webapp_url";
         const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTtXVwT/exec";
 
-        /**
-         * Inisialisasi Aplikasi
-         */
+        // Inisialisasi Aplikasi
         window.addEventListener("DOMContentLoaded", () => {
+            if (window.location.protocol === "content:" || window.location.protocol === "file:") {
+                const warn = document.getElementById("offline-warning-banner");
+                if (warn) warn.classList.remove("hidden");
+            }
+
             if (!localStorage.getItem(GAS_URL_STORAGE_KEY) && DEFAULT_GAS_WEBAPP_URL) {
                 localStorage.setItem(GAS_URL_STORAGE_KEY, DEFAULT_GAS_WEBAPP_URL);
             }
             updateConnectionBadge();
+
+            const tabsContainer = document.getElementById("program-tabs-container");
+            if (tabsContainer) {
+                tabsContainer.addEventListener("click", (e) => {
+                    const btn = e.target.closest("button[data-prog]");
+                    if (btn && btn.dataset.prog) {
+                        e.preventDefault();
+                        switchProgram(btn.dataset.prog, true);
+                    }
+                });
+            }
+
             switchProgram("ASAS", false);
-// ... existing code ... -->
+            document.getElementById("document-container").addEventListener("input", () => {
+                autoSaveLocalDraft();
+            });
+        });
+
+        // Berpindah antar 7 Program Monev
+        function switchProgram(progKey, saveCurrentFirst = true) {
+            if (saveCurrentFirst) {
+                saveLocalDraftForProgram(activeProgramKey);
+            }
+
+            activeProgramKey = progKey;
+            const prog = MONEV_PROGRAMS[progKey];
+            if (!prog) return;
+
+            document.querySelectorAll(".program-tab").forEach(btn => {
+                if (btn.dataset.prog === progKey) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            document.getElementById("doc-main-title").innerHTML = prog.titleHtml;
+            document.getElementById("doc-sub-title").textContent = prog.subTitle;
+            document.getElementById("doc-regulasi-badge").textContent = prog.regulasi;
+
+            document.getElementById("label-koordinator").textContent = prog.labelKoordinator;
+            document.getElementById("label-objek-sasaran").textContent = prog.labelObjek;
+            document.getElementById("label-tanggal-kegiatan").textContent = prog.labelTanggal;
+
+            renderInstrumentsForProgram(prog);
+            renderRecapTableForProgram(prog);
+            renderInitialRtl();
+
+            currentRecordId = "";
+            document.getElementById("current-session-id").textContent = "Baru";
+
+            loadLocalDraftForProgram(progKey);
+            recalculateScores();
+            updateFilenamePreview();
+        }
+
+        // Render 4 Aspek Instrumen untuk Program Aktif
+        function renderInstrumentsForProgram(prog) {
+            const wrapper = document.getElementById("instruments-wrapper");
+            wrapper.innerHTML = "";
+
+            prog.dimensions.forEach((dim, dIdx) => {
+                const instNum = dIdx + 1;
+                const section = document.createElement("section");
+                section.className = "instrument-section";
+                section.dataset.instId = instNum;
+
+                let rowsHtml = "";
+                dim.items.forEach((text, idx) => {
+                    rowsHtml += `
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">${idx + 1}</div></td>
+                            <td><div contenteditable="true">${text}</div></td>
+                            <td class="text-center align-middle">
+                                <select class="score-select" data-inst="${instNum}" onchange="recalculateScores(); autoSaveLocalDraft();">
+                                    <option value="">-</option>
+                                    <option value="4">4</option>
+                                    <option value="3">3</option>
+                                    <option value="2">2</option>
+                                    <option value="1">1</option>
+                                    <option value="NA">NA</option>
+                                </select>
+                            </td>
+                            <td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td>
+                        </tr>
+                    `;
+                });
+
+                section.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 tracking-wide">${dim.title}</h3>
+                        <button type="button" onclick="addIndicatorRow(${instNum})" class="no-print text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-300 px-2 py-0.5 rounded font-medium transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Tambah Baris
+                        </button>
+                    </div>
+                    <p contenteditable="true" class="text-xs italic text-slate-600 mb-2">${dim.goal}</p>
+                    <table class="monev-table mb-2" id="table-inst-${instNum}">
+                        <colgroup>
+                            <col style="width: 6%;">
+                            <col style="width: 50%;">
+                            <col style="width: 14%;">
+                            <col style="width: 30%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>${dim.col2}</th>
+                                <th>Skor</th>
+                                <th>Catatan Bukti</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-inst-${instNum}">
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
                     <div class="inst-note-box border border-slate-300 rounded p-2 bg-slate-50/50">
-                        <p contenteditable="true" class="inst-note-label text-xs font-semibold text-slate-700 mb-0.5">${dim.noteLabel}</p>
+                        <p contenteditable="true" class="text-xs font-semibold text-slate-700 mb-0.5">${dim.noteLabel}</p>
                         <div class="inst-summary-note min-h-[2.2rem] text-xs sm:text-sm text-slate-800" contenteditable="true" data-placeholder="Tuliskan ringkasan catatan di sini..."></div>
                     </div>
                 `;
                 wrapper.appendChild(section);
-// ... existing code ... -->
+            });
+        }
+
+        // Render Tabel Rekapitulasi Sesuai Jumlah Dimensi Program Aktif
+        function renderRecapTableForProgram(prog) {
+            const tbody = document.getElementById("recap-tbody");
+            tbody.innerHTML = "";
+
+            prog.dimensions.forEach((dim, idx) => {
+                const num = idx + 1;
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="font-medium"><div contenteditable="true">${dim.shortName}</div></td>
+                    <td class="text-center font-semibold" id="recap-obt-${num}">0</td>
+                    <td class="text-center" id="recap-max-${num}">0</td>
+                    <td class="text-center font-bold text-blue-900" id="recap-pct-${num}">0,0%</td>
+                    <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek ${num}..."></div></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const trTotal = document.createElement("tr");
+            trTotal.className = "bg-blue-50 font-bold";
+            trTotal.innerHTML = `
+                <td class="bg-blue-100/70"><div contenteditable="true">TOTAL CAPAIAN</div></td>
+                <td class="text-center bg-blue-100/70" id="recap-obt-total">0</td>
+                <td class="text-center bg-blue-100/70" id="recap-max-total">0</td>
+                <td class="text-center bg-blue-100/70 text-blue-950" id="recap-pct-total">0,0%</td>
+                <td class="bg-blue-100/70"><div id="recap-predikat-total" contenteditable="true" class="text-blue-900 font-semibold" data-placeholder="Predikat otomatis"></div></td>
+            `;
+            tbody.appendChild(trTotal);
+        }
+
+        // Hitung Otomatis Total Peserta Didik (Kelas VII + VIII + IX)
+        function calculateTotalSiswa() {
+            const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
+            const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
+            const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
+            document.getElementById("jml-total-siswa").textContent = v7 + v8 + v9;
+            autoSaveLocalDraft();
+        }
+
+        // Hitung Otomatis Skor & Persentase Setiap Dimensi dan Total
+        function recalculateScores() {
+            const prog = MONEV_PROGRAMS[activeProgramKey];
+            const dimCount = prog ? prog.dimensions.length : 4;
+            let grandObtained = 0;
+            let grandMax = 0;
+
+            for (let i = 1; i <= dimCount; i++) {
+                const selects = document.querySelectorAll(`select.score-select[data-inst="${i}"]`);
+                let obtained = 0;
+                let validCount = 0;
+
+                selects.forEach(sel => {
+                    const val = sel.value;
+                    if (val === "4" || val === "3" || val === "2" || val === "1") {
+                        obtained += parseInt(val, 10);
+                        validCount += 1;
+                    }
+                });
+
+                const maxScore = validCount * 4;
+                const pct = maxScore > 0 ? (obtained / maxScore) * 100 : 0;
+
+                const obtEl = document.getElementById(`recap-obt-${i}`);
+                const maxEl = document.getElementById(`recap-max-${i}`);
+                const pctEl = document.getElementById(`recap-pct-${i}`);
+
+                if (obtEl) obtEl.textContent = obtained;
+                if (maxEl) maxEl.textContent = maxScore;
+                if (pctEl) pctEl.textContent = pct.toFixed(1).replace('.', ',') + "%";
+
+                grandObtained += obtained;
+                grandMax += maxScore;
+            }
+
+            const totalPct = grandMax > 0 ? (grandObtained / grandMax) * 100 : 0;
+            const totObtEl = document.getElementById("recap-obt-total");
+            const totMaxEl = document.getElementById("recap-max-total");
+            const totPctEl = document.getElementById("recap-pct-total");
+
+            if (totObtEl) totObtEl.textContent = grandObtained;
+            if (totMaxEl) totMaxEl.textContent = grandMax;
+            if (totPctEl) totPctEl.textContent = totalPct.toFixed(1).replace('.', ',') + "%";
+
+            const predikatEl = document.getElementById("recap-predikat-total");
+            if (predikatEl) {
+                if (grandMax === 0) {
+                    predikatEl.textContent = "";
+                } else if (totalPct >= 90) {
+                    predikatEl.textContent = "Sangat Baik";
+                } else if (totalPct >= 80) {
+                    predikatEl.textContent = "Baik";
+                } else if (totalPct >= 70) {
+                    predikatEl.textContent = "Cukup";
+                } else if (totalPct >= 60) {
+                    predikatEl.textContent = "Perlu Perbaikan Intensif";
+                } else {
+                    predikatEl.textContent = "Prioritas Pendampingan";
+                }
+            }
+        }
+
+        // Tambah Baris Indikator & Baris RTL Secara Dinamis
+        function addIndicatorRow(instId) {
+            const tbody = document.getElementById(`tbody-inst-${instId}`);
+            const nextNum = tbody.children.length + 1;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="text-center font-medium"><div contenteditable="true">${nextNum}</div></td>
+                <td><div contenteditable="true" data-placeholder="Tuliskan indikator tambahan..."></div></td>
+                <td class="text-center align-middle">
+                    <select class="score-select" data-inst="${instId}" onchange="recalculateScores(); autoSaveLocalDraft();">
+                        <option value="">-</option>
+                        <option value="4">4</option>
+                        <option value="3">3</option>
+                        <option value="2">2</option>
+                        <option value="1">1</option>
+                        <option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td>
+            `;
+            tbody.appendChild(tr);
+            showToast(`Baris indikator ke-${nextNum} ditambahkan.`);
+            autoSaveLocalDraft();
+        }
+
+        function renderInitialRtl() {
+            const tbody = document.getElementById("rtl-tbody");
+            tbody.innerHTML = "";
+            for (let i = 1; i <= 3; i++) {
+                addRtlRow(i, false);
+            }
+        }
+
+        function addRtlRow(customNumber = null, triggerSave = true) {
+            const tbody = document.getElementById("rtl-tbody");
+            const rowNum = customNumber || (tbody.children.length + 1);
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="text-center font-medium"><div contenteditable="true">${rowNum}</div></td>
+                <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
+                <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
+            `;
+            tbody.appendChild(tr);
+            if (triggerSave) autoSaveLocalDraft();
+        }
+
+        // Sinkronisasi Otomatis Identitas Pengawas, Kepala Sekolah & Titi Mangsa
+        function syncPengawasInfo() {
+            const pengawas = document.getElementById("field-pengawas").innerText.trim();
+            const nip = document.getElementById("field-nip").innerText.trim();
+            document.getElementById("sign-pengawas").innerText = pengawas || "................................................";
+            document.getElementById("sign-nip").innerText = nip || "........................................";
+            updateFilenamePreview();
+        }
+
+        function syncKepsekName() {
+            const kepsek = document.getElementById("field-kepsek").innerText.trim();
+            document.getElementById("sign-kepsek").innerText = kepsek || "................................................";
+        }
+
+        function syncKepsekNip() {
+            const nipKepsek = document.getElementById("field-nip-kepsek").innerText.trim();
+            document.getElementById("sign-nip-kepsek").innerText = nipKepsek || "........................................";
+        }
+
+        function syncTitiMangsa() {
+            const tgl = document.getElementById("field-tgl-monev").innerText.trim();
+            if (tgl) {
+                document.getElementById("field-titimangsa").innerText = `Garut, ${tgl}`;
+            }
+        }
+
+        // Penamaan File Unduhan Otomatis (.docx Asli)
+        function generateSmartFilename() {
+            const prog = MONEV_PROGRAMS[activeProgramKey] || MONEV_PROGRAMS.ASAS;
+            const rawPengawas = document.getElementById("field-pengawas").innerText.trim();
+            const rawSekolah = document.getElementById("field-sekolah").innerText.trim();
+
+            const sanitize = (str) => str
+                .replace(/[^a-zA-Z0-9\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '_');
+
+            const cleanPengawas = sanitize(rawPengawas) || "Pengawas";
+            const cleanSekolah = sanitize(rawSekolah);
+
+            if (cleanSekolah) {
+                return `${prog.filePrefix}_${cleanPengawas}_${cleanSekolah}.docx`;
+            }
+            return `${prog.filePrefix}_${cleanPengawas}.docx`;
+        }
+
+        function updateFilenamePreview() {
+            const previewEl = document.getElementById("filename-preview");
+            if (previewEl) {
+                previewEl.textContent = generateSmartFilename();
+            }
+        }
+
+        // Pengaturan Orientasi Kertas (Portrait / Landscape)
+        function setOrientation(mode) {
+            currentOrientation = mode;
+            const container = document.getElementById("document-container");
+            const btnP = document.getElementById("btn-portrait");
+            const btnL = document.getElementById("btn-landscape");
+
+            if (mode === "landscape") {
+                container.classList.remove("paper-portrait");
+                container.classList.add("paper-landscape");
+                btnL.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition";
+                btnP.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+            } else {
+                container.classList.remove("paper-landscape");
+                container.classList.add("paper-portrait");
+                btnP.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition";
+                btnL.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+            }
+            autoSaveLocalDraft();
+        }
+
+        // Generator File Microsoft Word (.DOCX) Asli
+        async function downloadWordDocx() {
+            if (typeof window.docx === "undefined") {
+                showToast("Pustaka pembuat Word sedang dimuat. Silakan coba sesaat lagi atau gunakan Cetak / PDF.", true);
+                return;
+            }
+
+            const btn = document.getElementById("btn-download-docx");
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Membuat .docx...</span>`;
+
+            try {
+                const {
+                    Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+                    WidthType, AlignmentType, BorderStyle, PageOrientation, ShadingType,
+                    VerticalAlign
+                } = window.docx;
+
+                const isLandscape = currentOrientation === "landscape";
+                const totalWidthTwips = isLandscape ? 15250 : 10318;
+
+                const borderDef = {
+                    style: BorderStyle.SINGLE,
+                    size: 6,
+                    color: "475569"
+                };
+                const cellBorders = {
+                    top: borderDef,
+                    bottom: borderDef,
+                    left: borderDef,
+                    right: borderDef
+                };
+
+                const cellMargins = {
+                    top: 60,
+                    bottom: 60,
+                    left: 95,
+                    right: 95
+                };
+
+                const makeParagraphs = (text, opts = {}) => {
+                    const lines = String(text || "").split(/\r?\n/);
+                    return lines.map(line => new Paragraph({
+                        alignment: opts.alignment || AlignmentType.LEFT,
+                        keepNext: !!opts.keepNext,
+                        spacing: { before: opts.spaceBefore || 0, after: opts.spaceAfter || 30, line: 245 },
+                        children: [
+                            new TextRun({
+                                text: line,
+                                bold: !!opts.bold,
+                                italics: !!opts.italics,
+                                underline: opts.underline ? {} : undefined,
+                                size: opts.size || 19,
+                                color: opts.color || "111827",
+                                font: "Calibri"
+                            })
+                        ]
+                    }));
+                };
+
+                const makeHeaderCell = (text, widthTwips) => new TableCell({
+                    width: { size: widthTwips, type: WidthType.DXA },
+                    borders: cellBorders,
+                    margins: cellMargins,
+                    verticalAlign: VerticalAlign.CENTER,
+                    shading: { fill: "1E3A8A", type: ShadingType.CLEAR, color: "auto" },
+                    children: makeParagraphs(text, {
+                        bold: true,
+                        color: "FFFFFF",
+                        size: 18,
+                        alignment: AlignmentType.CENTER,
+                        spaceAfter: 0,
+                        keepNext: true
+                    })
+                });
+
+                const makeBodyCell = (text, widthTwips, opts = {}) => new TableCell({
+                    width: { size: widthTwips, type: WidthType.DXA },
+                    borders: cellBorders,
+                    margins: cellMargins,
+                    verticalAlign: VerticalAlign.TOP,
+                    shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR, color: "auto" } : undefined,
+                    children: makeParagraphs(text, {
+                        bold: !!opts.bold,
+                        italics: !!opts.italics,
+                        underline: !!opts.underline,
+                        color: opts.color || "111827",
+                        size: opts.size || 18,
+                        alignment: opts.alignment || AlignmentType.LEFT,
+                        spaceAfter: 0
+                    })
+                });
+
+                const sectionChildren = [];
+
+                // 1. Judul & Regulasi
+                const rawTitle = document.getElementById("doc-main-title").innerText.trim();
+                const rawSub = document.getElementById("doc-sub-title").innerText.trim();
+                const rawReg = document.getElementById("doc-regulasi-badge").innerText.trim();
+
+                rawTitle.split(/\r?\n/).forEach(line => {
+                    sectionChildren.push(new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 0, after: 30 },
+                        children: [new TextRun({ text: line, bold: true, size: 25, font: "Calibri", color: "0F172A" })]
+                    }));
+                });
+
+                sectionChildren.push(new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 50 },
+                    children: [new TextRun({ text: rawSub, bold: true, size: 20, font: "Calibri", color: "334155" })]
+                }));
+
+                sectionChildren.push(new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 150 },
+                    children: [new TextRun({ text: rawReg, italics: true, size: 17, font: "Calibri", color: "1E3A8A" })]
+                }));
+
                 // 2. Bagian A: Identitas Sekolah Binaan
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 80, after: 80 },
-                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 60, after: 60 },
+                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const v7 = document.getElementById("jml-vii").value || "0";
-// ... existing code ... -->
+                const v8 = document.getElementById("jml-viii").value || "0";
+                const v9 = document.getElementById("jml-ix").value || "0";
+                const vTot = document.getElementById("jml-total-siswa").innerText.trim() || "0";
+
+                const npsnVal = document.getElementById("field-npsn").innerText.trim();
+                const kecVal = document.getElementById("field-kecamatan").innerText.trim();
+                const npsnKecStr = [npsnVal, kecVal].filter(Boolean).join(" / ") || "-";
+
+                const identitasRowsData = [
+                    ["Nama Sekolah", document.getElementById("field-sekolah").innerText.trim()],
+                    ["NPSN / Kecamatan", npsnKecStr],
+                    ["Alamat Sekolah", document.getElementById("field-alamat").innerText.trim()],
+                    ["Nama Kepala Sekolah", document.getElementById("field-kepsek").innerText.trim()],
+                    ["NIP Kepala Sekolah", document.getElementById("field-nip-kepsek").innerText.trim()],
+                    [document.getElementById("label-koordinator").innerText.trim(), document.getElementById("field-koordinator").innerText.trim()],
+                    ["Jumlah Peserta Didik per Kelas", `Kelas VII: ${v7} org | Kelas VIII: ${v8} org | Kelas IX: ${v9} org (Total: ${vTot} orang)`],
+                    [document.getElementById("label-objek-sasaran").innerText.trim(), document.getElementById("field-objek-sasaran").innerText.trim()],
+                    [document.getElementById("label-tanggal-kegiatan").innerText.trim(), document.getElementById("field-tgl-kegiatan").innerText.trim()],
+                    ["Tanggal Monev", document.getElementById("field-tgl-monev").innerText.trim()],
+                    ["Semester / Tahun Pelajaran", document.getElementById("field-periode").innerText.trim()],
+                    ["Pengawas Sekolah", document.getElementById("field-pengawas").innerText.trim()],
+                    ["NIP Pengawas", document.getElementById("field-nip").innerText.trim()],
+                    ["Jabatan / Instansi", document.getElementById("field-instansi").innerText.trim()]
+                ];
+
+                const wId1 = Math.round(totalWidthTwips * 0.35);
+                const wId2 = totalWidthTwips - wId1;
+
+                const identitasTableRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("Komponen Data", wId1),
+                            makeHeaderCell("Isian / Keterangan", wId2)
+                        ]
+                    }),
+                    ...identitasRowsData.map((pair, idx) => new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(pair[0], wId1, { bold: true, fill: idx % 2 === 1 ? "F8FAFC" : undefined }),
+                            makeBodyCell(pair[1], wId2, { bold: pair[0] === "Pengawas Sekolah", fill: idx % 2 === 1 ? "F8FAFC" : undefined })
+                        ]
+                    }))
+                ];
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wId1, wId2],
+                    rows: identitasTableRows
+                }));
+
                 // 3. Bagian B: Petunjuk Pengisian
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 160, after: 60 },
-                    children: [new TextRun({ text: "B. PETUNJUK PENGISIAN & KRITERIA SKOR", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 140, after: 40 },
+                    children: [new TextRun({ text: "B. PETUNJUK PENGISIAN & KRITERIA SKOR", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 sectionChildren.push(new Paragraph({
-                    spacing: { before: 0, after: 140 },
-                    children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 19, font: "Calibri", color: "334155" })]
+                    spacing: { before: 0, after: 120 },
+                    children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 18, font: "Calibri", color: "334155" })]
                 }));
 
                 // 4. Instrumen 4 Aspek (Kolom No. Ramping & Presisi)
-                const wNo = 580; // ~1.02 cm presisi
-                const wSkor = 1150; // ~2.03 cm
+                const wNo = 560; // ~0.99 cm
+                const wSkor = 1100; // ~1.94 cm
                 const wInd = Math.round((totalWidthTwips - wNo - wSkor) * 0.62);
                 const wBukti = totalWidthTwips - wNo - wSkor - wInd;
 
@@ -1247,81 +1854,756 @@
                     const tableEl = sec.querySelector("table");
                     const ths = tableEl.querySelectorAll("thead th");
                     const trs = tableEl.querySelectorAll("tbody tr");
-                    const noteTitle = sec.querySelector(".inst-note-label")?.innerText.trim() || "Catatan:";
-                    const noteVal = sec.querySelector(".inst-summary-note")?.innerText.trim() || "";
+                    const noteBox = sec.querySelector(".inst-note-box");
+                    const noteTitle = noteBox ? noteBox.querySelector("p").innerText.trim() : "Catatan:";
+                    const noteVal = sec.querySelector(".inst-summary-note").innerText.trim();
 
                     sectionChildren.push(new Paragraph({
                         keepNext: true,
-                        spacing: { before: 160, after: 40 },
-                        children: [new TextRun({ text: h3Text, bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                        spacing: { before: 140, after: 30 },
+                        children: [new TextRun({ text: h3Text, bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                     }));
 
                     sectionChildren.push(new Paragraph({
                         keepNext: true,
-                        spacing: { before: 0, after: 80 },
-                        children: [new TextRun({ text: goalText, italics: true, size: 18, font: "Calibri", color: "475569" })]
+                        spacing: { before: 0, after: 60 },
+                        children: [new TextRun({ text: goalText, italics: true, size: 17, font: "Calibri", color: "475569" })]
                     }));
-// ... existing code ... -->
+
+                    const rows = [
+                        new TableRow({
+                            tableHeader: true,
+                            cantSplit: true,
+                            children: [
+                                makeHeaderCell(ths[0]?.innerText.trim() || "No.", wNo),
+                                makeHeaderCell(ths[1]?.innerText.trim() || "Indikator", wInd),
+                                makeHeaderCell(ths[2]?.innerText.trim() || "Skor", wSkor),
+                                makeHeaderCell(ths[3]?.innerText.trim() || "Catatan Bukti", wBukti)
+                            ]
+                        })
+                    ];
+
+                    trs.forEach((tr, rIdx) => {
+                        const tds = tr.querySelectorAll("td");
+                        const noVal = tds[0]?.innerText.trim() || String(rIdx + 1);
+                        const indVal = tds[1]?.innerText.trim() || "";
+                        const selEl = tds[2]?.querySelector("select");
+                        const skorVal = selEl ? selEl.value : (tds[2]?.innerText.trim() || "");
+                        const buktiVal = tds[3]?.innerText.trim() || "";
+                        const rowFill = rIdx % 2 === 1 ? "F8FAFC" : undefined;
+
+                        rows.push(new TableRow({
+                            cantSplit: true,
+                            children: [
+                                makeBodyCell(noVal, wNo, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
+                                makeBodyCell(indVal, wInd, { fill: rowFill }),
+                                makeBodyCell(skorVal, wSkor, { alignment: AlignmentType.CENTER, bold: true, fill: rowFill }),
+                                makeBodyCell(buktiVal, wBukti, { fill: rowFill })
+                            ]
+                        }));
+                    });
+
+                    sectionChildren.push(new Table({
+                        width: { size: totalWidthTwips, type: WidthType.DXA },
+                        columnWidths: [wNo, wInd, wSkor, wBukti],
+                        rows: rows
+                    }));
+
+                    sectionChildren.push(new Paragraph({
+                        spacing: { before: 50, after: 100 },
+                        children: [
+                            new TextRun({ text: noteTitle + " ", bold: true, size: 18, font: "Calibri", color: "1E293B" }),
+                            new TextRun({ text: noteVal || "-", size: 18, font: "Calibri", color: "111827" })
+                        ]
+                    }));
+                });
+
                 // 5. Bagian C: Rekapitulasi Hasil Monev
                 sectionChildren.push(new Paragraph({
                     pageBreakBefore: true,
                     keepNext: true,
-                    spacing: { before: 80, after: 80 },
-                    children: [new TextRun({ text: "C. REKAPITULASI HASIL MONITORING DAN EVALUASI", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 60, after: 60 },
+                    children: [new TextRun({ text: "C. REKAPITULASI HASIL MONITORING DAN EVALUASI", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const wRec1 = Math.round(totalWidthTwips * 0.34);
-// ... existing code ... -->
+                const wRec2 = Math.round(totalWidthTwips * 0.12);
+                const wRec3 = Math.round(totalWidthTwips * 0.12);
+                const wRec4 = Math.round(totalWidthTwips * 0.12);
+                const wRec5 = totalWidthTwips - wRec1 - wRec2 - wRec3 - wRec4;
+
+                const recapTrs = document.querySelectorAll("#recap-tbody tr");
+                const recapRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("Aspek / Tahapan Monev", wRec1),
+                            makeHeaderCell("Skor Diperoleh", wRec2),
+                            makeHeaderCell("Skor Maksimal", wRec3),
+                            makeHeaderCell("Persentase", wRec4),
+                            makeHeaderCell("Catatan", wRec5)
+                        ]
+                    })
+                ];
+
+                recapTrs.forEach((tr, idx) => {
+                    const tds = tr.querySelectorAll("td");
+                    const isTotal = idx === recapTrs.length - 1;
+                    const fillCol = isTotal ? "DBEAFE" : (idx % 2 === 1 ? "F8FAFC" : undefined);
+                    recapRows.push(new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(tds[0]?.innerText.trim() || "", wRec1, { bold: true, fill: fillCol }),
+                            makeBodyCell(tds[1]?.innerText.trim() || "0", wRec2, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol }),
+                            makeBodyCell(tds[2]?.innerText.trim() || "0", wRec3, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol }),
+                            makeBodyCell(tds[3]?.innerText.trim() || "0,0%", wRec4, { alignment: AlignmentType.CENTER, bold: true, color: "1E3A8A", fill: fillCol }),
+                            makeBodyCell(tds[4]?.innerText.trim() || "", wRec5, { bold: isTotal, fill: fillCol })
+                        ]
+                    }));
+                });
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wRec1, wRec2, wRec3, wRec4, wRec5],
+                    rows: recapRows
+                }));
+
+                sectionChildren.push(new Paragraph({
+                    spacing: { before: 50, after: 120 },
+                    children: [new TextRun({ text: document.getElementById("keterangan-predikat-text").innerText.trim(), italics: true, size: 17, font: "Calibri", color: "475569" })]
+                }));
+
                 // 6. Bagian D: Ringkasan Temuan & Dialog Reflektif
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 100, after: 80 },
-                    children: [new TextRun({ text: "D. RINGKASAN TEMUAN, DIALOG REFLEKTIF & REKOMENDASI", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 80, after: 60 },
+                    children: [new TextRun({ text: "D. RINGKASAN TEMUAN, DIALOG REFLEKTIF & REKOMENDASI", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const wTem1 = Math.round(totalWidthTwips * 0.24);
-// ... existing code ... -->
+                const wTem2 = Math.round(totalWidthTwips * 0.38);
+                const wTem3 = totalWidthTwips - wTem1 - wTem2;
+
+                const temuanTrs = document.querySelectorAll("#table-temuan tbody tr");
+                const temuanRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("Fokus Refleksi & Temuan", wTem1),
+                            makeHeaderCell("Temuan Faktual / Hasil Dialog", wTem2),
+                            makeHeaderCell("Analisis & Rekomendasi Pembinaan", wTem3)
+                        ]
+                    })
+                ];
+
+                temuanTrs.forEach((tr, idx) => {
+                    const tds = tr.querySelectorAll("td");
+                    const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
+                    temuanRows.push(new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(tds[0]?.innerText.trim() || "", wTem1, { bold: true, fill: fillCol }),
+                            makeBodyCell(tds[1]?.innerText.trim() || "", wTem2, { fill: fillCol }),
+                            makeBodyCell(tds[2]?.innerText.trim() || "", wTem3, { fill: fillCol })
+                        ]
+                    }));
+                });
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wTem1, wTem2, wTem3],
+                    rows: temuanRows
+                }));
+
                 // 7. Bagian E: Rencana Tindak Lanjut (RTL)
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 160, after: 80 },
-                    children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 140, after: 60 },
+                    children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                 }));
 
-                const wRtl1 = 580;
-// ... existing code ... -->
+                const wRtl1 = 560;
+                const wRtl2 = Math.round((totalWidthTwips - wRtl1) * 0.25);
+                const wRtl3 = Math.round((totalWidthTwips - wRtl1) * 0.29);
+                const wRtl4 = Math.round((totalWidthTwips - wRtl1) * 0.17);
+                const wRtl5 = Math.round((totalWidthTwips - wRtl1) * 0.13);
+                const wRtl6 = totalWidthTwips - wRtl1 - wRtl2 - wRtl3 - wRtl4 - wRtl5;
+
+                const rtlTrs = document.querySelectorAll("#rtl-tbody tr");
+                const rtlRows = [
+                    new TableRow({
+                        tableHeader: true,
+                        cantSplit: true,
+                        children: [
+                            makeHeaderCell("No.", wRtl1),
+                            makeHeaderCell("Temuan Prioritas", wRtl2),
+                            makeHeaderCell("Tindak Lanjut", wRtl3),
+                            makeHeaderCell("Penanggung Jawab", wRtl4),
+                            makeHeaderCell("Target Waktu", wRtl5),
+                            makeHeaderCell("Bukti Progres", wRtl6)
+                        ]
+                    })
+                ];
+
+                rtlTrs.forEach((tr, idx) => {
+                    const tds = tr.querySelectorAll("td");
+                    const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
+                    rtlRows.push(new TableRow({
+                        cantSplit: true,
+                        children: [
+                            makeBodyCell(tds[0]?.innerText.trim() || String(idx + 1), wRtl1, { alignment: AlignmentType.CENTER, bold: true, fill: fillCol }),
+                            makeBodyCell(tds[1]?.innerText.trim() || "", wRtl2, { fill: fillCol }),
+                            makeBodyCell(tds[2]?.innerText.trim() || "", wRtl3, { fill: fillCol }),
+                            makeBodyCell(tds[3]?.innerText.trim() || "", wRtl4, { fill: fillCol }),
+                            makeBodyCell(tds[4]?.innerText.trim() || "", wRtl5, { fill: fillCol }),
+                            makeBodyCell(tds[5]?.innerText.trim() || "", wRtl6, { fill: fillCol })
+                        ]
+                    }));
+                });
+
+                sectionChildren.push(new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wRtl1, wRtl2, wRtl3, wRtl4, wRtl5, wRtl6],
+                    rows: rtlRows
+                }));
+
                 // 8. Bagian F: Catatan Kunjungan, Titi Mangsa & Tanda Tangan
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 160, after: 60 },
-                    children: [new TextRun({ text: "F. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 21, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 140, after: 50 },
+                    children: [new TextRun({ text: "F. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const catAkhir = document.getElementById("field-catatan-akhir").innerText.trim() || "-";
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 0, after: 140 },
+                    spacing: { before: 0, after: 110 },
                     children: [
-                        new TextRun({ text: "Catatan tambahan pengawas: ", bold: true, size: 19, font: "Calibri" }),
-                        new TextRun({ text: catAkhir, size: 19, font: "Calibri" })
+                        new TextRun({ text: "Catatan tambahan pengawas: ", bold: true, size: 18, font: "Calibri" }),
+                        new TextRun({ text: catAkhir, size: 18, font: "Calibri" })
                     ]
                 }));
 
                 const titiMangsa = document.getElementById("field-titimangsa").innerText.trim();
                 sectionChildren.push(new Paragraph({
-                    keepNext: true,
                     alignment: AlignmentType.RIGHT,
-                    spacing: { before: 60, after: 80 },
-                    children: [new TextRun({ text: titiMangsa, bold: true, size: 20, font: "Calibri" })]
+                    keepNext: true,
+                    spacing: { before: 40, after: 60 },
+                    children: [new TextRun({ text: titiMangsa, bold: true, size: 19, font: "Calibri" })]
                 }));
 
                 const wSign1 = Math.floor(totalWidthTwips / 2);
-// ... existing code ... -->
+                const wSign2 = totalWidthTwips - wSign1;
+
+                const namaPengawas = document.getElementById("sign-pengawas").innerText.trim();
+                const nipPengawas = document.getElementById("sign-nip").innerText.trim();
+                const namaKepsek = document.getElementById("sign-kepsek").innerText.trim();
+                const nipKepsek = document.getElementById("sign-nip-kepsek").innerText.trim();
+
+                const signTable = new Table({
+                    width: { size: totalWidthTwips, type: WidthType.DXA },
+                    columnWidths: [wSign1, wSign2],
+                    rows: [
+                        new TableRow({
+                            tableHeader: true,
+                            cantSplit: true,
+                            children: [
+                                makeHeaderCell("Pengawas Sekolah,", wSign1),
+                                makeHeaderCell("Kepala Sekolah,", wSign2)
+                            ]
+                        }),
+                        new TableRow({
+                            cantSplit: true,
+                            children: [
+                                new TableCell({
+                                    width: { size: wSign1, type: WidthType.DXA },
+                                    borders: cellBorders,
+                                    margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                                    children: [
+                                        new Paragraph({ spacing: { before: 0, after: 500 }, children: [new TextRun({ text: "" })] }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 20 },
+                                            children: [new TextRun({ text: namaPengawas, bold: true, underline: {}, size: 19, font: "Calibri" })]
+                                        }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 0 },
+                                            children: [new TextRun({ text: "NIP. " + nipPengawas, size: 18, font: "Calibri" })]
+                                        })
+                                    ]
+                                }),
+                                new TableCell({
+                                    width: { size: wSign2, type: WidthType.DXA },
+                                    borders: cellBorders,
+                                    margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                                    children: [
+                                        new Paragraph({ spacing: { before: 0, after: 500 }, children: [new TextRun({ text: "" })] }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 20 },
+                                            children: [new TextRun({ text: namaKepsek, bold: true, underline: {}, size: 19, font: "Calibri" })]
+                                        }),
+                                        new Paragraph({
+                                            spacing: { before: 0, after: 0 },
+                                            children: [new TextRun({ text: "NIP. " + nipKepsek, size: 18, font: "Calibri" })]
+                                        })
+                                    ]
+                                })
+                            ]
+                        })
+                    ]
+                });
+
+                sectionChildren.push(signTable);
+
+                const doc = new Document({
+                    creator: namaPengawas || "Pengawas Sekolah SMP",
+                    title: generateSmartFilename(),
+                    description: "Instrumen Monitoring dan Evaluasi Terpadu Jenjang SMP",
+                    sections: [{
+                        properties: {
+                            page: {
+                                size: {
+                                    width: isLandscape ? 16838 : 11906,
+                                    height: isLandscape ? 11906 : 16838,
+                                    orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT
+                                },
+                                margin: {
+                                    top: 720,    // ~1.27 cm agar tiap aspek muat utuh dalam 1 halaman
+                                    right: 750,  // ~1.32 cm
+                                    bottom: 720, // ~1.27 cm
+                                    left: 750    // ~1.32 cm
+                                }
+                            }
+                        },
+                        children: sectionChildren
+                    }]
+                });
+
+                const blob = await Packer.toBlob(doc);
+                const filename = generateSmartFilename();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                showToast(`File Word asli "${filename}" berhasil diunduh!`);
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal membuat file .docx: " + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // Serialisasi & Deserialisasi Data Formulir
+        function collectFormPayload() {
+            const container = document.getElementById("document-container");
+            const editables = Array.from(container.querySelectorAll("[contenteditable='true']")).map(el => el.innerHTML);
+            const selects = Array.from(container.querySelectorAll("select.score-select")).map(sel => sel.value);
+
+            const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
+            const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
+            const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
+            const totalSiswa = parseInt(document.getElementById("jml-total-siswa").innerText.trim(), 10) || (v7 + v8 + v9);
+
+            const getDimSummary = (idx) => {
+                const o = document.getElementById(`recap-obt-${idx}`)?.textContent || "0";
+                const m = document.getElementById(`recap-max-${idx}`)?.textContent || "0";
+                const p = document.getElementById(`recap-pct-${idx}`)?.textContent || "0,0%";
+                return `${o}/${m} (${p})`;
+            };
+
+            return {
+                idMonev: currentRecordId,
+                programKey: activeProgramKey,
+                orientation: currentOrientation,
+                meta: {
+                    jenisInstrumen: activeProgramKey,
+                    namaSekolah: document.getElementById("field-sekolah").innerText.trim(),
+                    npsn: document.getElementById("field-npsn").innerText.trim(),
+                    kecamatan: document.getElementById("field-kecamatan").innerText.trim(),
+                    namaKepsek: document.getElementById("field-kepsek").innerText.trim(),
+                    nipKepsek: document.getElementById("field-nip-kepsek").innerText.trim(),
+                    jmlVII: v7,
+                    jmlVIII: v8,
+                    jmlIX: v9,
+                    totalSiswa: totalSiswa,
+                    tanggalMonev: document.getElementById("field-tgl-monev").innerText.trim(),
+                    titiMangsa: document.getElementById("field-titimangsa").innerText.trim(),
+                    namaPengawas: document.getElementById("field-pengawas").innerText.trim(),
+                    nipPengawas: document.getElementById("field-nip").innerText.trim()
+                },
+                recap: {
+                    d1: getDimSummary(1),
+                    d2: getDimSummary(2),
+                    d3: getDimSummary(3),
+                    d4: getDimSummary(4),
+                    totalObt: document.getElementById("recap-obt-total")?.textContent || "0",
+                    totalMax: document.getElementById("recap-max-total")?.textContent || "0",
+                    totalPct: document.getElementById("recap-pct-total")?.textContent || "0,0%",
+                    predikat: document.getElementById("recap-predikat-total")?.innerText.trim() || ""
+                },
+                editables: editables,
+                selects: selects
+            };
+        }
+
+        function applyFormPayload(payload) {
+            if (!payload) return;
+
+            if (payload.programKey && payload.programKey !== activeProgramKey) {
+                switchProgram(payload.programKey, false);
+            }
+
+            if (payload.orientation) {
+                setOrientation(payload.orientation);
+            }
+
+            if (payload.meta) {
+                document.getElementById("jml-vii").value = payload.meta.jmlVII || "";
+                document.getElementById("jml-viii").value = payload.meta.jmlVIII || "";
+                document.getElementById("jml-ix").value = payload.meta.jmlIX || "";
+            }
+
+            const container = document.getElementById("document-container");
+            const editables = container.querySelectorAll("[contenteditable='true']");
+            if (payload.editables && payload.editables.length === editables.length) {
+                editables.forEach((el, idx) => {
+                    el.innerHTML = payload.editables[idx];
+                });
+            }
+
+            const selects = container.querySelectorAll("select.score-select");
+            if (payload.selects && payload.selects.length === selects.length) {
+                selects.forEach((sel, idx) => {
+                    sel.value = payload.selects[idx];
+                });
+            }
+
+            if (payload.idMonev) {
+                currentRecordId = payload.idMonev;
+                document.getElementById("current-session-id").textContent = currentRecordId;
+            }
+
+            recalculateScores();
+            updateFilenamePreview();
+        }
+
+        // Integrasi Google Apps Script & GitHub Pages
+        function isInsideAppsScript() {
+            return typeof google !== "undefined" && google.script && google.script.run;
+        }
+
         function getConfiguredGasUrl() {
-            const saved = localStorage.getItem(GAS_URL_STORAGE_KEY);
-            return (saved && saved.trim() !== "") ? saved.trim() : DEFAULT_GAS_WEBAPP_URL;
+            return localStorage.getItem(GAS_URL_STORAGE_KEY) || DEFAULT_GAS_WEBAPP_URL;
         }
 
         function updateConnectionBadge() {
-// ... existing code ... -->
-```
+            const badge = document.getElementById("db-badge");
+            if (isInsideAppsScript()) {
+                badge.textContent = "Terhubung Google Sheets";
+                badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+            } else if (getConfiguredGasUrl()) {
+                badge.textContent = "GitHub ↔ Sheets Aktif";
+                badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200";
+            } else {
+                badge.textContent = "Mode Lokal / GitHub";
+                badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200";
+            }
+        }
+
+        function saveToGoogleSheets() {
+            const payload = collectFormPayload();
+            saveLocalDraftForProgram(activeProgramKey);
+
+            const btn = document.getElementById("btn-save-db");
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>`;
+
+            if (isInsideAppsScript()) {
+                google.script.run
+                    .withSuccessHandler(res => {
+                        btn.disabled = false;
+                        btn.innerHTML = origHtml;
+                        if (res && res.success) {
+                            currentRecordId = res.idMonev;
+                            document.getElementById("current-session-id").textContent = currentRecordId;
+                            saveLocalDraftForProgram(activeProgramKey);
+                            showToast(res.message);
+                        } else {
+                            showToast(res?.message || "Gagal menyimpan ke Google Sheets.", true);
+                        }
+                    })
+                    .withFailureHandler(err => {
+                        btn.disabled = false;
+                        btn.innerHTML = origHtml;
+                        showToast("Error Apps Script: " + err.message, true);
+                    })
+                    .saveMonevToDatabase(payload);
+            } else {
+                const gasUrl = getConfiguredGasUrl();
+                if (!gasUrl) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    showToast("Draft tersimpan lokal di browser. Atur URL Web App untuk sinkron ke Google Sheets.", false);
+                    openApiConfigModal();
+                    return;
+                }
+
+                fetch(gasUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "save", payload: payload })
+                })
+                .then(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    if (!currentRecordId) {
+                        currentRecordId = "MNV-" + new Date().toISOString().slice(0,19).replace(/[-:T]/g, "");
+                        document.getElementById("current-session-id").textContent = currentRecordId;
+                    }
+                    showToast("Data terkirim ke Google Sheets via Apps Script!");
+                })
+                .catch(err => {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    showToast("Gagal mengirim data: " + err.message, true);
+                });
+            }
+        }
+
+        function openHistoryModal() {
+            const modal = document.getElementById("history-modal");
+            const container = document.getElementById("history-list-container");
+            modal.classList.remove("hidden");
+
+            const renderHistoryItems = (list) => {
+                if (!list || list.length === 0) {
+                    container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Belum ada data Monev yang tersimpan di Google Sheets.</div>`;
+                    return;
+                }
+                container.innerHTML = list.map(item => `
+                    <div class="p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">${item.jenisInstrumen}</span>
+                                <span class="font-bold text-sm text-slate-900">${item.namaSekolah}</span>
+                                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">${item.persentaseAkhir}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Pengawas: <strong>${item.namaPengawas}</strong> • Tgl: ${item.tanggalMonev} • ID: <code class="font-mono text-[11px]">${item.idMonev}</code>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="loadRecordFromDb('${item.idMonev}')" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+                                <i class="fa-solid fa-folder-open mr-1"></i>Buka
+                            </button>
+                            <button type="button" onclick="deleteRecordFromDb('${item.idMonev}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium" title="Hapus record">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join("");
+            };
+
+            if (isInsideAppsScript()) {
+                container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat data dari Google Sheets...</div>`;
+                google.script.run
+                    .withSuccessHandler(renderHistoryItems)
+                    .withFailureHandler(err => {
+                        container.innerHTML = `<div class="text-center py-6 text-sm text-rose-600">Gagal memuat riwayat: ${err.message}</div>`;
+                    })
+                    .getHistoryList();
+            } else {
+                const gasUrl = getConfiguredGasUrl();
+                if (!gasUrl) {
+                    container.innerHTML = `
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                            <p class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1"></i>URL Web App Belum Diatur</p>
+                            <p>Silakan klik tombol <strong>Atur URL Sheets</strong> di bilah atas dan tempelkan URL Web App Google Apps Script Anda untuk membaca riwayat dari Google Sheets.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengambil riwayat dari Google Sheets...</div>`;
+                fetch(`${gasUrl}?action=history`)
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res && res.success) {
+                            renderHistoryItems(res.data);
+                        } else {
+                            container.innerHTML = `<div class="text-center py-6 text-sm text-rose-600">Gagal memuat riwayat dari API.</div>`;
+                        }
+                    })
+                    .catch(err => {
+                        container.innerHTML = `<div class="text-center py-6 text-sm text-rose-600">Error koneksi: ${err.message}</div>`;
+                    });
+            }
+        }
+
+        function loadRecordFromDb(idMonev) {
+            showToast("Memuat data dari Google Sheets...");
+            if (isInsideAppsScript()) {
+                google.script.run
+                    .withSuccessHandler(res => {
+                        if (res && res.success) {
+                            applyFormPayload(res.payload);
+                            closeHistoryModal();
+                            showToast(`Data ${idMonev} berhasil dimuat!`);
+                        } else {
+                            showToast(res?.message || "Gagal memuat data.", true);
+                        }
+                    })
+                    .withFailureHandler(err => showToast("Error: " + err.message, true))
+                    .loadMonevById(idMonev);
+            } else {
+                const gasUrl = getConfiguredGasUrl();
+                fetch(`${gasUrl}?action=load&id=${encodeURIComponent(idMonev)}`)
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res && res.success) {
+                            applyFormPayload(res.payload);
+                            closeHistoryModal();
+                            showToast(`Data ${idMonev} berhasil dimuat!`);
+                        } else {
+                            showToast(res?.message || "Gagal memuat data.", true);
+                        }
+                    })
+                    .catch(err => showToast("Error: " + err.message, true));
+            }
+        }
+
+        function deleteRecordFromDb(idMonev) {
+            if (isInsideAppsScript()) {
+                google.script.run
+                    .withSuccessHandler(res => {
+                        if (res && res.success) {
+                            showToast(res.message);
+                            openHistoryModal();
+                        } else {
+                            showToast(res?.message || "Gagal menghapus.", true);
+                        }
+                    })
+                    .deleteMonevById(idMonev);
+            } else {
+                const gasUrl = getConfiguredGasUrl();
+                fetch(gasUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "delete", idMonev: idMonev })
+                }).then(() => {
+                    showToast("Permintaan hapus dikirim.");
+                    setTimeout(openHistoryModal, 800);
+                });
+            }
+        }
+
+        function startNewSession() {
+            currentRecordId = "";
+            document.getElementById("current-session-id").textContent = "Baru";
+            switchProgram(activeProgramKey, false);
+            closeHistoryModal();
+            showToast("Sesi formulir baru siap diisi.");
+        }
+
+        function closeHistoryModal() {
+            document.getElementById("history-modal").classList.add("hidden");
+        }
+
+        function openApiConfigModal() {
+            document.getElementById("gas-url-input").value = getConfiguredGasUrl();
+            document.getElementById("api-modal").classList.remove("hidden");
+        }
+
+        function closeApiConfigModal() {
+            document.getElementById("api-modal").classList.add("hidden");
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById("gas-url-input").value.trim() || DEFAULT_GAS_WEBAPP_URL;
+            localStorage.setItem(GAS_URL_STORAGE_KEY, url);
+            updateConnectionBadge();
+            closeApiConfigModal();
+            showToast("Konfigurasi URL Apps Script disimpan!");
+        }
+
+        // Auto-Save & Load Draft Lokal Per Jenis Program
+        let draftTimer = null;
+        function autoSaveLocalDraft() {
+            clearTimeout(draftTimer);
+            draftTimer = setTimeout(() => saveLocalDraftForProgram(activeProgramKey), 600);
+        }
+
+        function saveLocalDraftForProgram(progKey) {
+            try {
+                const payload = collectFormPayload();
+                localStorage.setItem(LOCAL_DRAFT_PREFIX + progKey, JSON.stringify(payload));
+            } catch (e) {
+                console.warn("Gagal menyimpan draft lokal:", e);
+            }
+        }
+
+        function loadLocalDraftForProgram(progKey) {
+            try {
+                const raw = localStorage.getItem(LOCAL_DRAFT_PREFIX + progKey);
+                if (!raw) return;
+                const payload = JSON.parse(raw);
+                applyFormPayload(payload);
+            } catch (e) {
+                console.warn("Gagal memuat draft lokal:", e);
+            }
+        }
+
+        // Modal Reset
+        function openResetModal() {
+            document.getElementById("reset-modal").classList.remove("hidden");
+        }
+        function closeResetModal() {
+            document.getElementById("reset-modal").classList.add("hidden");
+        }
+        function confirmReset() {
+            localStorage.removeItem(LOCAL_DRAFT_PREFIX + activeProgramKey);
+            closeResetModal();
+            switchProgram(activeProgramKey, false);
+            document.getElementById("jml-vii").value = "";
+            document.getElementById("jml-viii").value = "";
+            document.getElementById("jml-ix").value = "";
+            document.getElementById("jml-total-siswa").textContent = "0";
+            showToast("Isian instrumen aktif telah dikosongkan.");
+        }
+
+        // Notifikasi Toast
+        let toastTimeout = null;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            const iconEl = document.getElementById("toast-icon");
+
+            msgEl.textContent = msg;
+            iconEl.className = isError
+                ? "fa-solid fa-circle-xmark text-rose-400 text-base shrink-0"
+                : "fa-solid fa-circle-check text-emerald-400 text-base shrink-0";
+
+            toast.classList.remove("hidden");
+            setTimeout(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            }, 10);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-2", "opacity-0");
+                setTimeout(() => toast.classList.add("hidden"), 300);
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
