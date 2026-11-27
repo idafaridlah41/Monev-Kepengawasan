@@ -383,9 +383,6 @@
                 margin-top: 40px !important;
             }
             /* Mode Partisi Cetak PDF (Hanya Perencanaan & Pelaksanaan: Aspek 1 & 3) */
-            body.print-partial-mode .print-hide-in-partial {
-                display: none !important;
-            }
             body.print-partial-mode .print-page-break-partial {
                 page-break-before: always !important;
                 break-before: page !important;
@@ -395,6 +392,11 @@
                 break-before: auto !important;
                 margin-top: 6px !important;
             }
+        }
+
+        /* Tampilan Layar & Cetak Otomatis Mengikuti Pilihan Output Partisi (Aspek 1 & 3) */
+        body.partial-scope-active .print-hide-in-partial {
+            display: none !important;
         }
     </style>
 </head>
@@ -1975,6 +1977,7 @@
                 currentExportScope = savedScope;
                 const scopeSel = document.getElementById("export-scope-select");
                 if (scopeSel) scopeSel.value = savedScope;
+                document.body.classList.toggle("partial-scope-active", savedScope === "plan_exec");
             }
 
             if (window.location.protocol === "content:" || window.location.protocol === "file:") {
@@ -2468,13 +2471,14 @@
             const sel = document.getElementById("export-scope-select");
             currentExportScope = sel ? sel.value : "all";
             localStorage.setItem(EXPORT_SCOPE_STORAGE_KEY, currentExportScope);
+            document.body.classList.toggle("partial-scope-active", currentExportScope === "plan_exec");
             recalculateScores(false);
             updateFilenamePreview();
 
             if (currentExportScope === "plan_exec") {
-                showToast("Mode Output Partisi: Perencanaan & Pelaksanaan (Aspek 1 & 3 + Rekap & Pengesahan).");
+                showToast("Tampilan & Output Partisi: Perencanaan & Pelaksanaan (Aspek 1 & 3 + Rekap & Pengesahan).");
             } else {
-                showToast("Mode Output Lengkap: Seluruh Aspek 1–4, Rekap, Temuan, RTL & Pengesahan.");
+                showToast("Tampilan & Output Lengkap: Seluruh Aspek 1–4, Rekap, Temuan, RTL & Pengesahan.");
             }
         };
 
