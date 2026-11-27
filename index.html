@@ -29,9 +29,42 @@
             box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
             margin: 0 auto;
             transition: max-width 0.25s ease;
+            --screen-zoom: 1;
         }
-        .paper-portrait { max-width: 210mm; }
-        .paper-landscape { max-width: 297mm; }
+        .paper-portrait { max-width: calc(210mm * var(--screen-zoom)); }
+        .paper-landscape { max-width: calc(297mm * var(--screen-zoom)); }
+
+        /* Skala Perbesaran Tampilan Layar (Tidak memengaruhi Cetak PDF / Ekspor .docx) */
+        @media screen {
+            #document-container.zoom-active {
+                font-size: calc(1rem * var(--screen-zoom));
+            }
+            #document-container.zoom-active table.monev-table {
+                font-size: calc(0.84rem * var(--screen-zoom));
+            }
+            #document-container.zoom-active table.monev-table th {
+                font-size: calc(0.8rem * var(--screen-zoom));
+            }
+            #document-container.zoom-active select.score-select,
+            #document-container.zoom-active input.kelas-input {
+                font-size: calc(0.82rem * var(--screen-zoom));
+            }
+            #document-container.zoom-active select.preset-select {
+                font-size: calc(0.74rem * var(--screen-zoom));
+            }
+            #document-container.zoom-active .text-xs {
+                font-size: calc(0.75rem * var(--screen-zoom)) !important;
+                line-height: 1.45 !important;
+            }
+            #document-container.zoom-active .text-sm {
+                font-size: calc(0.875rem * var(--screen-zoom)) !important;
+                line-height: 1.45 !important;
+            }
+            #document-container.zoom-active .text-\[11px\] {
+                font-size: calc(11px * var(--screen-zoom)) !important;
+                line-height: 1.4 !important;
+            }
+        }
 
         /* Tabel Presisi & Anti-Tumpang Tindih */
         table.monev-table {
@@ -270,6 +303,19 @@
 
             <!-- Grup Tombol Aksi -->
             <div class="flex flex-wrap items-center gap-1.5">
+                <!-- Kontrol Perbesaran Teks Layar (Aksesibilitas) -->
+                <div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-medium" title="Atur besar tulisan di layar (tidak mengubah hasil PDF/Word)">
+                    <button type="button" onclick="changeScreenZoom(-10)" class="px-2 py-1 rounded-md text-slate-700 hover:bg-white hover:text-blue-900 font-bold transition" aria-label="Perkecil tulisan layar">
+                        A-
+                    </button>
+                    <button type="button" id="zoom-level-label" onclick="resetScreenZoom()" class="px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-bold min-w-[44px] text-center transition" title="Klik untuk kembali ke 100%">
+                        100%
+                    </button>
+                    <button type="button" onclick="changeScreenZoom(10)" class="px-2 py-1 rounded-md text-slate-700 hover:bg-white hover:text-blue-900 font-bold transition" aria-label="Perbesar tulisan layar">
+                        A+
+                    </button>
+                </div>
+
                 <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-medium">
                     <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition">
                         Portrait
@@ -1341,9 +1387,107 @@
         let activeProgramKey = "ASAS";
         let currentOrientation = "portrait";
         let currentRecordId = "";
+        let currentZoomPercent = 100;
+        const ZOOM_STORAGE_KEY = "monev_screen_zoom_pct";
         const LOCAL_DRAFT_PREFIX = "monev_kemendikdasmen_v3_";
+        const SHARED_IDENTITY_KEY = "monev_shared_identity_v1";
         const GAS_URL_STORAGE_KEY = "monev_gas_webapp_url";
         const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTtXVwT/exec";
+
+        // Sinkronisasi Identitas Umum Lintas 7 Tab Navigasi
+        function saveSharedIdentity() {
+            try {
+                const v7 = document.getElementById("jml-vii").value || "";
+                const v8 = document.getElementById("jml-viii").value || "";
+                const v9 = document.getElementById("jml-ix").value || "";
+                const sharedData = {
+                    sekolah: document.getElementById("field-sekolah").innerText.trim(),
+                    npsn: document.getElementById("field-npsn").innerText.trim(),
+                    kecamatan: document.getElementById("field-kecamatan").innerText.trim(),
+                    alamat: document.getElementById("field-alamat").innerText.trim(),
+                    kepsek: document.getElementById("field-kepsek").innerText.trim(),
+                    nipKepsek: document.getElementById("field-nip-kepsek").innerText.trim(),
+                    jmlVII: v7,
+                    jmlVIII: v8,
+                    jmlIX: v9,
+                    jmlTotal: document.getElementById("jml-total-siswa").innerText.trim(),
+                    periode: document.getElementById("field-periode").innerText.trim(),
+                    pengawas: document.getElementById("field-pengawas").innerText.trim(),
+                    nipPengawas: document.getElementById("field-nip").innerText.trim(),
+                    instansi: document.getElementById("field-instansi").innerText.trim()
+                };
+                localStorage.setItem(SHARED_IDENTITY_KEY, JSON.stringify(sharedData));
+            } catch (e) {
+                console.warn("Gagal menyimpan identitas bersama:", e);
+            }
+        }
+
+        function loadSharedIdentity() {
+            try {
+                const raw = localStorage.getItem(SHARED_IDENTITY_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+
+                document.getElementById("field-sekolah").innerText = d.sekolah || "";
+                document.getElementById("field-npsn").innerText = d.npsn || "";
+                document.getElementById("field-kecamatan").innerText = d.kecamatan || "";
+                document.getElementById("field-alamat").innerText = d.alamat || "";
+                document.getElementById("field-kepsek").innerText = d.kepsek || "";
+                document.getElementById("field-nip-kepsek").innerText = d.nipKepsek || "";
+                document.getElementById("jml-vii").value = d.jmlVII || "";
+                document.getElementById("jml-viii").value = d.jmlVIII || "";
+                document.getElementById("jml-ix").value = d.jmlIX || "";
+
+                const v7 = parseInt(d.jmlVII, 10) || 0;
+                const v8 = parseInt(d.jmlVIII, 10) || 0;
+                const v9 = parseInt(d.jmlIX, 10) || 0;
+                document.getElementById("jml-total-siswa").innerText = d.jmlTotal || String(v7 + v8 + v9);
+
+                if (d.periode) document.getElementById("field-periode").innerText = d.periode;
+                if (d.pengawas) document.getElementById("field-pengawas").innerText = d.pengawas;
+                if (d.nipPengawas) document.getElementById("field-nip").innerText = d.nipPengawas;
+                if (d.instansi) document.getElementById("field-instansi").innerText = d.instansi;
+
+                // Selaraskan otomatis ke blok tanda tangan & nama file unduhan
+                document.getElementById("sign-kepsek").innerText = d.kepsek || "................................................";
+                document.getElementById("sign-nip-kepsek").innerText = d.nipKepsek || "........................................";
+                document.getElementById("sign-pengawas").innerText = d.pengawas || "................................................";
+                document.getElementById("sign-nip").innerText = d.nipPengawas || "........................................";
+            } catch (e) {
+                console.warn("Gagal memuat identitas bersama:", e);
+            }
+        }
+
+        // Pengaturan Perbesaran Tampilan Teks di Layar (90% - 140%, khusus layar)
+        function applyScreenZoom(pct, savePref = true) {
+            currentZoomPercent = Math.min(140, Math.max(90, pct));
+            const container = document.getElementById("document-container");
+            const label = document.getElementById("zoom-level-label");
+            if (container) {
+                container.style.setProperty("--screen-zoom", (currentZoomPercent / 100).toFixed(2));
+                if (currentZoomPercent !== 100) {
+                    container.classList.add("zoom-active");
+                } else {
+                    container.classList.remove("zoom-active");
+                }
+            }
+            if (label) {
+                label.textContent = `${currentZoomPercent}%`;
+            }
+            if (savePref) {
+                localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoomPercent));
+            }
+        }
+
+        window.changeScreenZoom = function(delta) {
+            applyScreenZoom(currentZoomPercent + delta, true);
+            showToast(`Ukuran tampilan tulisan layar: ${currentZoomPercent}%`);
+        };
+
+        window.resetScreenZoom = function() {
+            applyScreenZoom(100, true);
+            showToast("Ukuran tampilan tulisan dikembalikan ke 100%.");
+        };
 
         // Berpindah Antar 7 Jenis Instrumen Monev & Merender Aspek 1, 2, 3, 4 Lengkap
         window.switchProgram = function(progKey, saveCurrentFirst = true) {
@@ -1378,6 +1522,7 @@
                 renderInitialRtl();
 
                 loadLocalDraftForProgram(progKey);
+                loadSharedIdentity();
 
                 recalculateScores(false);
                 updateFilenamePreview();
@@ -1446,6 +1591,11 @@
 
         // Inisialisasi Aplikasi
         window.addEventListener("DOMContentLoaded", () => {
+            const savedZoom = parseInt(localStorage.getItem(ZOOM_STORAGE_KEY), 10);
+            if (!isNaN(savedZoom) && savedZoom >= 90 && savedZoom <= 140) {
+                applyScreenZoom(savedZoom, false);
+            }
+
             if (window.location.protocol === "content:" || window.location.protocol === "file:") {
                 const warn = document.getElementById("offline-warning-banner");
                 if (warn) warn.classList.remove("hidden");
@@ -1482,6 +1632,7 @@
             window.switchProgram("ASAS", false);
 
             document.getElementById("document-container").addEventListener("input", () => {
+                saveSharedIdentity();
                 autoSaveLocalDraft();
             });
         });
@@ -1678,6 +1829,7 @@
             const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
             const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
             document.getElementById("jml-total-siswa").textContent = v7 + v8 + v9;
+            saveSharedIdentity();
             autoSaveLocalDraft();
         }
 
@@ -2682,6 +2834,7 @@
                 document.getElementById("current-session-id").textContent = currentRecordId;
             }
 
+            saveSharedIdentity();
             recalculateScores();
             updateFilenamePreview();
         }
@@ -2936,6 +3089,7 @@
 
         function saveLocalDraftForProgram(progKey) {
             try {
+                saveSharedIdentity();
                 const payload = collectFormPayload();
                 localStorage.setItem(LOCAL_DRAFT_PREFIX + progKey, JSON.stringify(payload));
             } catch (e) {
@@ -2963,13 +3117,27 @@
         }
         function confirmReset() {
             localStorage.removeItem(LOCAL_DRAFT_PREFIX + activeProgramKey);
+            localStorage.removeItem(SHARED_IDENTITY_KEY);
             closeResetModal();
-            switchProgram(activeProgramKey, false);
+            document.getElementById("field-sekolah").innerText = "";
+            document.getElementById("field-npsn").innerText = "";
+            document.getElementById("field-kecamatan").innerText = "";
+            document.getElementById("field-alamat").innerText = "";
+            document.getElementById("field-kepsek").innerText = "";
+            document.getElementById("field-nip-kepsek").innerText = "";
             document.getElementById("jml-vii").value = "";
             document.getElementById("jml-viii").value = "";
             document.getElementById("jml-ix").value = "";
             document.getElementById("jml-total-siswa").textContent = "0";
-            showToast("Isian instrumen aktif telah dikosongkan.");
+            document.getElementById("field-periode").innerText = "Tahun Pelajaran 2026/2027";
+            document.getElementById("field-pengawas").innerText = "Ida Faridlah, M.Ag.";
+            document.getElementById("field-nip").innerText = "197211141998022002";
+            document.getElementById("field-instansi").innerText = "Pengawas Sekolah Ahli Madya SMP • Dinas Pendidikan Kabupaten Garut";
+            syncKepsekName();
+            syncKepsekNip();
+            syncPengawasInfo();
+            switchProgram(activeProgramKey, false);
+            showToast("Isian instrumen aktif & identitas telah dikosongkan.");
         }
 
         // Notifikasi Toast
