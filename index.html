@@ -181,26 +181,74 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* Sidebar Navigasi Kiri & Auto-Hide */
+        #left-sidebar {
+            width: 248px;
+            background: linear-gradient(180deg, #0b192c 0%, #102542 100%);
+            border-right: 1px solid rgba(148, 163, 184, 0.16);
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+        }
+        body.sidebar-collapsed #left-sidebar {
+            transform: translateX(-100%);
+            margin-left: -248px;
+            pointer-events: none;
+        }
+        @media (max-width: 1023px) {
+            #left-sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                z-index: 45;
+                margin-left: 0 !important;
+                box-shadow: 0 20px 25px -5px rgba(2, 6, 23, 0.45);
+            }
+            body.sidebar-collapsed #left-sidebar {
+                transform: translateX(-105%);
+                pointer-events: none;
+            }
+        }
+
         .program-tab {
             transition: all 0.18s ease;
-            white-space: nowrap;
-            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            width: 100%;
+            text-align: left;
             cursor: pointer;
             user-select: none;
             -webkit-user-select: none;
             touch-action: manipulation;
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            color: #cbd5e1 !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
+        }
+        .program-tab:hover {
+            background-color: rgba(255, 255, 255, 0.11) !important;
+            color: #ffffff !important;
+            border-color: rgba(147, 197, 253, 0.35) !important;
         }
         .program-tab.active {
-            background-color: #1e3a8a !important;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
             color: #ffffff !important;
-            border-color: #1e3a8a !important;
-            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+            border-color: #60a5fa !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.38);
+        }
+        .program-tab.guide-tab {
+            background-color: rgba(16, 185, 129, 0.12) !important;
+            color: #a7f3d0 !important;
+            border-color: rgba(52, 211, 153, 0.28) !important;
+        }
+        .program-tab.guide-tab:hover {
+            background-color: rgba(16, 185, 129, 0.22) !important;
+            color: #ffffff !important;
         }
         .program-tab.guide-tab.active {
-            background-color: #047857 !important;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
             color: #ffffff !important;
-            border-color: #047857 !important;
-            box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25);
+            border-color: #34d399 !important;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.38);
         }
 
         /* Pengaturan Cetak / Print PDF — Presisi 3 Halaman Portrait (Identik dengan .docx) */
@@ -412,138 +460,111 @@
         </div>
     </div>
 
-    <!-- Notifikasi Toast -->
-    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium max-w-md ml-auto">
-            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0"></i>
-            <span id="toast-message">Pesan notifikasi</span>
-        </div>
-    </div>
+    <!-- Header Modern Biru Donker (Navy) Elegan & Nyaman di Penglihatan -->
+    <header class="no-print sticky top-0 z-30 bg-[#0b192c] text-white border-b border-slate-800 shadow-md">
+        <!-- Garis Aksen Gradasi Halus di Puncak Layar -->
+        <div class="h-1 w-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400"></div>
 
-    <!-- Header Ringkas & Navigasi Rapi -->
-    <header class="no-print bg-white border-b border-slate-200 shadow-xs">
-        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-blue-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div class="max-w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Kiri: Tombol Menu Samping + Identitas Aplikasi -->
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" id="btn-toggle-sidebar" onclick="toggleLeftSidebar()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/18 text-sky-200 hover:text-white border border-white/15 flex items-center justify-center shrink-0 transition shadow-2xs" title="Buka / Sembunyikan Menu Navigasi Samping">
+                    <i class="fa-solid fa-bars-staggered text-sm"></i>
+                </button>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm ring-1 ring-white/20">
                     <i class="fa-solid fa-clipboard-check text-base"></i>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Instrumen Monev Terpadu SMP</h1>
-                        <span id="db-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">Instrumen Monev Terpadu SMP</h1>
+                        <span id="db-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30">
                             GitHub ↔ Sheets Aktif
                         </span>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            <i class="fa-solid fa-check-circle mr-1"></i>Tersimpan Otomatis di Perangkat
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Tersimpan Otomatis
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 truncate">Skor &amp; Catatan Bukti tersinkronisasi dua arah • Hasil Word (.docx) &amp; PDF presisi</p>
+                    <p class="text-[11px] text-slate-300/90 truncate mt-0.5">Dinas Pendidikan Kabupaten Garut • Sinkronisasi Skor &amp; Bukti • Word (.docx) &amp; PDF</p>
                 </div>
             </div>
 
-            <!-- Grup Tombol Aksi -->
-            <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Kanan: Grup Kontrol Tampilan & Tombol Ekspor -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <!-- Kontrol Perbesaran Teks Layar (Aksesibilitas) -->
-                <div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-medium" title="Atur besar tulisan di layar (tidak mengubah hasil PDF/Word)">
-                    <button type="button" onclick="changeScreenZoom(-10)" class="px-2 py-1 rounded-md text-slate-700 hover:bg-white hover:text-blue-900 font-bold transition" aria-label="Perkecil tulisan layar">
+                <div class="inline-flex items-center rounded-xl border border-white/15 bg-white/10 p-0.5 text-[11px] font-medium" title="Atur besar tulisan di layar (tidak mengubah hasil PDF/Word)">
+                    <button type="button" onclick="changeScreenZoom(-10)" class="px-2 py-1 rounded-lg text-slate-200 hover:bg-white/15 hover:text-white font-bold transition" aria-label="Perkecil tulisan layar">
                         A-
                     </button>
-                    <button type="button" id="zoom-level-label" onclick="resetScreenZoom()" class="px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-bold min-w-[44px] text-center transition" title="Klik untuk kembali ke 100%">
+                    <button type="button" id="zoom-level-label" onclick="resetScreenZoom()" class="px-2 py-1 rounded-lg bg-sky-500 text-white shadow-2xs font-bold min-w-[44px] text-center transition" title="Klik untuk kembali ke 100%">
                         100%
                     </button>
-                    <button type="button" onclick="changeScreenZoom(10)" class="px-2 py-1 rounded-md text-slate-700 hover:bg-white hover:text-blue-900 font-bold transition" aria-label="Perbesar tulisan layar">
+                    <button type="button" onclick="changeScreenZoom(10)" class="px-2 py-1 rounded-lg text-slate-200 hover:bg-white/15 hover:text-white font-bold transition" aria-label="Perbesar tulisan layar">
                         A+
                     </button>
                 </div>
 
-                <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-medium">
-                    <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition">
+                <!-- Orientasi Kertas -->
+                <div class="inline-flex rounded-xl border border-white/15 bg-white/10 p-0.5 text-[11px] font-medium">
+                    <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-2.5 py-1 rounded-lg bg-white text-[#0b192c] shadow-2xs font-semibold transition">
                         Portrait
                     </button>
-                    <button type="button" id="btn-landscape" onclick="setOrientation('landscape')" class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">
+                    <button type="button" id="btn-landscape" onclick="setOrientation('landscape')" class="px-2.5 py-1 rounded-lg text-slate-200 hover:text-white transition">
                         Landscape
                     </button>
                 </div>
 
-                <!-- Tombol Google Sheets (Disembunyikan untuk penggunaan publik/umum; muncul otomatis jika URL memiliki ?admin=1) -->
-                <button type="button" id="btn-save-db" onclick="saveToGoogleSheets()" class="sheets-admin-only hidden px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                <!-- Tombol Google Sheets (Muncul hanya pada mode ?admin=1) -->
+                <button type="button" id="btn-save-db" onclick="saveToGoogleSheets()" class="sheets-admin-only hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <span>Simpan Sheets</span>
                 </button>
 
-                <button type="button" onclick="openHistoryModal()" class="sheets-admin-only hidden px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1">
+                <button type="button" onclick="openHistoryModal()" class="sheets-admin-only hidden px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 border border-white/15 text-xs font-semibold transition flex items-center gap-1">
                     <i class="fa-solid fa-database"></i>
                     <span class="hidden sm:inline">Riwayat</span>
                 </button>
 
-                <!-- Pemilih Mode Output Cetak / Unduh (Lengkap vs Partisi Perencanaan & Pelaksanaan) -->
-                <div id="export-scope-wrapper" class="inline-flex items-center rounded-lg border border-blue-200 bg-blue-50/80 px-2 py-1 text-[11px] font-semibold text-blue-950" title="Pilih cakupan dokumen saat Unduh Word (.docx) atau Cetak/PDF">
-                    <i class="fa-solid fa-layer-group text-blue-700 mr-1.5"></i>
-                    <select id="export-scope-select" onchange="onExportScopeChange()" class="bg-transparent font-semibold text-blue-950 focus:outline-none cursor-pointer">
-                        <option value="all">Output: Lengkap (Aspek 1–4)</option>
-                        <option value="plan_exec">Output: Perencanaan &amp; Pelaksanaan (Aspek 1 &amp; 3)</option>
+                <!-- Pemilih Mode Output Cetak / Unduh -->
+                <div id="export-scope-wrapper" class="inline-flex items-center rounded-xl border border-sky-400/30 bg-[#13294b] hover:bg-[#18335e] px-2.5 py-1.5 text-[11px] font-semibold text-white transition" title="Pilih cakupan dokumen saat Unduh Word (.docx) atau Cetak/PDF">
+                    <i class="fa-solid fa-layer-group text-sky-300 mr-1.5"></i>
+                    <select id="export-scope-select" onchange="onExportScopeChange()" class="bg-transparent font-semibold text-white focus:outline-none cursor-pointer">
+                        <option value="all" class="bg-[#0b192c] text-white">Output: Lengkap (Aspek 1–4)</option>
+                        <option value="plan_exec" class="bg-[#0b192c] text-white">Output: Perencanaan &amp; Pelaksanaan (Aspek 1 &amp; 3)</option>
                     </select>
                 </div>
 
-                <button type="button" id="btn-download-docx" onclick="downloadWordDocx()" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                <button type="button" id="btn-download-docx" onclick="downloadWordDocx()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-file-word"></i>
                     <span>Unduh Word (.docx)</span>
                 </button>
 
-                <button type="button" onclick="printAsPdf()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition flex items-center gap-1.5" title="Cetak atau Simpan sebagai PDF dengan nama file otomatis">
+                <button type="button" onclick="printAsPdf()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm" title="Cetak atau Simpan sebagai PDF dengan nama file otomatis">
                     <i class="fa-solid fa-file-pdf"></i>
                     <span class="hidden md:inline">Cetak / PDF</span>
                 </button>
 
-                <button type="button" id="btn-reset-form" onclick="openResetModal()" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium transition" title="Kosongkan formulir aktif">
+                <button type="button" id="btn-reset-form" onclick="openResetModal()" class="w-8 h-8 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 hover:text-white border border-rose-400/30 text-xs font-medium flex items-center justify-center transition" title="Kosongkan formulir aktif">
                     <i class="fa-solid fa-rotate-left"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Baris 2: Menu Navigasi Sistematis (1. Panduan Singkat + 2–8 Instrumen Monev) -->
-        <div class="bg-slate-50 border-t border-slate-200 relative z-30">
-            <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="program-tabs-container" role="tablist">
-                <button type="button" role="tab" onclick="window.showGuideTab()" data-prog="PANDUAN" class="program-tab guide-tab px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs font-semibold hover:bg-emerald-100">
-                    <i class="fa-solid fa-book-open mr-1"></i>1. Panduan Singkat
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('ASAS', true)" data-prog="ASAS" class="program-tab active px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
-                    2. ASAS
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('ASAT', true)" data-prog="ASAT" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    3. ASAT
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('ASAJ', true)" data-prog="ASAJ" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    4. ASAJ (Kelas IX)
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('TKA', true)" data-prog="TKA" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    5. Monev TKA
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('SPMB', true)" data-prog="SPMB" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    6. PPDB / SPMB
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('MPLS', true)" data-prog="MPLS" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    7. MPLS Ramah
-                </button>
-                <button type="button" role="tab" onclick="window.switchProgram('SUPERVISI', true)" data-prog="SUPERVISI" class="program-tab px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
-                    8. Supervisi Pembelajaran
-                </button>
-            </div>
-        </div>
-
-        <!-- Baris 3: Info Nama File Unduhan Otomatis (.docx & .pdf) -->
-        <div class="bg-blue-50/90 border-t border-blue-100 px-3 sm:px-5 py-1.5">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-blue-950">
-                <div class="flex items-center gap-1.5 min-w-0 max-w-full">
-                    <i class="fa-solid fa-file-signature text-blue-600 shrink-0"></i>
-                    <span class="shrink-0">Nama File (.docx / .pdf):</span>
-                    <code id="filename-preview" class="font-mono font-semibold bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-950 truncate">
+        <!-- Sub-Bar Info Nama File Unduhan Otomatis (.docx & .pdf) -->
+        <div class="bg-[#081220] border-t border-white/10 px-3 sm:px-6 py-1.5">
+            <div class="max-w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+                <div class="flex items-center gap-2 min-w-0 max-w-full">
+                    <span class="inline-flex items-center gap-1 font-medium text-slate-400 shrink-0">
+                        <i class="fa-solid fa-file-signature text-sky-400"></i>
+                        <span>Nama File Otomatis:</span>
+                    </span>
+                    <code id="filename-preview" class="font-mono font-semibold bg-white/10 px-2.5 py-0.5 rounded-md border border-white/15 text-sky-200 truncate">
                         Instrumen_Monev_ASAS_SMP_Ida_Faridlah_MAg.docx
                     </code>
                 </div>
                 <div class="sheets-admin-only hidden flex items-center gap-3 shrink-0">
-                    <span class="text-slate-600">ID: <strong id="current-session-id" class="font-mono text-blue-900">Baru</strong></span>
-                    <button type="button" onclick="openApiConfigModal()" class="text-blue-700 hover:underline font-semibold">
+                    <span class="text-slate-300">ID: <strong id="current-session-id" class="font-mono text-sky-300">Baru</strong></span>
+                    <button type="button" onclick="openApiConfigModal()" class="text-sky-300 hover:underline font-semibold">
                         <i class="fa-solid fa-link mr-1"></i>Atur URL Sheets
                     </button>
                 </div>
@@ -551,84 +572,114 @@
         </div>
     </header>
 
-    <!-- Area Utama Dokumen -->
-    <main class="px-2 sm:px-6 pt-5">
-        <!-- Wadah Khusus Tab 1: Panduan Singkat Penggunaan Aplikasi -->
-        <div id="guide-container" class="hidden paper-sheet paper-portrait p-5 sm:p-10 rounded-xl border border-emerald-200/90">
-            <div class="border-b-2 border-emerald-800 pb-4 mb-6 flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 mb-1.5">
-                        Petunjuk Praktis Pengguna
+    <!-- Backdrop Mobile/Tablet saat Sidebar Kiri Terbuka -->
+    <div id="sidebar-backdrop" onclick="toggleLeftSidebar(true)" class="no-print fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[1px] hidden lg:hidden"></div>
+
+    <!-- Layout Utama: Sidebar Kiri Biru Donker (Auto-Hide) + Area Lembar Dokumen Lebar -->
+    <div class="flex items-start min-h-[calc(100vh-92px)]">
+        <!-- Sidebar Navigasi Kiri -->
+        <aside id="left-sidebar" class="no-print shrink-0 text-white lg:sticky lg:top-[88px] lg:max-h-[calc(100vh-88px)] overflow-y-auto p-3 flex flex-col justify-between gap-4">
+            <div>
+                <div class="flex items-center justify-between px-1 pb-2.5 mb-3 border-b border-white/10">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                        <i class="fa-solid fa-compass mr-1.5 text-sky-400"></i>Menu Instrumen
                     </span>
-                    <h2 class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
-                        PANDUAN SINGKAT PENGGUNAAN APLIKASI
-                    </h2>
-                    <p class="text-xs sm:text-sm font-semibold text-emerald-900 mt-0.5">
-                        Instrumen Monitoring dan Evaluasi (Monev) Terpadu Jenjang SMP • Dinas Pendidikan Kabupaten Garut
-                    </p>
-                </div>
-                <div class="no-print flex items-center gap-2">
-                    <button type="button" onclick="downloadGuideDocx()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-file-word"></i>
-                        <span>Unduh Panduan (.docx)</span>
-                    </button>
-                    <button type="button" onclick="window.switchProgram(activeProgramKey || 'ASAS', false)" class="px-3 py-2 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Mulai Isi Instrumen</span>
+                    <button type="button" onclick="toggleLeftSidebar(true)" class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 font-medium transition" title="Sembunyikan menu samping">
+                        <i class="fa-solid fa-angles-left mr-1"></i>Tutup
                     </button>
                 </div>
+
+                <nav class="flex flex-col gap-1.5" id="program-tabs-container" role="tablist" aria-label="Navigasi Instrumen Monev">
+                    <button type="button" role="tab" onclick="window.showGuideTab()" data-prog="PANDUAN" class="program-tab guide-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-book-open w-4 text-center shrink-0"></i>
+                        <span class="truncate">1. Panduan Singkat</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('ASAS', true)" data-prog="ASAS" class="program-tab active px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-file-pen w-4 text-center shrink-0"></i>
+                        <span class="truncate">2. ASAS</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('ASAT', true)" data-prog="ASAT" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-calendar-check w-4 text-center shrink-0"></i>
+                        <span class="truncate">3. ASAT</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('ASAJ', true)" data-prog="ASAJ" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-graduation-cap w-4 text-center shrink-0"></i>
+                        <span class="truncate">4. ASAJ (Kelas IX)</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('TKA', true)" data-prog="TKA" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-laptop-code w-4 text-center shrink-0"></i>
+                        <span class="truncate">5. Monev TKA</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('SPMB', true)" data-prog="SPMB" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-user-plus w-4 text-center shrink-0"></i>
+                        <span class="truncate">6. PPDB / SPMB</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('MPLS', true)" data-prog="MPLS" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-hands-holding-child w-4 text-center shrink-0"></i>
+                        <span class="truncate">7. MPLS Ramah</span>
+                    </button>
+                    <button type="button" role="tab" onclick="window.switchProgram('SUPERVISI', true)" data-prog="SUPERVISI" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-chalkboard-user w-4 text-center shrink-0"></i>
+                        <span class="truncate">8. Supervisi Pembelajaran</span>
+                    </button>
+                </nav>
             </div>
 
-            <div class="space-y-5 text-sm text-slate-800 leading-relaxed">
-                <!-- Langkah 1 -->
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">1</span>
-                        Membuka Aplikasi &amp; Mengatur Tampilan Layar
-                    </h3>
-                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
-                        <li><strong>Buka Tautan Web:</strong> Akses aplikasi melalui browser (Chrome/Edge/Safari) lewat tautan web aplikasi yang dibagikan (<em>hindari membuka file langsung dari folder unduhan HP agar seluruh menu dan tombol unduh aktif</em>).</li>
-                        <li><strong>Atur Besar Tulisan di Layar:</strong> Gunakan tombol <code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900">A-</code> dan <code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900">A+</code> di pojok kiri atas untuk memperbesar tulisan layar hingga <strong>140%</strong> agar nyaman dibaca (tidak mengubah ukuran cetak PDF/Word).</li>
-                        <li><strong>Simpan Otomatis di Perangkat:</strong> Seluruh ketikan dan pilihan skor otomatis tersimpan di perangkat Anda sehingga aman saat berpindah antar menu.</li>
-                    </ul>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-slate-300 space-y-1.5">
+                <label class="flex items-center justify-between gap-2 cursor-pointer font-semibold text-white">
+                    <span>Auto-Hide Setelah Pilih</span>
+                    <input type="checkbox" id="chk-auto-hide-sidebar" checked onchange="saveAutoHidePref()" class="rounded text-sky-500 focus:ring-sky-400">
+                </label>
+                <p class="text-[10px] leading-snug text-slate-400">
+                    Otomatis menyembunyikan menu kiri setelah memilih tab agar area kerja lebih luas.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Area Utama Dokumen -->
+        <main class="flex-1 min-w-0 px-2 sm:px-6 pt-5">
+            <!-- Wadah Khusus Tab 1: Panduan Singkat Penggunaan Aplikasi -->
+            <div id="guide-container" class="hidden paper-sheet paper-portrait p-5 sm:p-9 rounded-xl border border-slate-200/80 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-emerald-700 pb-4 mb-5">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-1">
+                            Petunjuk Praktis Pengguna
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                            PANDUAN SINGKAT PENGGUNAAN APLIKASI MONEV SMP
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Dinas Pendidikan Kabupaten Garut • Berbasis Regulasi Terbaru Kemendikdasmen
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="downloadGuideDocx()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                            <i class="fa-solid fa-file-word"></i>
+                            <span>Unduh Panduan (.docx)</span>
+                        </button>
+                        <button type="button" onclick="window.switchProgram('ASAS', true)" class="px-3 py-2 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>Lanjut ke Instrumen ASAS</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Langkah 2 -->
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">2</span>
-                        Memilih Menu &amp; Mengisi Identitas Sekolah dan Pengawas
-                    </h3>
-                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
-                        <li><strong>Pilih Menu Instrumen:</strong> Klik salah satu dari <strong>7 tab instrumen</strong> di bagian atas (<code>2. ASAS</code>, <code>3. ASAT</code>, <code>4. ASAJ</code>, <code>5. Monev TKA</code>, <code>6. PPDB/SPMB</code>, <code>7. MPLS Ramah</code>, atau <code>8. Supervisi Pembelajaran</code>).</li>
-                        <li><strong>Isi Identitas Sekolah &amp; Pengawas (Bagian A):</strong>
-                            <ul class="list-circle pl-5 mt-1 space-y-1">
-                                <li>Ketik <strong>Nama Sekolah, NPSN, Kecamatan, Alamat, Nama &amp; NIP Kepala Sekolah</strong>, serta <strong>Jumlah Murid Kelas VII, VIII, dan IX</strong> (total murid otomatis terhitung).</li>
-                                <li>Sesuaikan <strong>Nama Pengawas Sekolah, NIP Pengawas, serta Jabatan/Instansi</strong> sesuai identitas Anda.</li>
-                                <li><strong>Otomatis Berlaku Semua Menu:</strong> Data identitas sekolah dan pengawas di atas otomatis tersalin ke seluruh 7 menu instrumen, kolom tanda tangan, dan penamaan file unduhan.</li>
-                                <li>Isi kolom khusus kegiatan (<em>Nama Koordinator/Guru, Jumlah Mapel/Objek, Tanggal Pelaksanaan, dan Tanggal Monev</em>).</li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
+                <div class="space-y-4">
+                    <!-- Langkah 1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">1</span>
+                            Membuka Aplikasi, Menu Samping &amp; Mengatur Tampilan Layar
+                        </h3>
+                        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                            <li><strong>Menu Navigasi Samping Kiri (Auto-Hide):</strong> Klik tombol ikon garis tiga (<code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900"><i class="fa-solid fa-bars"></i></code>) di pojok kiri atas untuk membuka/menutup daftar 8 menu instrumen. Setelah memilih menu, sidebar otomatis tersembunyi agar lembar kerja tampil lebar.</li>
+                            <li><strong>Atur Besar Tulisan di Layar:</strong> Gunakan tombol <code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900">A-</code> dan <code class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-blue-900">A+</code> di pojok kiri atas untuk memperbesar tulisan layar hingga <strong>140%</strong> agar nyaman dibaca (tidak mengubah ukuran cetak PDF/Word).</li>
+                            <li><strong>Simpan Otomatis di Perangkat:</strong> Seluruh ketikan dan pilihan skor otomatis tersimpan di perangkat Anda sehingga aman saat berpindah antar menu.</li>
+                        </ul>
+                    </div>
 
-                <!-- Langkah 3 -->
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <h3 class="text-sm sm:text-base font-bold text-blue-950 mb-2 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center shrink-0">3</span>
-                        Mengisi Skor &amp; Catatan Bukti (Aspek 1 – 4)
-                    </h3>
-                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
-                        <li><strong>Skor &rarr; Catatan Otomatis:</strong> Pilih skor <strong>4</strong>, <strong>3</strong>, <strong>2</strong>, <strong>1</strong>, atau <strong>NA</strong> pada kolom <em>Skor (1–4)</em>. Kolom <em>Catatan Bukti</em> di sebelahnya otomatis terisi kalimat yang sesuai (tetap bisa diedit manual).</li>
-                        <li><strong>Catatan &rarr; Skor Otomatis:</strong> Atau pilih kalimat pada dropdown <span class="text-blue-800 font-medium">✨ Pilih kalimat bukti (otomatis set skor)...</span>, maka angka <em>Skor</em> di sebelahnya otomatis menyesuaikan.</li>
-                        <li><strong>Isi Cepat:</strong> Klik tombol <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-900 rounded font-semibold text-xs">Isi Semua Skor 4</span> di pojok kanan atas judul aspek untuk mengisi cepat semua baris, lalu sesuaikan baris yang berbeda.</li>
-                        <li><strong>Rekap Otomatis &amp; RTL:</strong> Bagian <strong>C (Rekapitulasi)</strong> menghitung total skor, persentase, dan predikat secara otomatis. Pada <strong>Bagian D–F</strong>, pilih rekomendasi dari dropdown atau ketik langsung catatan pengawas.</li>
-                    </ul>
-                </div>
-
-                <!-- Langkah 4 -->
-                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                    <h3 class="text-sm sm:text-base font-bold text-emerald-950 mb-2 flex items-center gap-2">
+                    <!-- Langkah 2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center shrink-0">4</span>
                         Memilih Mode Output &amp; Mengunduh Dokumen (.docx / .pdf)
                     </h3>
@@ -654,10 +705,10 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
-        </div>
 
-        <div id="document-container" class="paper-sheet paper-portrait p-4 sm:p-9 rounded-xl border border-slate-200/80">
+            <div id="document-container" class="paper-sheet paper-portrait p-4 sm:p-9 rounded-xl border border-slate-200/80">
             
             <!-- Kop Resmi Dinas Pendidikan Kabupaten Garut -->
             <div id="kop-dinas-garut" class="border-b-[3px] border-double border-slate-900 pb-3 mb-5">
@@ -1040,6 +1091,7 @@
 
         </div>
     </main>
+    </div>
 
     <!-- Modal Riwayat Database Google Sheets -->
     <div id="history-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1652,8 +1704,36 @@
         const LOCAL_DRAFT_PREFIX = "monev_draft_prog_v2_";
         const ZOOM_STORAGE_KEY = "monev_screen_zoom_pct";
         const EXPORT_SCOPE_STORAGE_KEY = "monev_export_scope_v1";
+        const SIDEBAR_AUTOHIDE_KEY = "monev_sidebar_autohide_v1";
         const GAS_URL_STORAGE_KEY = "monev_gas_webapp_url";
-        const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTtXVwT/exec";
+        const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTwT/exec";
+
+        // Pengaturan Buka / Tutup & Auto-Hide Sidebar Navigasi Kiri
+        window.toggleLeftSidebar = function(forceHide = null) {
+            const isCurrentlyCollapsed = document.body.classList.contains("sidebar-collapsed");
+            const shouldCollapse = forceHide !== null ? forceHide : !isCurrentlyCollapsed;
+            document.body.classList.toggle("sidebar-collapsed", shouldCollapse);
+
+            const backdrop = document.getElementById("sidebar-backdrop");
+            if (backdrop) {
+                backdrop.classList.toggle("hidden", shouldCollapse);
+            }
+        };
+
+        window.saveAutoHidePref = function() {
+            const chk = document.getElementById("chk-auto-hide-sidebar");
+            if (chk) {
+                localStorage.setItem(SIDEBAR_AUTOHIDE_KEY, chk.checked ? "1" : "0");
+            }
+        };
+
+        function autoHideSidebarIfEnabled() {
+            const chk = document.getElementById("chk-auto-hide-sidebar");
+            const isMobile = window.innerWidth < 1024;
+            if ((chk && chk.checked) || isMobile) {
+                window.toggleLeftSidebar(true);
+            }
+        }
 
         // Sinkronisasi Identitas Umum Lintas 7 Tab Navigasi
         function saveSharedIdentity() {
@@ -1774,6 +1854,7 @@
                 previewEl.textContent = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP.docx";
             }
             document.title = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP";
+            autoHideSidebarIfEnabled();
         };
 
         // Unduh Panduan Singkat Penggunaan Aplikasi sebagai File Word (.docx)
@@ -1899,6 +1980,7 @@
 
                 if (saveCurrentFirst) {
                     showToast(`Instrumen beralih ke: ${prog.code}`);
+                    autoHideSidebarIfEnabled();
                 }
             } catch (err) {
                 console.error("Gagal berpindah tab program:", err);
@@ -1978,6 +2060,15 @@
                 const scopeSel = document.getElementById("export-scope-select");
                 if (scopeSel) scopeSel.value = savedScope;
                 document.body.classList.toggle("partial-scope-active", savedScope === "plan_exec");
+            }
+
+            const savedAutoHide = localStorage.getItem(SIDEBAR_AUTOHIDE_KEY);
+            const chkAutoHide = document.getElementById("chk-auto-hide-sidebar");
+            if (chkAutoHide && savedAutoHide !== null) {
+                chkAutoHide.checked = savedAutoHide === "1";
+            }
+            if (window.innerWidth < 1024) {
+                window.toggleLeftSidebar(true);
             }
 
             if (window.location.protocol === "content:" || window.location.protocol === "file:") {
@@ -2537,11 +2628,11 @@
             });
 
             if (mode === "landscape") {
-                btnL.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition";
-                btnP.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+                btnL.className = "px-2.5 py-1 rounded-lg bg-white text-[#0b192c] shadow-2xs font-semibold transition";
+                btnP.className = "px-2.5 py-1 rounded-lg text-slate-200 hover:text-white transition";
             } else {
-                btnP.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-2xs font-semibold transition";
-                btnL.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+                btnP.className = "px-2.5 py-1 rounded-lg bg-white text-[#0b192c] shadow-2xs font-semibold transition";
+                btnL.className = "px-2.5 py-1 rounded-lg text-slate-200 hover:text-white transition";
             }
             autoSaveLocalDraft();
         }
