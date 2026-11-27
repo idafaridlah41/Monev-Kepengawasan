@@ -103,7 +103,7 @@
         /* Dropdown Skor Presisi */
         select.score-select {
             width: 100%;
-            min-width: 48px;
+            min-width: 52px;
             text-align: center;
             text-align-last: center;
             font-weight: 700;
@@ -119,6 +119,25 @@
             outline: none;
             border-color: #2563eb;
             background-color: #eff6ff;
+        }
+
+        /* Dropdown Rekomendasi Kalimat Pilihan (Tidak ikut tercetak) */
+        select.preset-select {
+            width: 100%;
+            font-size: 0.72rem;
+            color: #1e3a8a;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 3px 6px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        select.preset-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #dbeafe;
         }
 
         /* Scrollbar halus pada bar navigasi program */
@@ -263,25 +282,25 @@
         <!-- Baris 2: Menu Navigasi 7 Jenis Instrumen Monev -->
         <div class="bg-slate-50 border-t border-slate-200">
             <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="program-tabs-container">
-                <button type="button" onclick="switchProgram('ASAS')" data-prog="ASAS" class="program-tab active px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
+                <button type="button" onclick="switchProgram('ASAS', true)" data-prog="ASAS" class="program-tab active px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
                     1. ASAS
                 </button>
-                <button type="button" onclick="switchProgram('ASAT')" data-prog="ASAT" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                <button type="button" onclick="switchProgram('ASAT', true)" data-prog="ASAT" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
                     2. ASAT
                 </button>
-                <button type="button" onclick="switchProgram('ASAJ')" data-prog="ASAJ" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                <button type="button" onclick="switchProgram('ASAJ', true)" data-prog="ASAJ" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
                     3. ASAJ (Kelas IX)
                 </button>
-                <button type="button" onclick="switchProgram('TKA')" data-prog="TKA" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                <button type="button" onclick="switchProgram('TKA', true)" data-prog="TKA" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
                     4. Monev TKA
                 </button>
-                <button type="button" onclick="switchProgram('SPMB')" data-prog="SPMB" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                <button type="button" onclick="switchProgram('SPMB', true)" data-prog="SPMB" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
                     5. PPDB / SPMB
                 </button>
-                <button type="button" onclick="switchProgram('MPLS')" data-prog="MPLS" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                <button type="button" onclick="switchProgram('MPLS', true)" data-prog="MPLS" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
                     6. MPLS Ramah
                 </button>
-                <button type="button" onclick="switchProgram('SUPERVISI')" data-prog="SUPERVISI" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                <button type="button" onclick="switchProgram('SUPERVISI', true)" data-prog="SUPERVISI" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
                     7. Supervisi Pembelajaran
                 </button>
             </div>
@@ -442,60 +461,29 @@
                 </p>
             </section>
 
-            <!-- WADAH 4 ASPEK INSTRUMEN MONEV (SUDAH TERISI AWAL SEHINGGA TIDAK PERNAH KOSONG) -->
-            <div id="instruments-wrapper" class="space-y-6">
-                <section class="instrument-section" data-inst-id="1">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 tracking-wide">ASPEK 1 — PERENCANAAN DAN KESIAPAN ASAS</h3>
-                        <button type="button" onclick="addIndicatorRow(1)" class="no-print text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-300 px-2 py-0.5 rounded font-medium transition">
-                            <i class="fa-solid fa-plus mr-1"></i>Tambah Baris
-                        </button>
-                    </div>
-                    <p contenteditable="true" class="text-xs italic text-slate-600 mb-2">Memverifikasi kesiapan administrasi, kepanitiaan, dan keselarasan perencanaan dengan TP semester berjalan.</p>
-                    <table class="monev-table mb-2" id="table-inst-1">
-                        <colgroup>
-                            <col style="width: 6%;">
-                            <col style="width: 50%;">
-                            <col style="width: 14%;">
-                            <col style="width: 30%;">
-                        </colgroup>
-                        <thead>
-                            <tr><th>No.</th><th>Indikator</th><th>Skor</th><th>Catatan Bukti</th></tr>
-                        </thead>
-                        <tbody id="tbody-inst-1">
-                            <tr><td class="text-center font-medium"><div contenteditable="true">1</div></td><td><div contenteditable="true">SK panitia, program kerja, jadwal, dan pembagian tugas penyusun/penelaah/pengawas tersedia jelas dan disosialisasikan.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
-                            <tr><td class="text-center font-medium"><div contenteditable="true">2</div></td><td><div contenteditable="true">Perencanaan asesmen mengacu pada CP terbaru (Kepka BSKAP No. 046/H/Kr/2025) dan Tujuan Pembelajaran (TP) yang telah diajarkan.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
-                            <tr><td class="text-center font-medium"><div contenteditable="true">3</div></td><td><div contenteditable="true">Kisi-kisi soal memuat identitas mapel, CP/TP, indikator soal, variasi level kognitif, bentuk soal, dan proporsi yang tepat.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
-                            <tr><td class="text-center font-medium"><div contenteditable="true">4</div></td><td><div contenteditable="true">Kunci jawaban, rubrik penskoran uraian/kinerja, dan pedoman pengolahan nilai tersedia lengkap sebelum pelaksanaan.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
-                            <tr><td class="text-center font-medium"><div contenteditable="true">5</div></td><td><div contenteditable="true">SOP pelaksanaan, pakta integritas, serta kesiapan ruang/perangkat CBT atau naskah cetak telah diverifikasi.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
-                            <tr><td class="text-center font-medium"><div contenteditable="true">6</div></td><td><div contenteditable="true">Perencanaan menyediakan akomodasi yang layak bagi murid berkebutuhan khusus / penyandang disabilitas.</div></td><td class="text-center align-middle"><select class="score-select" data-inst="1" onchange="recalculateScores(); autoSaveLocalDraft();"><option value="">-</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="NA">NA</option></select></td><td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td></tr>
-                        </tbody>
-                    </table>
-                    <div class="inst-note-box border border-slate-300 rounded p-2 bg-slate-50/50">
-                        <p contenteditable="true" class="text-xs font-semibold text-slate-700 mb-0.5">Catatan telaah perencanaan ASAS:</p>
-                        <div class="inst-summary-note min-h-[2.2rem] text-xs sm:text-sm text-slate-800" contenteditable="true" data-placeholder="Tuliskan ringkasan catatan di sini..."></div>
-                    </div>
-                </section>
-            </div>
+            <!-- WADAH 4 ASPEK INSTRUMEN MONEV (DIRENDER LENGKAP ASPEK 1, 2, 3, 4) -->
+            <div id="instruments-wrapper" class="space-y-6"></div>
 
             <!-- LEMBAR REKAPITULASI HASIL MONEV (BAGIAN C) -->
             <section class="mt-7 mb-6 page-break-before">
-                <div class="flex items-center justify-between mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 tracking-wide">
                         C. REKAPITULASI HASIL MONITORING DAN EVALUASI
                     </h3>
-                    <span class="no-print text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
-                        Terhitung Otomatis dari Skor Aspek 1–4
-                    </span>
+                    <div class="no-print flex items-center gap-2">
+                        <button type="button" onclick="recalculateScores(true)" class="text-[11px] bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-semibold transition shadow-2xs">
+                            <i class="fa-solid fa-rotate mr-1"></i>Hitung Ulang Rekap
+                        </button>
+                    </div>
                 </div>
 
                 <table class="monev-table mb-2" id="table-rekap">
                     <colgroup>
-                        <col style="width: 34%;">
-                        <col style="width: 12%;">
-                        <col style="width: 12%;">
-                        <col style="width: 12%;">
                         <col style="width: 30%;">
+                        <col style="width: 11%;">
+                        <col style="width: 11%;">
+                        <col style="width: 11%;">
+                        <col style="width: 37%;">
                     </colgroup>
                     <thead>
                         <tr>
@@ -503,45 +491,11 @@
                             <th>Skor Diperoleh</th>
                             <th>Skor Maksimal</th>
                             <th>Persentase</th>
-                            <th>Catatan</th>
+                            <th>Catatan &amp; Rekomendasi</th>
                         </tr>
                     </thead>
                     <tbody id="recap-tbody">
-                        <tr>
-                            <td class="font-medium"><div contenteditable="true">1. Perencanaan &amp; Kesiapan</div></td>
-                            <td class="text-center font-semibold" id="recap-obt-1">0</td>
-                            <td class="text-center" id="recap-max-1">0</td>
-                            <td class="text-center font-bold text-blue-900" id="recap-pct-1">0,0%</td>
-                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 1..."></div></td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium"><div contenteditable="true">2. Kualitas Instrumen</div></td>
-                            <td class="text-center font-semibold" id="recap-obt-2">0</td>
-                            <td class="text-center" id="recap-max-2">0</td>
-                            <td class="text-center font-bold text-blue-900" id="recap-pct-2">0,0%</td>
-                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 2..."></div></td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium"><div contenteditable="true">3. Observasi Pelaksanaan</div></td>
-                            <td class="text-center font-semibold" id="recap-obt-3">0</td>
-                            <td class="text-center" id="recap-max-3">0</td>
-                            <td class="text-center font-bold text-blue-900" id="recap-pct-3">0,0%</td>
-                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 3..."></div></td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium"><div contenteditable="true">4. Pengolahan &amp; Tindak Lanjut</div></td>
-                            <td class="text-center font-semibold" id="recap-obt-4">0</td>
-                            <td class="text-center" id="recap-max-4">0</td>
-                            <td class="text-center font-bold text-blue-900" id="recap-pct-4">0,0%</td>
-                            <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek 4..."></div></td>
-                        </tr>
-                        <tr class="bg-blue-50 font-bold">
-                            <td class="bg-blue-100/70"><div contenteditable="true">TOTAL CAPAIAN</div></td>
-                            <td class="text-center bg-blue-100/70" id="recap-obt-total">0</td>
-                            <td class="text-center bg-blue-100/70" id="recap-max-total">0</td>
-                            <td class="text-center bg-blue-100/70 text-blue-950" id="recap-pct-total">0,0%</td>
-                            <td class="bg-blue-100/70"><div id="recap-predikat-total" contenteditable="true" class="text-blue-900 font-semibold" data-placeholder="Predikat otomatis"></div></td>
-                        </tr>
+                        <!-- Diisi otomatis via JS untuk 4 Aspek + Total Capaian -->
                     </tbody>
                 </table>
                 <p id="keterangan-predikat-text" contenteditable="true" class="text-[11px] italic text-slate-600 mb-3">
@@ -570,18 +524,63 @@
                     <tbody>
                         <tr>
                             <td class="font-medium"><div contenteditable="true">1. Praktik Baik yang Dipertahankan</div></td>
-                            <td><div id="temuan-1-a" contenteditable="true" data-placeholder="Praktik baik yang ditemukan..."></div></td>
-                            <td><div id="temuan-1-b" contenteditable="true" data-placeholder="Penguatan & pengimbasan praktik baik..."></div></td>
+                            <td>
+                                <select id="preset-temuan-1-a" class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih rekomendasi temuan praktik baik...</option>
+                                    <option value="Perencanaan dan kepanitiaan tersusun tertib, transparan, serta selaras dengan regulasi Kemendikdasmen.">Perencanaan & kepanitiaan tertib</option>
+                                    <option value="Pelaksanaan kegiatan berlangsung kondusif, inklusif, ramah anak, dan menjunjung tinggi integritas.">Pelaksanaan kondusif & berintegritas</option>
+                                    <option value="Kolaborasi guru dalam Komunitas Belajar (Kombel) berjalan aktif untuk menelaah perangkat & asesmen.">Kolaborasi aktif di Kombel</option>
+                                </select>
+                                <div id="temuan-1-a" contenteditable="true" data-placeholder="Praktik baik yang ditemukan..."></div>
+                            </td>
+                            <td>
+                                <select id="preset-temuan-1-b" class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih rekomendasi penguatan...</option>
+                                    <option value="Pertahankan konsistensi praktik baik dan dokumentasikan sebagai bahan berbagi praktik baik di Kombel sekolah maupun MGMP.">Dokumentasikan & imbaskan di Kombel</option>
+                                    <option value="Jadikan standar operasional baku sekolah pada siklus kegiatan berikutnya serta apresiasi tim pelaksana.">Jadikan SOP baku sekolah</option>
+                                </select>
+                                <div id="temuan-1-b" contenteditable="true" data-placeholder="Penguatan & pengimbasan praktik baik..."></div>
+                            </td>
                         </tr>
                         <tr>
                             <td class="font-medium"><div contenteditable="true">2. Temuan Prioritas &amp; Kesenjangan</div></td>
-                            <td><div id="temuan-2-a" contenteditable="true" data-placeholder="Kesenjangan utama terhadap regulasi..."></div></td>
-                            <td><div id="temuan-2-b" contenteditable="true" data-placeholder="Akar penyebab & solusi disepakati..."></div></td>
+                            <td>
+                                <select id="preset-temuan-2-a" class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih rekomendasi temuan prioritas...</option>
+                                    <option value="Sebagian instrumen/perangkat belum dilengkapi bukti telaah sejawat, variasi soal penalaran (HOTS), dan rubrik penskoran rinci.">Telaah soal HOTS & rubrik belum merata</option>
+                                    <option value="Analisis ketercapaian TP dan pemetaan kebutuhan belajar murid belum terdokumentasi sistematis pada seluruh mata pelajaran.">Analisis ketercapaian TP belum merata</option>
+                                    <option value="Dokumentasi tindak lanjut, pelaporan berkala, dan sinkronisasi administrasi masih perlu diperkuat.">Dokumentasi & pelaporan perlu diperkuat</option>
+                                </select>
+                                <div id="temuan-2-a" contenteditable="true" data-placeholder="Kesenjangan utama terhadap regulasi..."></div>
+                            </td>
+                            <td>
+                                <select id="preset-temuan-2-b" class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih rekomendasi solusi...</option>
+                                    <option value="Optimalkan fungsi tim penelaah/Kombel sekolah menggunakan kartu telaah terstandar sebelum kegiatan dilaksanakan.">Optimalkan kartu telaah di Kombel</option>
+                                    <option value="Laksanakan klinik penyusunan analisis hasil dan pemetaan diferensiasi pembelajaran bagi seluruh guru mapel.">Klinik analisis hasil & diferensiasi</option>
+                                    <option value="Susun daftar periksa (checklist) kelengkapan administrasi dan jadwal supervisi internal oleh Kepala Sekolah.">Checklist & supervisi internal Kepsek</option>
+                                </select>
+                                <div id="temuan-2-b" contenteditable="true" data-placeholder="Akar penyebab & solusi disepakati..."></div>
+                            </td>
                         </tr>
                         <tr>
                             <td class="font-medium"><div contenteditable="true">3. Kebutuhan Pendampingan / Komitmen</div></td>
-                            <td><div id="temuan-3-a" contenteditable="true" data-placeholder="Area yang memerlukan pembinaan lanjut..."></div></td>
-                            <td><div id="temuan-3-b" contenteditable="true" data-placeholder="Bentuk pendampingan & komitmen sekolah..."></div></td>
+                            <td>
+                                <select id="preset-temuan-3-a" class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih rekomendasi kebutuhan pendampingan...</option>
+                                    <option value="Guru dan tim pelaksana membutuhkan penguatan teknis penyusunan asesmen pembelajaran mendalam dan pemanfaatan hasil.">Penguatan asesmen pembelajaran mendalam</option>
+                                    <option value="Sekolah berkomitmen meningkatkan kepatuhan SOP, pelayanan inklusif, serta tata kelola pelaporan tepat waktu.">Peningkatan kepatuhan SOP & pelaporan</option>
+                                </select>
+                                <div id="temuan-3-a" contenteditable="true" data-placeholder="Area yang memerlukan pembinaan lanjut..."></div>
+                            </td>
+                            <td>
+                                <select id="preset-temuan-3-b" class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih rekomendasi komitmen...</option>
+                                    <option value="Pendampingan berkelanjutan oleh Pengawas Sekolah bersama Kepala Sekolah melalui workshop Kombel dalam 1 bulan ke depan.">Pendampingan Pengawas & workshop Kombel</option>
+                                    <option value="Monitoring progres Rencana Tindak Lanjut (RTL) oleh Kepala Sekolah dan verifikasi bukti fisik pada kunjungan berikutnya.">Monitoring RTL & verifikasi bukti fisik</option>
+                                </select>
+                                <div id="temuan-3-b" contenteditable="true" data-placeholder="Bentuk pendampingan & komitmen sekolah..."></div>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -614,30 +613,7 @@
                         </tr>
                     </thead>
                     <tbody id="rtl-tbody">
-                        <tr>
-                            <td class="text-center font-medium"><div contenteditable="true">1</div></td>
-                            <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
-                        </tr>
-                        <tr>
-                            <td class="text-center font-medium"><div contenteditable="true">2</div></td>
-                            <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
-                        </tr>
-                        <tr>
-                            <td class="text-center font-medium"><div contenteditable="true">3</div></td>
-                            <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
-                            <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
-                        </tr>
+                        <!-- Diisi otomatis via JS dengan rekomendasi pilihan di tiap kolom -->
                     </tbody>
                 </table>
             </section>
@@ -1289,6 +1265,47 @@
         const GAS_URL_STORAGE_KEY = "monev_gas_webapp_url";
         const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTtXVwT/exec";
 
+        // Berpindah Antar 7 Jenis Instrumen Monev & Merender Aspek 1, 2, 3, 4 Lengkap
+        function switchProgram(progKey, saveCurrentFirst = true) {
+            if (!MONEV_PROGRAMS[progKey]) return;
+
+            if (saveCurrentFirst && activeProgramKey) {
+                saveLocalDraftForProgram(activeProgramKey);
+            }
+
+            activeProgramKey = progKey;
+            const prog = MONEV_PROGRAMS[progKey];
+
+            // Perbarui tampilan tombol tab aktif
+            document.querySelectorAll("#program-tabs-container .program-tab").forEach(btn => {
+                if (btn.dataset.prog === progKey) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            // Perbarui kop/judul dan label identitas khusus jenis instrumen
+            document.getElementById("doc-main-title").innerHTML = prog.titleHtml;
+            document.getElementById("doc-sub-title").innerText = prog.subTitle;
+            document.getElementById("doc-regulasi-badge").innerText = prog.regulasi;
+            document.getElementById("label-koordinator").innerText = prog.labelKoordinator;
+            document.getElementById("label-objek-sasaran").innerText = prog.labelObjek;
+            document.getElementById("label-tanggal-kegiatan").innerText = prog.labelTanggal;
+
+            // Render seluruh 4 Aspek, Tabel Rekapitulasi Bagian C, dan Tabel RTL Bagian E
+            renderInstrumentsForProgram(prog);
+            renderRecapTableForProgram(prog);
+            renderInitialRtl();
+
+            // Muat draft tersimpan jika ada
+            loadLocalDraftForProgram(progKey);
+
+            // Hitung ulang skor dan perbarui nama file unduhan
+            recalculateScores(false);
+            updateFilenamePreview();
+        }
+
         // Inisialisasi Aplikasi
         window.addEventListener("DOMContentLoaded", () => {
             if (window.location.protocol === "content:" || window.location.protocol === "file:") {
@@ -1312,51 +1329,78 @@
                 });
             }
 
+            // Event delegasi terpusat agar setiap perubahan skor langsung menghitung rekapitulasi
+            const instrumentsWrapper = document.getElementById("instruments-wrapper");
+            if (instrumentsWrapper) {
+                instrumentsWrapper.addEventListener("change", (e) => {
+                    if (e.target && e.target.classList.contains("score-select")) {
+                        styleScoreSelect(e.target);
+                        recalculateScores(false);
+                        autoSaveLocalDraft();
+                    }
+                });
+            }
+
+            // Render awal instrumen ASAS lengkap (Aspek 1, 2, 3, dan 4)
             switchProgram("ASAS", false);
+
             document.getElementById("document-container").addEventListener("input", () => {
                 autoSaveLocalDraft();
             });
         });
 
-        // Berpindah antar 7 Program Monev
-        function switchProgram(progKey, saveCurrentFirst = true) {
-            if (saveCurrentFirst) {
-                saveLocalDraftForProgram(activeProgramKey);
+        // Helper menerapkan teks rekomendasi pilihan ke kotak teks di bawahnya
+        function applyPresetToNextEditable(selectEl) {
+            if (!selectEl || !selectEl.value) return;
+            const targetDiv = selectEl.nextElementSibling;
+            if (targetDiv && targetDiv.hasAttribute("contenteditable")) {
+                targetDiv.innerText = selectEl.value;
+                autoSaveLocalDraft();
             }
-
-            activeProgramKey = progKey;
-            const prog = MONEV_PROGRAMS[progKey];
-            if (!prog) return;
-
-            document.querySelectorAll(".program-tab").forEach(btn => {
-                if (btn.dataset.prog === progKey) {
-                    btn.classList.add("active");
-                } else {
-                    btn.classList.remove("active");
-                }
-            });
-
-            document.getElementById("doc-main-title").innerHTML = prog.titleHtml;
-            document.getElementById("doc-sub-title").textContent = prog.subTitle;
-            document.getElementById("doc-regulasi-badge").textContent = prog.regulasi;
-
-            document.getElementById("label-koordinator").textContent = prog.labelKoordinator;
-            document.getElementById("label-objek-sasaran").textContent = prog.labelObjek;
-            document.getElementById("label-tanggal-kegiatan").textContent = prog.labelTanggal;
-
-            renderInstrumentsForProgram(prog);
-            renderRecapTableForProgram(prog);
-            renderInitialRtl();
-
-            currentRecordId = "";
-            document.getElementById("current-session-id").textContent = "Baru";
-
-            loadLocalDraftForProgram(progKey);
-            recalculateScores();
-            updateFilenamePreview();
+            selectEl.selectedIndex = 0;
         }
 
-        // Render 4 Aspek Instrumen untuk Program Aktif
+        // Pewarnaan visual dropdown skor agar mudah dibaca
+        function styleScoreSelect(sel) {
+            const v = sel.value;
+            sel.style.backgroundColor = "#ffffff";
+            sel.style.color = "#0f172a";
+            sel.style.borderColor = "#cbd5e1";
+            if (v === "4") {
+                sel.style.backgroundColor = "#ecfdf5";
+                sel.style.color = "#065f46";
+                sel.style.borderColor = "#6ee7b7";
+            } else if (v === "3") {
+                sel.style.backgroundColor = "#eff6ff";
+                sel.style.color = "#1e40af";
+                sel.style.borderColor = "#93c5fd";
+            } else if (v === "2") {
+                sel.style.backgroundColor = "#fffbeb";
+                sel.style.color = "#92400e";
+                sel.style.borderColor = "#fcd34d";
+            } else if (v === "1") {
+                sel.style.backgroundColor = "#fff1f2";
+                sel.style.color = "#9f1239";
+                sel.style.borderColor = "#fda4af";
+            } else if (v === "NA") {
+                sel.style.backgroundColor = "#f1f5f9";
+                sel.style.color = "#475569";
+            }
+        }
+
+        // Mengisi cepat semua skor dalam satu aspek (misal skor 4) lalu bisa diperbarui satu per satu
+        function setAllScoresInAspek(instNum, scoreVal) {
+            const selects = document.querySelectorAll(`select.score-select[data-inst="${instNum}"]`);
+            selects.forEach(sel => {
+                sel.value = scoreVal;
+                styleScoreSelect(sel);
+            });
+            recalculateScores(false);
+            autoSaveLocalDraft();
+            showToast(`Semua indikator Aspek ${instNum} diisi skor ${scoreVal}. Anda dapat mengubahnya satu per satu.`);
+        }
+
+        // Render 4 Aspek Instrumen untuk Program Aktif (Dengan Pilihan Skor 1-4 & Rekomendasi Pilihan)
         function renderInstrumentsForProgram(prog) {
             const wrapper = document.getElementById("instruments-wrapper");
             wrapper.innerHTML = "";
@@ -1374,8 +1418,8 @@
                             <td class="text-center font-medium"><div contenteditable="true">${idx + 1}</div></td>
                             <td><div contenteditable="true">${text}</div></td>
                             <td class="text-center align-middle">
-                                <select class="score-select" data-inst="${instNum}" onchange="recalculateScores(); autoSaveLocalDraft();">
-                                    <option value="">-</option>
+                                <select class="score-select" data-inst="${instNum}">
+                                    <option value="">Pilih</option>
                                     <option value="4">4</option>
                                     <option value="3">3</option>
                                     <option value="2">2</option>
@@ -1383,7 +1427,17 @@
                                     <option value="NA">NA</option>
                                 </select>
                             </td>
-                            <td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td>
+                            <td>
+                                <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                                    <option value="">✨ Pilih kalimat bukti...</option>
+                                    <option value="Terlaksana konsisten; bukti fisik/dokumen lengkap dan terverifikasi.">Skor 4: Bukti lengkap & konsisten</option>
+                                    <option value="Terlaksana baik; dokumen tersedia memadai, perlu penguatan minor.">Skor 3: Bukti cukup & baik</option>
+                                    <option value="Terlaksana sebagian; dokumen belum seragam di seluruh kelas/mapel.">Skor 2: Sebagian/belum konsisten</option>
+                                    <option value="Belum terlaksana optimal / dokumen pendukung belum tersedia saat monev.">Skor 1: Perlu pembinaan</option>
+                                    <option value="Tidak relevan / tidak teramati pada sesi kunjungan monev.">NA: Tidak teramati</option>
+                                </select>
+                                <div contenteditable="true" data-placeholder="Ketik atau pilih bukti faktual..."></div>
+                            </td>
                         </tr>
                     `;
                 });
@@ -1391,23 +1445,28 @@
                 section.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                         <h3 contenteditable="true" class="text-xs sm:text-sm font-bold uppercase text-blue-950 tracking-wide">${dim.title}</h3>
-                        <button type="button" onclick="addIndicatorRow(${instNum})" class="no-print text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-300 px-2 py-0.5 rounded font-medium transition">
-                            <i class="fa-solid fa-plus mr-1"></i>Tambah Baris
-                        </button>
+                        <div class="no-print flex items-center gap-1.5">
+                            <button type="button" onclick="setAllScoresInAspek(${instNum}, '4')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-medium transition" title="Isi cepat skor 4 semua baris, lalu sesuaikan">
+                                <i class="fa-solid fa-check-double mr-1"></i>Isi Semua Skor 4
+                            </button>
+                            <button type="button" onclick="addIndicatorRow(${instNum})" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-300 px-2 py-0.5 rounded font-medium transition">
+                                <i class="fa-solid fa-plus mr-1"></i>Tambah Baris
+                            </button>
+                        </div>
                     </div>
                     <p contenteditable="true" class="text-xs italic text-slate-600 mb-2">${dim.goal}</p>
                     <table class="monev-table mb-2" id="table-inst-${instNum}">
                         <colgroup>
                             <col style="width: 6%;">
-                            <col style="width: 50%;">
-                            <col style="width: 14%;">
-                            <col style="width: 30%;">
+                            <col style="width: 48%;">
+                            <col style="width: 13%;">
+                            <col style="width: 33%;">
                         </colgroup>
                         <thead>
                             <tr>
                                 <th>No.</th>
                                 <th>${dim.col2}</th>
-                                <th>Skor</th>
+                                <th>Skor (1–4)</th>
                                 <th>Catatan Bukti</th>
                             </tr>
                         </thead>
@@ -1417,7 +1476,13 @@
                     </table>
                     <div class="inst-note-box border border-slate-300 rounded p-2 bg-slate-50/50">
                         <p contenteditable="true" class="text-xs font-semibold text-slate-700 mb-0.5">${dim.noteLabel}</p>
-                        <div class="inst-summary-note min-h-[2.2rem] text-xs sm:text-sm text-slate-800" contenteditable="true" data-placeholder="Tuliskan ringkasan catatan di sini..."></div>
+                        <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                            <option value="">✨ Pilih kalimat rekomendasi ringkasan catatan...</option>
+                            <option value="Seluruh indikator pada aspek ini telah terlaksana sangat baik dengan bukti fisik lengkap dan akurat.">Sangat Baik: Bukti lengkap & akurat</option>
+                            <option value="Pelaksanaan aspek ini berjalan baik; disarankan penguatan kelengkapan dokumentasi pada beberapa bagian.">Baik: Perlu penguatan dokumentasi minor</option>
+                            <option value="Masih ditemukan kesenjangan pada beberapa indikator; diperlukan pendampingan terarah melalui Kombel sekolah.">Perlu pembinaan terarah di Kombel</option>
+                        </select>
+                        <div class="inst-summary-note min-h-[2.2rem] text-xs sm:text-sm text-slate-800" contenteditable="true" data-placeholder="Tuliskan atau pilih ringkasan catatan di sini..."></div>
                     </div>
                 `;
                 wrapper.appendChild(section);
@@ -1437,7 +1502,16 @@
                     <td class="text-center font-semibold" id="recap-obt-${num}">0</td>
                     <td class="text-center" id="recap-max-${num}">0</td>
                     <td class="text-center font-bold text-blue-900" id="recap-pct-${num}">0,0%</td>
-                    <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek ${num}..."></div></td>
+                    <td>
+                        <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                            <option value="">✨ Pilih rekomendasi catatan...</option>
+                            <option value="Sangat Baik: Pelaksanaan konsisten & bukti lengkap. Pertahankan dan imbaskan praktik baik.">Sangat Baik (Pertahankan)</option>
+                            <option value="Baik: Memenuhi standar, perlu penguatan spesifik pada kelengkapan analisis/dokumen.">Baik (Penguatan spesifik)</option>
+                            <option value="Cukup: Perlu pembinaan terarah dan supervisi berkala dari Kepala Sekolah.">Cukup (Pembinaan terarah)</option>
+                            <option value="Perlu Perbaikan Intensif: Prioritas pendampingan teknis dalam Komunitas Belajar sekolah.">Perlu Perbaikan Intensif</option>
+                        </select>
+                        <div id="recap-note-${num}" class="recap-note" contenteditable="true" data-placeholder="Otomatis terisi saat skor dipilih..."></div>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -1463,8 +1537,8 @@
             autoSaveLocalDraft();
         }
 
-        // Hitung Otomatis Skor & Persentase Setiap Dimensi dan Total
-        function recalculateScores() {
+        // Hitung Otomatis Skor, Persentase & Catatan Rekomendasi Rekapitulasi
+        function recalculateScores(notify = false) {
             const prog = MONEV_PROGRAMS[activeProgramKey];
             const dimCount = prog ? prog.dimensions.length : 4;
             let grandObtained = 0;
@@ -1476,7 +1550,7 @@
                 let validCount = 0;
 
                 selects.forEach(sel => {
-                    const val = sel.value;
+                    const val = String(sel.value).trim();
                     if (val === "4" || val === "3" || val === "2" || val === "1") {
                         obtained += parseInt(val, 10);
                         validCount += 1;
@@ -1489,10 +1563,29 @@
                 const obtEl = document.getElementById(`recap-obt-${i}`);
                 const maxEl = document.getElementById(`recap-max-${i}`);
                 const pctEl = document.getElementById(`recap-pct-${i}`);
+                const noteEl = document.getElementById(`recap-note-${i}`);
 
                 if (obtEl) obtEl.textContent = obtained;
                 if (maxEl) maxEl.textContent = maxScore;
                 if (pctEl) pctEl.textContent = pct.toFixed(1).replace('.', ',') + "%";
+
+                // Isi otomatis rekomendasi catatan pada Bagian C jika belum diketik manual khusus
+                if (noteEl && (noteEl.dataset.autoFilled === "1" || noteEl.innerText.trim() === "")) {
+                    if (maxScore === 0) {
+                        noteEl.innerText = "";
+                    } else if (pct >= 90) {
+                        noteEl.innerText = "Sangat Baik: Terlaksana konsisten & bukti lengkap. Pertahankan.";
+                    } else if (pct >= 80) {
+                        noteEl.innerText = "Baik: Memenuhi standar; lakukan penguatan pada aspek spesifik.";
+                    } else if (pct >= 70) {
+                        noteEl.innerText = "Cukup: Perlu pembinaan terarah dan pemantauan berkala.";
+                    } else if (pct >= 60) {
+                        noteEl.innerText = "Perlu Perbaikan Intensif: Pendampingan dan RTL terukur.";
+                    } else {
+                        noteEl.innerText = "Prioritas Pendampingan: Pembinaan intensif & verifikasi progres.";
+                    }
+                    noteEl.dataset.autoFilled = "1";
+                }
 
                 grandObtained += obtained;
                 grandMax += maxScore;
@@ -1512,16 +1605,20 @@
                 if (grandMax === 0) {
                     predikatEl.textContent = "";
                 } else if (totalPct >= 90) {
-                    predikatEl.textContent = "Sangat Baik";
+                    predikatEl.textContent = "Sangat Baik (Pertahankan)";
                 } else if (totalPct >= 80) {
-                    predikatEl.textContent = "Baik";
+                    predikatEl.textContent = "Baik (Penguatan Spesifik)";
                 } else if (totalPct >= 70) {
-                    predikatEl.textContent = "Cukup";
+                    predikatEl.textContent = "Cukup (Pembinaan Terarah)";
                 } else if (totalPct >= 60) {
                     predikatEl.textContent = "Perlu Perbaikan Intensif";
                 } else {
                     predikatEl.textContent = "Prioritas Pendampingan";
                 }
+            }
+
+            if (notify) {
+                showToast(`Rekapitulasi diperbarui: ${grandObtained}/${grandMax} (${totalPct.toFixed(1).replace('.', ',')}%)`);
             }
         }
 
@@ -1534,8 +1631,8 @@
                 <td class="text-center font-medium"><div contenteditable="true">${nextNum}</div></td>
                 <td><div contenteditable="true" data-placeholder="Tuliskan indikator tambahan..."></div></td>
                 <td class="text-center align-middle">
-                    <select class="score-select" data-inst="${instId}" onchange="recalculateScores(); autoSaveLocalDraft();">
-                        <option value="">-</option>
+                    <select class="score-select" data-inst="${instId}">
+                        <option value="">Pilih</option>
                         <option value="4">4</option>
                         <option value="3">3</option>
                         <option value="2">2</option>
@@ -1543,7 +1640,17 @@
                         <option value="NA">NA</option>
                     </select>
                 </td>
-                <td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td>
+                <td>
+                    <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                        <option value="">✨ Pilih kalimat bukti...</option>
+                        <option value="Terlaksana konsisten; bukti fisik/dokumen lengkap dan terverifikasi.">Skor 4: Bukti lengkap & konsisten</option>
+                        <option value="Terlaksana baik; dokumen tersedia memadai, perlu penguatan minor.">Skor 3: Bukti cukup & baik</option>
+                        <option value="Terlaksana sebagian; dokumen belum seragam di seluruh kelas/mapel.">Skor 2: Sebagian/belum konsisten</option>
+                        <option value="Belum terlaksana optimal / dokumen pendukung belum tersedia saat monev.">Skor 1: Perlu pembinaan</option>
+                        <option value="Tidak relevan / tidak teramati pada sesi kunjungan monev.">NA: Tidak teramati</option>
+                    </select>
+                    <div contenteditable="true" data-placeholder="Catat bukti faktual..."></div>
+                </td>
             `;
             tbody.appendChild(tr);
             showToast(`Baris indikator ke-${nextNum} ditambahkan.`);
@@ -1564,11 +1671,54 @@
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td class="text-center font-medium"><div contenteditable="true">${rowNum}</div></td>
-                <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
-                <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
-                <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
-                <td><div contenteditable="true" data-placeholder="Waktu..."></div></td>
-                <td><div contenteditable="true" data-placeholder="Bukti fisik..."></div></td>
+                <td>
+                    <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                        <option value="">✨ Pilih temuan...</option>
+                        <option value="Kelengkapan dokumen perencanaan, kisi-kisi, dan rubrik penilaian belum seragam.">Dokumen & rubrik belum seragam</option>
+                        <option value="Variasi soal penalaran (HOTS) dan pembelajaran mendalam perlu diperkuat.">Penguatan HOTS & Deep Learning</option>
+                        <option value="Analisis ketercapaian TP dan program remedial/pengayaan belum terdokumentasi rinci.">Analisis TP & remedial belum rinci</option>
+                        <option value="Kepatuhan SOP pelaksanaan, tata tertib, dan pelaporan berkala perlu dioptimalkan.">Kepatuhan SOP & pelaporan</option>
+                    </select>
+                    <div contenteditable="true" data-placeholder="Temuan prioritas..."></div>
+                </td>
+                <td>
+                    <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                        <option value="">✨ Pilih tindak lanjut...</option>
+                        <option value="Mengadakan workshop/pendampingan di Komunitas Belajar (Kombel) sekolah untuk penyelarasan perangkat & rubrik.">Workshop & telaah di Kombel</option>
+                        <option value="Melaksanakan supervisi klinis, umpan balik konstruktif, dan pendampingan penyusunan analisis hasil belajar.">Supervisi klinis & analisis hasil</option>
+                        <option value="Menyusun daftar periksa (checklist) SOP serta melakukan verifikasi kelengkapan administrasi sebelum dan sesudah kegiatan.">Checklist SOP & verifikasi berkas</option>
+                    </select>
+                    <div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div>
+                </td>
+                <td>
+                    <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                        <option value="">✨ Pilih PIC...</option>
+                        <option value="Kepala Sekolah & Wakasek Kurikulum">Kepsek & Wakasek Kurikulum</option>
+                        <option value="Ketua Panitia & Koordinator Kombel">Ketua Panitia & Kombel</option>
+                        <option value="Seluruh Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                        <option value="Proktor, Teknisi & Wali Kelas">Proktor, Teknisi & Wali Kelas</option>
+                    </select>
+                    <div contenteditable="true" data-placeholder="PIC / Jabatan..."></div>
+                </td>
+                <td>
+                    <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                        <option value="">✨ Pilih waktu...</option>
+                        <option value="1 Minggu ke depan">1 Minggu</option>
+                        <option value="2 Minggu ke depan">2 Minggu</option>
+                        <option value="1 Bulan ke depan">1 Bulan</option>
+                        <option value="Akhir Semester berjalan">Akhir Semester</option>
+                    </select>
+                    <div contenteditable="true" data-placeholder="Waktu..."></div>
+                </td>
+                <td>
+                    <select class="preset-select no-print" onchange="applyPresetToNextEditable(this)">
+                        <option value="">✨ Pilih bukti...</option>
+                        <option value="Daftar hadir, notula Kombel, foto kegiatan, dan dokumen hasil revisi.">Notula Kombel & dokumen revisi</option>
+                        <option value="Rekap analisis nilai, program remedial/pengayaan, dan laporan ke Kepala Sekolah.">Rekap analisis & laporan Kepsek</option>
+                        <option value="Berita acara, checklist verifikasi SOP, dan arsip pelaporan resmi.">Berita acara & checklist SOP</option>
+                    </select>
+                    <div contenteditable="true" data-placeholder="Bukti fisik..."></div>
+                </td>
             `;
             tbody.appendChild(tr);
             if (triggerSave) autoSaveLocalDraft();
@@ -1654,6 +1804,9 @@
                 showToast("Pustaka pembuat Word sedang dimuat. Silakan coba sesaat lagi atau gunakan Cetak / PDF.", true);
                 return;
             }
+
+            // Pastikan seluruh perhitungan rekapitulasi Bagian C diperbarui sebelum diekspor ke Word
+            recalculateScores(false);
 
             const btn = document.getElementById("btn-download-docx");
             const origHtml = btn.innerHTML;
@@ -1841,9 +1994,9 @@
                     children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 18, font: "Calibri", color: "334155" })]
                 }));
 
-                // 4. Instrumen 4 Aspek (Kolom No. Ramping & Presisi)
-                const wNo = 560; // ~0.99 cm
-                const wSkor = 1100; // ~1.94 cm
+                // 4. Instrumen 4 Aspek
+                const wNo = 560;
+                const wSkor = 1100;
                 const wInd = Math.round((totalWidthTwips - wNo - wSkor) * 0.62);
                 const wBukti = totalWidthTwips - wNo - wSkor - wInd;
 
@@ -1889,7 +2042,8 @@
                         const indVal = tds[1]?.innerText.trim() || "";
                         const selEl = tds[2]?.querySelector("select");
                         const skorVal = selEl ? selEl.value : (tds[2]?.innerText.trim() || "");
-                        const buktiVal = tds[3]?.innerText.trim() || "";
+                        const buktiDiv = tds[3]?.querySelector("[contenteditable]");
+                        const buktiVal = buktiDiv ? buktiDiv.innerText.trim() : (tds[3]?.innerText.trim() || "");
                         const rowFill = rIdx % 2 === 1 ? "F8FAFC" : undefined;
 
                         rows.push(new TableRow({
@@ -1951,6 +2105,8 @@
                     const tds = tr.querySelectorAll("td");
                     const isTotal = idx === recapTrs.length - 1;
                     const fillCol = isTotal ? "DBEAFE" : (idx % 2 === 1 ? "F8FAFC" : undefined);
+                    const noteDiv = tds[4]?.querySelector("[contenteditable]");
+                    const noteStr = noteDiv ? noteDiv.innerText.trim() : (tds[4]?.innerText.trim() || "");
                     recapRows.push(new TableRow({
                         cantSplit: true,
                         children: [
@@ -1958,7 +2114,7 @@
                             makeBodyCell(tds[1]?.innerText.trim() || "0", wRec2, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol }),
                             makeBodyCell(tds[2]?.innerText.trim() || "0", wRec3, { alignment: AlignmentType.CENTER, bold: isTotal, fill: fillCol }),
                             makeBodyCell(tds[3]?.innerText.trim() || "0,0%", wRec4, { alignment: AlignmentType.CENTER, bold: true, color: "1E3A8A", fill: fillCol }),
-                            makeBodyCell(tds[4]?.innerText.trim() || "", wRec5, { bold: isTotal, fill: fillCol })
+                            makeBodyCell(noteStr, wRec5, { bold: isTotal, fill: fillCol })
                         ]
                     }));
                 });
@@ -2001,12 +2157,14 @@
                 temuanTrs.forEach((tr, idx) => {
                     const tds = tr.querySelectorAll("td");
                     const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
+                    const d1 = tds[1]?.querySelector("[contenteditable]");
+                    const d2 = tds[2]?.querySelector("[contenteditable]");
                     temuanRows.push(new TableRow({
                         cantSplit: true,
                         children: [
                             makeBodyCell(tds[0]?.innerText.trim() || "", wTem1, { bold: true, fill: fillCol }),
-                            makeBodyCell(tds[1]?.innerText.trim() || "", wTem2, { fill: fillCol }),
-                            makeBodyCell(tds[2]?.innerText.trim() || "", wTem3, { fill: fillCol })
+                            makeBodyCell(d1 ? d1.innerText.trim() : "", wTem2, { fill: fillCol }),
+                            makeBodyCell(d2 ? d2.innerText.trim() : "", wTem3, { fill: fillCol })
                         ]
                     }));
                 });
@@ -2050,15 +2208,19 @@
                 rtlTrs.forEach((tr, idx) => {
                     const tds = tr.querySelectorAll("td");
                     const fillCol = idx % 2 === 1 ? "F8FAFC" : undefined;
+                    const getCellEditText = (td) => {
+                        const div = td?.querySelector("[contenteditable]");
+                        return div ? div.innerText.trim() : (td?.innerText.trim() || "");
+                    };
                     rtlRows.push(new TableRow({
                         cantSplit: true,
                         children: [
-                            makeBodyCell(tds[0]?.innerText.trim() || String(idx + 1), wRtl1, { alignment: AlignmentType.CENTER, bold: true, fill: fillCol }),
-                            makeBodyCell(tds[1]?.innerText.trim() || "", wRtl2, { fill: fillCol }),
-                            makeBodyCell(tds[2]?.innerText.trim() || "", wRtl3, { fill: fillCol }),
-                            makeBodyCell(tds[3]?.innerText.trim() || "", wRtl4, { fill: fillCol }),
-                            makeBodyCell(tds[4]?.innerText.trim() || "", wRtl5, { fill: fillCol }),
-                            makeBodyCell(tds[5]?.innerText.trim() || "", wRtl6, { fill: fillCol })
+                            makeBodyCell(getCellEditText(tds[0]) || String(idx + 1), wRtl1, { alignment: AlignmentType.CENTER, bold: true, fill: fillCol }),
+                            makeBodyCell(getCellEditText(tds[1]), wRtl2, { fill: fillCol }),
+                            makeBodyCell(getCellEditText(tds[2]), wRtl3, { fill: fillCol }),
+                            makeBodyCell(getCellEditText(tds[3]), wRtl4, { fill: fillCol }),
+                            makeBodyCell(getCellEditText(tds[4]), wRtl5, { fill: fillCol }),
+                            makeBodyCell(getCellEditText(tds[5]), wRtl6, { fill: fillCol })
                         ]
                     }));
                 });
@@ -2169,10 +2331,10 @@
                                     orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT
                                 },
                                 margin: {
-                                    top: 720,    // ~1.27 cm agar tiap aspek muat utuh dalam 1 halaman
-                                    right: 750,  // ~1.32 cm
-                                    bottom: 720, // ~1.27 cm
-                                    left: 750    // ~1.32 cm
+                                    top: 720,
+                                    right: 750,
+                                    bottom: 720,
+                                    left: 750
                                 }
                             }
                         },
@@ -2283,6 +2445,7 @@
             if (payload.selects && payload.selects.length === selects.length) {
                 selects.forEach((sel, idx) => {
                     sel.value = payload.selects[idx];
+                    styleScoreSelect(sel);
                 });
             }
 
