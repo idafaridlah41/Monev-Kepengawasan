@@ -264,7 +264,7 @@
                             GitHub ↔ Sheets Aktif
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 truncate">Skor &amp; Catatan Bukti tersinkronisasi otomatis dua arah • Klik kolom mana saja untuk mengedit</p>
+                    <p class="text-[11px] text-slate-500 truncate">Skor &amp; Catatan Bukti tersinkronisasi otomatis dua arah • Hasil Word (.docx) presisi 4 halaman</p>
                 </div>
             </div>
 
@@ -1357,7 +1357,6 @@
                 activeProgramKey = progKey;
                 const prog = MONEV_PROGRAMS[progKey];
 
-                // Perbarui tampilan tombol tab aktif
                 document.querySelectorAll("#program-tabs-container .program-tab").forEach(btn => {
                     const isMatch = btn.dataset.prog === progKey;
                     btn.classList.toggle("active", isMatch);
@@ -1367,7 +1366,6 @@
                     }
                 });
 
-                // Perbarui kop/judul dan label identitas khusus jenis instrumen
                 document.getElementById("doc-main-title").innerHTML = prog.titleHtml;
                 document.getElementById("doc-sub-title").innerText = prog.subTitle;
                 document.getElementById("doc-regulasi-badge").innerText = prog.regulasi;
@@ -1375,15 +1373,12 @@
                 document.getElementById("label-objek-sasaran").innerText = prog.labelObjek;
                 document.getElementById("label-tanggal-kegiatan").innerText = prog.labelTanggal;
 
-                // Render seluruh 4 Aspek, Tabel Rekapitulasi Bagian C, dan Tabel RTL Bagian E
                 renderInstrumentsForProgram(prog);
                 renderRecapTableForProgram(prog);
                 renderInitialRtl();
 
-                // Muat draft tersimpan jika ada (tanpa memicu rekursi switchProgram)
                 loadLocalDraftForProgram(progKey);
 
-                // Hitung ulang skor dan perbarui nama file unduhan
                 recalculateScores(false);
                 updateFilenamePreview();
 
@@ -1461,7 +1456,6 @@
             }
             updateConnectionBadge();
 
-            // Event delegasi terpusat: setiap perubahan skor langsung menyelaraskan catatan bukti & menghitung rekapitulasi
             const instrumentsWrapper = document.getElementById("instruments-wrapper");
             if (instrumentsWrapper) {
                 instrumentsWrapper.addEventListener("change", (e) => {
@@ -1473,7 +1467,6 @@
                     }
                 });
 
-                // Tandai jika pengguna mengedit catatan bukti secara manual agar tidak tertimpa otomatis
                 instrumentsWrapper.addEventListener("input", (e) => {
                     if (e.target && e.target.classList.contains("evidence-note")) {
                         const txt = e.target.innerText.trim();
@@ -1486,7 +1479,6 @@
                 });
             }
 
-            // Render awal instrumen ASAS lengkap (Aspek 1, 2, 3, dan 4)
             window.switchProgram("ASAS", false);
 
             document.getElementById("document-container").addEventListener("input", () => {
@@ -1494,7 +1486,6 @@
             });
         });
 
-        // Helper menerapkan teks rekomendasi pilihan ke kotak teks di bawahnya
         function applyPresetToNextEditable(selectEl) {
             if (!selectEl || !selectEl.value) return;
             const targetDiv = selectEl.nextElementSibling;
@@ -1505,7 +1496,6 @@
             selectEl.selectedIndex = 0;
         }
 
-        // Pewarnaan visual dropdown skor agar mudah dibaca
         function styleScoreSelect(sel) {
             const v = sel.value;
             sel.style.backgroundColor = "#ffffff";
@@ -1539,7 +1529,6 @@
             }
         }
 
-        // Isi cepat semua skor pada satu aspek sekaligus menyinkronkan catatan bukti
         window.setAllScoresInAspek = function(instId, scoreVal) {
             const selects = document.querySelectorAll(`select.score-select[data-inst="${instId}"]`);
             selects.forEach(sel => {
@@ -1552,7 +1541,6 @@
             showToast(`Semua indikator Aspek ${instId} diisi skor ${scoreVal} & catatan bukti diselaraskan.`);
         };
 
-        // Helper HTML dropdown catatan bukti yang terhubung dengan skor
         function buildEvidencePresetDropdownHtml() {
             return `
                 <select class="preset-select no-print" onchange="handleEvidencePresetChange(this)">
@@ -1566,7 +1554,6 @@
             `;
         }
 
-        // Render seluruh 4 Aspek lengkap untuk program yang aktif
         function renderInstrumentsForProgram(prog) {
             const wrapper = document.getElementById("instruments-wrapper");
             wrapper.innerHTML = "";
@@ -1574,7 +1561,7 @@
             prog.dimensions.forEach((dim, dIdx) => {
                 const instNum = dIdx + 1;
                 const section = document.createElement("section");
-                section.className = dIdx === 2 ? "instrument-section print-page-break" : "instrument-section";
+                section.className = (dIdx === 0 || dIdx === 2) ? "instrument-section print-page-break" : "instrument-section";
                 section.dataset.instId = instNum;
 
                 let rowsHtml = "";
@@ -1648,7 +1635,6 @@
             });
         }
 
-        // Render Tabel Rekapitulasi Sesuai Jumlah Dimensi Program Aktif
         function renderRecapTableForProgram(prog) {
             const tbody = document.getElementById("recap-tbody");
             tbody.innerHTML = "";
@@ -1687,7 +1673,6 @@
             tbody.appendChild(trTotal);
         }
 
-        // Hitung Otomatis Total Peserta Didik (Kelas VII + VIII + IX)
         function calculateTotalSiswa() {
             const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
             const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
@@ -1696,7 +1681,6 @@
             autoSaveLocalDraft();
         }
 
-        // Hitung Otomatis Skor, Persentase & Catatan Rekomendasi Rekapitulasi
         function recalculateScores(notify = false) {
             const prog = MONEV_PROGRAMS[activeProgramKey];
             const dimCount = prog ? prog.dimensions.length : 4;
@@ -1728,7 +1712,6 @@
                 if (maxEl) maxEl.textContent = maxScore;
                 if (pctEl) pctEl.textContent = pct.toFixed(1).replace('.', ',') + "%";
 
-                // Isi otomatis rekomendasi catatan pada Bagian C jika belum diketik manual khusus
                 if (noteEl && (noteEl.dataset.autoFilled === "1" || noteEl.innerText.trim() === "")) {
                     if (maxScore === 0) {
                         noteEl.innerText = "";
@@ -1781,7 +1764,6 @@
             }
         }
 
-        // Tambah Baris Indikator & Baris RTL Secara Dinamis
         function addIndicatorRow(instId) {
             const tbody = document.getElementById(`tbody-inst-${instId}`);
             const nextNum = tbody.children.length + 1;
@@ -1876,7 +1858,6 @@
             if (triggerSave) autoSaveLocalDraft();
         }
 
-        // Sinkronisasi Otomatis Identitas Pengawas, Kepala Sekolah & Titi Mangsa
         function syncPengawasInfo() {
             const pengawas = document.getElementById("field-pengawas").innerText.trim();
             const nip = document.getElementById("field-nip").innerText.trim();
@@ -1902,7 +1883,6 @@
             }
         }
 
-        // Penamaan File Unduhan Otomatis (.docx Asli)
         function generateSmartFilename() {
             const prog = MONEV_PROGRAMS[activeProgramKey] || MONEV_PROGRAMS.ASAS;
             const rawPengawas = document.getElementById("field-pengawas").innerText.trim();
@@ -1929,7 +1909,6 @@
             }
         }
 
-        // Pengaturan Orientasi Kertas (Portrait / Landscape)
         function setOrientation(mode) {
             currentOrientation = mode;
             const container = document.getElementById("document-container");
@@ -1950,14 +1929,13 @@
             autoSaveLocalDraft();
         }
 
-        // Generator File Microsoft Word (.DOCX) Asli
+        // Generator File Microsoft Word (.DOCX) Asli — Presisi 4 Halaman Sama Persis dengan Preview PDF
         async function downloadWordDocx() {
             if (typeof window.docx === "undefined") {
                 showToast("Pustaka pembuat Word sedang dimuat. Silakan coba sesaat lagi atau gunakan Cetak / PDF.", true);
                 return;
             }
 
-            // Pastikan seluruh perhitungan rekapitulasi Bagian C diperbarui sebelum diekspor ke Word
             recalculateScores(false);
 
             const btn = document.getElementById("btn-download-docx");
@@ -2005,11 +1983,14 @@
                 };
 
                 const isLandscape = currentOrientation === "landscape";
-                const totalWidthTwips = isLandscape ? 15250 : 10318;
+                // Margin kanan & kiri 11mm (~624 twips) agar area cetak lebar dan muat 4 halaman presisi
+                const marginTopBottom = 560; // ~10mm
+                const marginLeftRight = 640; // ~11.3mm
+                const totalWidthTwips = isLandscape ? (16838 - marginLeftRight * 2) : (11906 - marginLeftRight * 2);
 
                 const borderDef = {
                     style: BorderStyle.SINGLE,
-                    size: 6,
+                    size: 4,
                     color: "475569"
                 };
                 const cellBorders = {
@@ -2019,11 +2000,12 @@
                     right: borderDef
                 };
 
+                // Padding sel kompak agar 2 aspek per halaman & bagian C-F muat utuh tanpa menggantung
                 const cellMargins = {
-                    top: 60,
-                    bottom: 60,
-                    left: 95,
-                    right: 95
+                    top: 38,
+                    bottom: 38,
+                    left: 80,
+                    right: 80
                 };
 
                 const makeParagraphs = (text, opts = {}) => {
@@ -2031,14 +2013,14 @@
                     return lines.map(line => new Paragraph({
                         alignment: opts.alignment || AlignmentType.LEFT,
                         keepNext: !!opts.keepNext,
-                        spacing: { before: opts.spaceBefore || 0, after: opts.spaceAfter || 30, line: 245 },
+                        spacing: { before: opts.spaceBefore || 0, after: opts.spaceAfter || 15, line: 225 },
                         children: [
                             new TextRun({
                                 text: line,
                                 bold: !!opts.bold,
                                 italics: !!opts.italics,
                                 underline: opts.underline ? {} : undefined,
-                                size: opts.size || 19,
+                                size: opts.size || 17, // 8.5pt selaras dengan @media print
                                 color: opts.color || "111827",
                                 font: "Calibri"
                             })
@@ -2055,7 +2037,7 @@
                     children: makeParagraphs(text, {
                         bold: true,
                         color: "FFFFFF",
-                        size: 18,
+                        size: 17,
                         alignment: AlignmentType.CENTER,
                         spaceAfter: 0,
                         keepNext: true
@@ -2073,7 +2055,7 @@
                         italics: !!opts.italics,
                         underline: !!opts.underline,
                         color: opts.color || "111827",
-                        size: opts.size || 18,
+                        size: opts.size || 17,
                         alignment: opts.alignment || AlignmentType.LEFT,
                         spaceAfter: 0
                     })
@@ -2081,10 +2063,10 @@
 
                 const sectionChildren = [];
 
-                // 0. Kop Resmi Dinas Pendidikan Kabupaten Garut
+                // ==================== HALAMAN 1: KOP + JUDUL + BAGIAN A + BAGIAN B ====================
                 const svgEl = document.getElementById("garut-emblem-svg");
-                const logoPngBytes = svgEl ? await svgToPngBytes(svgEl, 160, 180) : null;
-                const wKopLogo = 1450;
+                const logoPngBytes = svgEl ? await svgToPngBytes(svgEl, 150, 168) : null;
+                const wKopLogo = 1350;
                 const wKopText = totalWidthTwips - wKopLogo;
                 const noBorder = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
                 const kopBottomBorder = { style: BorderStyle.DOUBLE, size: 12, color: "0F172A" };
@@ -2099,7 +2081,7 @@
                                 new TableCell({
                                     width: { size: wKopLogo, type: WidthType.DXA },
                                     verticalAlign: VerticalAlign.CENTER,
-                                    margins: { top: 20, bottom: 80, left: 40, right: 40 },
+                                    margins: { top: 10, bottom: 60, left: 30, right: 30 },
                                     borders: { top: noBorder, left: noBorder, right: noBorder, bottom: kopBottomBorder },
                                     children: [
                                         new Paragraph({
@@ -2108,7 +2090,7 @@
                                             children: logoPngBytes ? [
                                                 new ImageRun({
                                                     data: logoPngBytes,
-                                                    transformation: { width: 58, height: 64 }
+                                                    transformation: { width: 52, height: 58 }
                                                 })
                                             ] : [new TextRun({ text: "" })]
                                         })
@@ -2117,23 +2099,23 @@
                                 new TableCell({
                                     width: { size: wKopText, type: WidthType.DXA },
                                     verticalAlign: VerticalAlign.CENTER,
-                                    margins: { top: 20, bottom: 80, left: 40, right: 600 },
+                                    margins: { top: 10, bottom: 60, left: 30, right: 500 },
                                     borders: { top: noBorder, left: noBorder, right: noBorder, bottom: kopBottomBorder },
                                     children: [
                                         new Paragraph({
                                             alignment: AlignmentType.CENTER,
-                                            spacing: { before: 0, after: 20 },
-                                            children: [new TextRun({ text: "PEMERINTAH KABUPATEN GARUT", bold: true, size: 28, font: "Times New Roman", color: "0F172A" })]
+                                            spacing: { before: 0, after: 15 },
+                                            children: [new TextRun({ text: "PEMERINTAH KABUPATEN GARUT", bold: true, size: 26, font: "Times New Roman", color: "0F172A" })]
                                         }),
                                         new Paragraph({
                                             alignment: AlignmentType.CENTER,
-                                            spacing: { before: 0, after: 30 },
-                                            children: [new TextRun({ text: "DINAS PENDIDIKAN", bold: true, size: 34, font: "Times New Roman", color: "0F172A" })]
+                                            spacing: { before: 0, after: 20 },
+                                            children: [new TextRun({ text: "DINAS PENDIDIKAN", bold: true, size: 32, font: "Times New Roman", color: "0F172A" })]
                                         }),
                                         new Paragraph({
                                             alignment: AlignmentType.CENTER,
                                             spacing: { before: 0, after: 0 },
-                                            children: [new TextRun({ text: "Jalan Pembangunan No. 179 Telp./Fax. (0262) 233155 Garut", size: 20, font: "Times New Roman", color: "1E293B" })]
+                                            children: [new TextRun({ text: "Jalan Pembangunan No. 179 Telp./Fax. (0262) 233155 Garut", size: 19, font: "Times New Roman", color: "1E293B" })]
                                         })
                                     ]
                                 })
@@ -2143,38 +2125,36 @@
                 });
 
                 sectionChildren.push(kopTable);
-                sectionChildren.push(new Paragraph({ spacing: { before: 80, after: 40 }, children: [] }));
 
-                // 1. Judul & Regulasi
                 const rawTitle = document.getElementById("doc-main-title").innerText.trim();
                 const rawSub = document.getElementById("doc-sub-title").innerText.trim();
                 const rawReg = document.getElementById("doc-regulasi-badge").innerText.trim();
 
-                rawTitle.split(/\r?\n/).forEach(line => {
+                rawTitle.split(/\r?\n/).forEach((line, lIdx) => {
                     sectionChildren.push(new Paragraph({
                         alignment: AlignmentType.CENTER,
-                        spacing: { before: 0, after: 30 },
-                        children: [new TextRun({ text: line, bold: true, size: 25, font: "Calibri", color: "0F172A" })]
+                        spacing: { before: lIdx === 0 ? 90 : 0, after: 20 },
+                        children: [new TextRun({ text: line, bold: true, size: 23, font: "Calibri", color: "0F172A" })]
                     }));
                 });
 
                 sectionChildren.push(new Paragraph({
                     alignment: AlignmentType.CENTER,
-                    spacing: { before: 0, after: 50 },
-                    children: [new TextRun({ text: rawSub, bold: true, size: 20, font: "Calibri", color: "334155" })]
+                    spacing: { before: 0, after: 30 },
+                    children: [new TextRun({ text: rawSub, bold: true, size: 19, font: "Calibri", color: "334155" })]
                 }));
 
                 sectionChildren.push(new Paragraph({
                     alignment: AlignmentType.CENTER,
-                    spacing: { before: 0, after: 150 },
-                    children: [new TextRun({ text: rawReg, italics: true, size: 17, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 0, after: 110 },
+                    children: [new TextRun({ text: rawReg, italics: true, size: 16, font: "Calibri", color: "1E3A8A" })]
                 }));
 
-                // 2. Bagian A: Identitas Sekolah Binaan
+                // Bagian A: Identitas Sekolah Binaan
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 60, after: 60 },
-                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 40, after: 45 },
+                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const v7 = document.getElementById("jml-vii").value || "0";
@@ -2230,26 +2210,26 @@
                     rows: identitasTableRows
                 }));
 
-                // 3. Bagian B: Petunjuk Pengisian
+                // Bagian B: Petunjuk Pengisian
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 140, after: 40 },
-                    children: [new TextRun({ text: "B. PETUNJUK PENGISIAN & KRITERIA SKOR", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 100, after: 35 },
+                    children: [new TextRun({ text: "B. PETUNJUK PENGISIAN & KRITERIA SKOR", bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 sectionChildren.push(new Paragraph({
-                    spacing: { before: 0, after: 120 },
-                    children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 18, font: "Calibri", color: "334155" })]
+                    spacing: { before: 0, after: 40, line: 225 },
+                    children: [new TextRun({ text: document.getElementById("petunjuk-text").innerText.trim(), size: 17, font: "Calibri", color: "334155" })]
                 }));
 
-                // 4. Instrumen 4 Aspek
-                const wNo = 560;
-                const wSkor = 1100;
+                // ==================== HALAMAN 2 (ASPEK 1 & 2) & HALAMAN 3 (ASPEK 3 & 4) ====================
+                const wNo = 500;
+                const wSkor = 980;
                 const wInd = Math.round((totalWidthTwips - wNo - wSkor) * 0.62);
                 const wBukti = totalWidthTwips - wNo - wSkor - wInd;
 
                 const instSections = document.querySelectorAll("#instruments-wrapper .instrument-section");
-                instSections.forEach(sec => {
+                instSections.forEach((sec, sIdx) => {
                     const h3Text = sec.querySelector("h3").innerText.trim();
                     const goalText = sec.querySelector(":scope > p").innerText.trim();
                     const tableEl = sec.querySelector("table");
@@ -2259,16 +2239,20 @@
                     const noteTitle = noteBox ? noteBox.querySelector("p").innerText.trim() : "Catatan:";
                     const noteVal = sec.querySelector(".inst-summary-note").innerText.trim();
 
+                    // Aspek 1 (sIdx === 0) mulai tepat di Halaman 2; Aspek 3 (sIdx === 2) mulai tepat di Halaman 3
+                    const startNewPage = (sIdx === 0 || sIdx === 2);
+
                     sectionChildren.push(new Paragraph({
+                        pageBreakBefore: startNewPage,
                         keepNext: true,
-                        spacing: { before: 140, after: 30 },
-                        children: [new TextRun({ text: h3Text, bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                        spacing: { before: startNewPage ? 0 : 120, after: 20 },
+                        children: [new TextRun({ text: h3Text, bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                     }));
 
                     sectionChildren.push(new Paragraph({
                         keepNext: true,
-                        spacing: { before: 0, after: 60 },
-                        children: [new TextRun({ text: goalText, italics: true, size: 17, font: "Calibri", color: "475569" })]
+                        spacing: { before: 0, after: 45 },
+                        children: [new TextRun({ text: goalText, italics: true, size: 16, font: "Calibri", color: "475569" })]
                     }));
 
                     const rows = [
@@ -2312,23 +2296,23 @@
                     }));
 
                     sectionChildren.push(new Paragraph({
-                        spacing: { before: 50, after: 100 },
+                        spacing: { before: 35, after: 70 },
                         children: [
-                            new TextRun({ text: noteTitle + " ", bold: true, size: 18, font: "Calibri", color: "1E293B" }),
-                            new TextRun({ text: noteVal || "-", size: 18, font: "Calibri", color: "111827" })
+                            new TextRun({ text: noteTitle + " ", bold: true, size: 17, font: "Calibri", color: "1E293B" }),
+                            new TextRun({ text: noteVal || "-", size: 17, font: "Calibri", color: "111827" })
                         ]
                     }));
                 });
 
-                // 5. Bagian C: Rekapitulasi Hasil Monev
+                // ==================== HALAMAN 4: BAGIAN C + D + E + F (PENGESAHAN) ====================
                 sectionChildren.push(new Paragraph({
                     pageBreakBefore: true,
                     keepNext: true,
-                    spacing: { before: 60, after: 60 },
-                    children: [new TextRun({ text: "C. REKAPITULASI HASIL MONITORING DAN EVALUASI", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 0, after: 45 },
+                    children: [new TextRun({ text: "C. REKAPITULASI HASIL MONITORING DAN EVALUASI", bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                 }));
 
-                const wRec1 = Math.round(totalWidthTwips * 0.34);
+                const wRec1 = Math.round(totalWidthTwips * 0.32);
                 const wRec2 = Math.round(totalWidthTwips * 0.12);
                 const wRec3 = Math.round(totalWidthTwips * 0.12);
                 const wRec4 = Math.round(totalWidthTwips * 0.12);
@@ -2344,7 +2328,7 @@
                             makeHeaderCell("Skor Diperoleh", wRec2),
                             makeHeaderCell("Skor Maksimal", wRec3),
                             makeHeaderCell("Persentase", wRec4),
-                            makeHeaderCell("Catatan", wRec5)
+                            makeHeaderCell("Catatan & Rekomendasi", wRec5)
                         ]
                     })
                 ];
@@ -2374,15 +2358,15 @@
                 }));
 
                 sectionChildren.push(new Paragraph({
-                    spacing: { before: 50, after: 120 },
-                    children: [new TextRun({ text: document.getElementById("keterangan-predikat-text").innerText.trim(), italics: true, size: 17, font: "Calibri", color: "475569" })]
+                    spacing: { before: 35, after: 80 },
+                    children: [new TextRun({ text: document.getElementById("keterangan-predikat-text").innerText.trim(), italics: true, size: 16, font: "Calibri", color: "475569" })]
                 }));
 
-                // 6. Bagian D: Ringkasan Temuan & Dialog Reflektif
+                // Bagian D: Ringkasan Temuan & Dialog Reflektif
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 80, after: 60 },
-                    children: [new TextRun({ text: "D. RINGKASAN TEMUAN, DIALOG REFLEKTIF & REKOMENDASI", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 50, after: 45 },
+                    children: [new TextRun({ text: "D. RINGKASAN TEMUAN, DIALOG REFLEKTIF & REKOMENDASI", bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const wTem1 = Math.round(totalWidthTwips * 0.24);
@@ -2423,14 +2407,14 @@
                     rows: temuanRows
                 }));
 
-                // 7. Bagian E: Rencana Tindak Lanjut (RTL)
+                // Bagian E: Rencana Tindak Lanjut (RTL)
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 140, after: 60 },
-                    children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 85, after: 45 },
+                    children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                 }));
 
-                const wRtl1 = 560;
+                const wRtl1 = 500;
                 const wRtl2 = Math.round((totalWidthTwips - wRtl1) * 0.25);
                 const wRtl3 = Math.round((totalWidthTwips - wRtl1) * 0.29);
                 const wRtl4 = Math.round((totalWidthTwips - wRtl1) * 0.17);
@@ -2479,20 +2463,20 @@
                     rows: rtlRows
                 }));
 
-                // 8. Bagian F: Catatan Kunjungan, Titi Mangsa & Tanda Tangan
+                // Bagian F: Catatan Kunjungan, Titi Mangsa & Tanda Tangan
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 140, after: 50 },
-                    children: [new TextRun({ text: "F. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 20, font: "Calibri", color: "1E3A8A" })]
+                    spacing: { before: 85, after: 35 },
+                    children: [new TextRun({ text: "F. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 19, font: "Calibri", color: "1E3A8A" })]
                 }));
 
                 const catAkhir = document.getElementById("field-catatan-akhir").innerText.trim() || "-";
                 sectionChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 0, after: 110 },
+                    spacing: { before: 0, after: 70 },
                     children: [
-                        new TextRun({ text: "Catatan tambahan pengawas: ", bold: true, size: 18, font: "Calibri" }),
-                        new TextRun({ text: catAkhir, size: 18, font: "Calibri" })
+                        new TextRun({ text: "Catatan tambahan pengawas: ", bold: true, size: 17, font: "Calibri" }),
+                        new TextRun({ text: catAkhir, size: 17, font: "Calibri" })
                     ]
                 }));
 
@@ -2516,36 +2500,36 @@
                                 new TableCell({
                                     width: { size: wSignLeft, type: WidthType.DXA },
                                     borders: signNoBorders,
-                                    margins: { top: 80, bottom: 40, left: 360, right: 120 },
+                                    margins: { top: 40, bottom: 20, left: 320, right: 100 },
                                     children: [
-                                        new Paragraph({ spacing: { before: 0, after: 20 }, children: [new TextRun({ text: " ", size: 19, font: "Calibri" })] }),
-                                        new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: "Mengetahui,", size: 19, font: "Calibri" })] }),
-                                        new Paragraph({ spacing: { before: 0, after: 620 }, children: [new TextRun({ text: "Kepala Sekolah,", size: 19, font: "Calibri" })] }),
+                                        new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: " ", size: 18, font: "Calibri" })] }),
+                                        new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: "Mengetahui,", size: 18, font: "Calibri" })] }),
+                                        new Paragraph({ spacing: { before: 0, after: 500 }, children: [new TextRun({ text: "Kepala Sekolah,", size: 18, font: "Calibri" })] }),
                                         new Paragraph({
-                                            spacing: { before: 0, after: 20 },
-                                            children: [new TextRun({ text: namaKepsek, bold: true, underline: {}, size: 19, font: "Calibri" })]
+                                            spacing: { before: 0, after: 15 },
+                                            children: [new TextRun({ text: namaKepsek, bold: true, underline: {}, size: 18, font: "Calibri" })]
                                         }),
                                         new Paragraph({
                                             spacing: { before: 0, after: 0 },
-                                            children: [new TextRun({ text: "NIP. " + nipKepsek, size: 18, font: "Calibri" })]
+                                            children: [new TextRun({ text: "NIP. " + nipKepsek, size: 17, font: "Calibri" })]
                                         })
                                     ]
                                 }),
                                 new TableCell({
                                     width: { size: wSignRight, type: WidthType.DXA },
                                     borders: signNoBorders,
-                                    margins: { top: 80, bottom: 40, left: 280, right: 120 },
+                                    margins: { top: 40, bottom: 20, left: 260, right: 100 },
                                     children: [
-                                        new Paragraph({ spacing: { before: 0, after: 20 }, children: [new TextRun({ text: titiMangsa, size: 19, font: "Calibri" })] }),
-                                        new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: "Pengawas Sekolah,", size: 19, font: "Calibri" })] }),
-                                        new Paragraph({ spacing: { before: 0, after: 620 }, children: [new TextRun({ text: " ", size: 19, font: "Calibri" })] }),
+                                        new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: titiMangsa, size: 18, font: "Calibri" })] }),
+                                        new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: "Pengawas Sekolah,", size: 18, font: "Calibri" })] }),
+                                        new Paragraph({ spacing: { before: 0, after: 500 }, children: [new TextRun({ text: " ", size: 18, font: "Calibri" })] }),
                                         new Paragraph({
-                                            spacing: { before: 0, after: 20 },
-                                            children: [new TextRun({ text: namaPengawas, bold: true, underline: {}, size: 19, font: "Calibri" })]
+                                            spacing: { before: 0, after: 15 },
+                                            children: [new TextRun({ text: namaPengawas, bold: true, underline: {}, size: 18, font: "Calibri" })]
                                         }),
                                         new Paragraph({
                                             spacing: { before: 0, after: 0 },
-                                            children: [new TextRun({ text: "NIP. " + nipPengawas, size: 18, font: "Calibri" })]
+                                            children: [new TextRun({ text: "NIP. " + nipPengawas, size: 17, font: "Calibri" })]
                                         })
                                     ]
                                 })
@@ -2569,10 +2553,10 @@
                                     orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT
                                 },
                                 margin: {
-                                    top: 720,
-                                    right: 750,
-                                    bottom: 720,
-                                    left: 750
+                                    top: marginTopBottom,
+                                    right: marginLeftRight,
+                                    bottom: marginTopBottom,
+                                    left: marginLeftRight
                                 }
                             }
                         },
