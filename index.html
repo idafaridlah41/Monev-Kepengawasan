@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumen Monev Terpadu SMP — Regulasi Kemendikdasmen</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Kertas Dokumen di Layar */
+        .paper-sheet {
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            margin: 0 auto;
+            transition: max-width 0.3s ease;
+        }
+        .paper-portrait { max-width: 210mm; }
+        .paper-landscape { max-width: 297mm; }
+
+        /* Tabel Presisi */
+        table.monev-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 0.85rem;
+        }
+        table.monev-table th,
+        table.monev-table td {
+            border: 1px solid #334155;
+            padding: 6px 8px;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        table.monev-table th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: center;
+            vertical-align: middle;
+        }
+        table.monev-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Area Editable (Bisa diedit langsung pada setiap kolom) */
+        [contenteditable="true"] {
+            outline: none;
+            min-height: 1.4em;
+            border-radius: 3px;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        [contenteditable="true"]:hover {
+            background-color: #eff6ff;
+        }
+        [contenteditable="true"]:focus {
+            background-color: #dbeafe;
+            box-shadow: inset 0 0 0 1.5px #2563eb;
+            padding: 2px 4px;
+        }
+        [contenteditable="true"]:empty:before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            font-style: italic;
+            pointer-events: none;
+        }
+
+        /* Input Angka Kelas (VII, VIII, IX) */
+        input.kelas-input {
+            width: 72px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 2px 6px;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        input.kelas-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        /* Dropdown Skor */
+        select.score-select {
+            width: 100%;
+            text-align: center;
+            text-align-last: center;
+            font-weight: 600;
+            background-color: transparent;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 4px 2px;
+            cursor: pointer;
+            color: #0f172a;
+        }
+        select.score-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        /* Tab Program Monev */
+        .program-tab {
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .program-tab.active {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+        }
+
+        /* Pengaturan Cetak / Print PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .paper-sheet {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            table.monev-table {
+                font-size: 9pt;
+            }
+            table.monev-table th {
+                background-color: #1e3a8a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            select.score-select,
+            input.kelas-input {
+                border: none !important;
+                appearance: none;
+                -webkit-appearance: none;
+                background: transparent !important;
+            }
+            [contenteditable="true"]:empty:before {
+                content: "" !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+            tr {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Header & Navigasi Program Monev -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-clipboard-check text-base"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Instrumen Monev Terpadu SMP</h1>
+                        <span id="db-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                            Mode GitHub / Lokal
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Regulasi Terbaru Kemendikdasmen • Semua kolom dapat diedit</p>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Orientasi -->
+                <div class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs font-medium">
+                    <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-2 py-1 rounded-md bg-white text-blue-900 shadow-sm font-semibold transition">
+                        <i class="fa-regular fa-file mr-1"></i>Portrait
+                    </button>
+                    <button type="button" id="btn-landscape" onclick="setOrientation('landscape')" class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">
+                        <i class="fa-regular fa-file-lines mr-1"></i>Landscape
+                    </button>
+                </div>
+
+                <!-- Riwayat Database -->
+                <button type="button" onclick="openHistoryModal()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Riwayat DB</span>
+                </button>
+
+                <!-- Simpan ke Google Sheets -->
+                <button type="button" id="btn-save-db" onclick="saveToGoogleSheets()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Simpan ke Sheets</span>
+                </button>
+
+                <!-- Reset -->
+                <button type="button" onclick="openResetModal()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium transition flex items-center gap-1" title="Kosongkan isian program aktif">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="hidden md:inline">Reset</span>
+                </button>
+
+                <!-- Cetak PDF -->
+                <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">Cetak / PDF</span>
+                </button>
+
+                <!-- Unduh Word Otomatis -->
+                <button type="button" onclick="downloadWordDoc()" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-file-word"></i>
+                    <span>Unduh Word</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Pilihan 7 Jenis Instrumen Monev -->
+        <div class="bg-slate-50 border-t border-slate-200 px-4 py-2 overflow-x-auto">
+            <div class="max-w-7xl mx-auto flex items-center gap-1.5" id="program-tabs-container">
+                <button type="button" onclick="switchProgram('ASAS')" data-prog="ASAS" class="program-tab active px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
+                    1. ASAS
+                </button>
+                <button type="button" onclick="switchProgram('ASAT')" data-prog="ASAT" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                    2. ASAT
+                </button>
+                <button type="button" onclick="switchProgram('ASAJ')" data-prog="ASAJ" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                    3. ASAJ (Kelas IX)
+                </button>
+                <button type="button" onclick="switchProgram('TKA')" data-prog="TKA" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                    4. Monev TKA
+                </button>
+                <button type="button" onclick="switchProgram('SPMB')" data-prog="SPMB" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                    5. PPDB / SPMB
+                </button>
+                <button type="button" onclick="switchProgram('MPLS')" data-prog="MPLS" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                    6. MPLS Ramah
+                </button>
+                <button type="button" onclick="switchProgram('SUPERVISI')" data-prog="SUPERVISI" class="program-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-blue-50">
+                    7. Supervisi Pembelajaran
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Pratinjau Nama File & ID Record -->
+        <div class="bg-blue-50/90 border-t border-blue-100 px-4 py-1">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-blue-950">
+                <div class="flex items-center gap-2 truncate">
+                    <i class="fa-solid fa-file-export text-blue-600"></i>
+                    <span>Nama File Otomatis:</span>
+                    <code id="filename-preview" class="font-mono font-semibold bg-white px-2 py-0.5 rounded border border-blue-200 text-blue-950 truncate">
+                        Instrumen_Monev_ASAS_SMP_Ida_Faridlah_M_Ag.doc
+                    </code>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span>ID Sesi: <strong id="current-session-id" class="font-mono text-blue-800">Baru (Belum Disimpan DB)</strong></span>
+                    <button type="button" onclick="openApiConfigModal()" class="text-blue-700 hover:underline font-medium" title="Atur URL Web App Apps Script jika dihosting di GitHub Pages">
+                        <i class="fa-solid fa-link mr-0.5"></i>Koneksi GitHub-Sheets
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Area Utama Dokumen -->
+    <main class="px-2 sm:px-6 pt-5">
+        <div id="document-container" class="paper-sheet paper-portrait p-5 sm:p-10 rounded-xl">
+            
+            <!-- Kop / Judul Dokumen (Dinamis sesuai Program & Editable) -->
+            <div class="text-center border-b-2 border-slate-800 pb-4 mb-5">
+                <h2 id="doc-main-title" contenteditable="true" class="text-base sm:text-xl font-bold uppercase tracking-wide text-slate-900">
+                    INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR SEMESTER (ASAS)
+                </h2>
+                <p id="doc-sub-title" contenteditable="true" class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">
+                    Jenjang SMP • Tahun Pelajaran 2026/2027
+                </p>
+                <p id="doc-regulasi-badge" contenteditable="true" class="text-[11px] text-blue-900 bg-blue-50 border border-blue-200 inline-block px-3 py-1 rounded-md mt-2 font-medium">
+                    Dasar Regulasi: Permendikbudristek No. 21 Tahun 2022, Permendikdasmen No. 10 &amp; 13 Tahun 2025, Panduan Pembelajaran dan Asesmen Revisi 2025
+                </p>
+            </div>
+
+            <!-- BAGIAN A: LEMBAR IDENTITAS SEKOLAH BINAAN -->
+            <section class="mb-6">
+                <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 mb-2 tracking-wide">
+                    LEMBAR IDENTITAS SEKOLAH BINAAN
+                </h3>
+                <table class="monev-table" id="table-identitas">
+                    <colgroup>
+                        <col style="width: 35%;">
+                        <col style="width: 65%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Isian</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Nama Sekolah</div></td>
+                            <td><div id="field-sekolah" contenteditable="true" data-placeholder="Ketik nama SMP binaan..." oninput="updateFilenamePreview()"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">NPSN</div></td>
+                            <td><div id="field-npsn" contenteditable="true" data-placeholder="Ketik NPSN sekolah..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Alamat Sekolah</div></td>
+                            <td><div id="field-alamat" contenteditable="true" data-placeholder="Ketik alamat lengkap sekolah..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Kecamatan</div></td>
+                            <td><div id="field-kecamatan" contenteditable="true" data-placeholder="Ketik nama kecamatan..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Nama Kepala Sekolah</div></td>
+                            <td><div id="field-kepsek" contenteditable="true" data-placeholder="Ketik nama & gelar Kepala Sekolah..." oninput="syncKepsekName()"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">NIP Kepala Sekolah</div></td>
+                            <td><div id="field-nip-kepsek" contenteditable="true" data-placeholder="Ketik NIP Kepala Sekolah..." oninput="syncKepsekNip()"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div id="label-koordinator" contenteditable="true">Nama Koordinator / Ketua Panitia</div></td>
+                            <td><div id="field-koordinator" contenteditable="true" data-placeholder="Ketik nama Ketua/Koordinator Pelaksana..."></div></td>
+                        </tr>
+                        <!-- Rincian Jumlah Peserta Didik per Kelas (VII, VIII, IX) + Total Otomatis -->
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Rincian Jumlah Peserta Didik</div></td>
+                            <td>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm">
+                                    <label class="inline-flex items-center gap-1">
+                                        <span class="font-medium text-slate-700">Kelas VII:</span>
+                                        <input type="number" min="0" id="jml-vii" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                        <span>orang</span>
+                                    </label>
+                                    <span class="text-slate-300">|</span>
+                                    <label class="inline-flex items-center gap-1">
+                                        <span class="font-medium text-slate-700">Kelas VIII:</span>
+                                        <input type="number" min="0" id="jml-viii" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                        <span>orang</span>
+                                    </label>
+                                    <span class="text-slate-300">|</span>
+                                    <label class="inline-flex items-center gap-1">
+                                        <span class="font-medium text-slate-700">Kelas IX:</span>
+                                        <input type="number" min="0" id="jml-ix" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                        <span>orang</span>
+                                    </label>
+                                </div>
+                                <div class="mt-1.5 pt-1.5 border-t border-slate-200 flex items-center gap-2 text-xs sm:text-sm font-bold text-blue-950">
+                                    <span>Total Keseluruhan Peserta Didik:</span>
+                                    <span id="jml-total-siswa" contenteditable="true" class="bg-blue-50 px-2 py-0.5 rounded border border-blue-200 text-blue-900">0</span>
+                                    <span>orang</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div id="label-objek-sasaran" contenteditable="true">Jumlah Guru / Mata Pelajaran yang diases</div></td>
+                            <td><div id="field-objek-sasaran" contenteditable="true" data-placeholder="Contoh: 24 guru / 11 mata pelajaran"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div id="label-tanggal-kegiatan" contenteditable="true">Tanggal Pelaksanaan Kegiatan</div></td>
+                            <td><div id="field-tgl-kegiatan" contenteditable="true" data-placeholder="Ketik rentang tanggal pelaksanaan..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Tanggal Monev</div></td>
+                            <td><div id="field-tgl-monev" contenteditable="true" data-placeholder="Contoh: 27 November 2026" oninput="syncTitiMangsa()"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Semester / Tahun Pelajaran</div></td>
+                            <td><div id="field-periode" contenteditable="true">Tahun Pelajaran 2026/2027</div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium bg-blue-50/60"><div contenteditable="true">Pengawas Sekolah</div></td>
+                            <td class="bg-blue-50/60"><div id="field-pengawas" contenteditable="true" class="font-semibold text-blue-950" oninput="syncPengawasInfo()">Ida Faridlah, M.Ag.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">NIP Pengawas</div></td>
+                            <td><div id="field-nip" contenteditable="true" oninput="syncPengawasInfo()">197211141998022002</div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Jabatan</div></td>
+                            <td><div id="field-jabatan" contenteditable="true">Pengawas Sekolah Ahli Madya, Jenjang SMP</div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Instansi</div></td>
+                            <td><div id="field-instansi" contenteditable="true">Dinas Pendidikan Kabupaten Garut</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- PETUNJUK PENGISIAN & RUBRIK SKOR -->
+            <section class="mb-6">
+                <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 mb-2 tracking-wide">
+                    PETUNJUK PENGISIAN &amp; RUBRIK PENILAIAN
+                </h3>
+                <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 text-slate-700 mb-3">
+                    <li contenteditable="true">Instrumen diisi berdasarkan bukti faktual melalui telaah dokumen, observasi langsung, wawancara/dialog reflektif, dan verifikasi silang.</li>
+                    <li contenteditable="true">Berikan skor pada indikator yang dinilai: <strong>4</strong> = sangat baik; <strong>3</strong> = baik; <strong>2</strong> = cukup/perlu perbaikan; <strong>1</strong> = perlu pembinaan.</li>
+                    <li contenteditable="true">Apabila indikator tidak relevan atau belum dapat diamati pada saat monev, pilih <strong>NA</strong> dan tuliskan alasannya; pembagi perhitungan skor otomatis menyesuaikan.</li>
+                    <li contenteditable="true">Instrumen ini merupakan instrumen pendampingan dan penjaminan mutu satuan pendidikan sesuai regulasi Kemendikdasmen.</li>
+                </ul>
+
+                <table class="monev-table">
+                    <colgroup>
+                        <col style="width: 10%;">
+                        <col style="width: 25%;">
+                        <col style="width: 65%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Skor</th>
+                            <th>Kategori</th>
+                            <th>Deskripsi operasional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center font-bold"><div contenteditable="true">4</div></td>
+                            <td class="font-medium"><div contenteditable="true">Sangat baik</div></td>
+                            <td><div contenteditable="true">Terlaksana konsisten sesuai regulasi; bukti lengkap &amp; sahih; praktik efektif</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-bold"><div contenteditable="true">3</div></td>
+                            <td class="font-medium"><div contenteditable="true">Baik</div></td>
+                            <td><div contenteditable="true">Terlaksana sesuai ketentuan; bukti cukup memadai; terdapat ruang penguatan minor</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-bold"><div contenteditable="true">2</div></td>
+                            <td class="font-medium"><div contenteditable="true">Cukup / perlu perbaikan</div></td>
+                            <td><div contenteditable="true">Terlaksana sebagian atau belum konsisten dengan standar regulasi</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-bold"><div contenteditable="true">1</div></td>
+                            <td class="font-medium"><div contenteditable="true">Perlu pembinaan</div></td>
+                            <td><div contenteditable="true">Belum terlaksana atau bukti pendukung belum memadai</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- WADAH DINAMIS 5 INSTRUMEN / ASPEK MONEV -->
+            <div id="instruments-wrapper" class="space-y-7"></div>
+
+            <!-- LEMBAR REKAPITULASI HASIL MONEV -->
+            <section class="mt-8 mb-6 page-break-before">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 tracking-wide">
+                        LEMBAR REKAPITULASI HASIL MONITORING DAN EVALUASI
+                    </h3>
+                    <span class="no-print text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
+                        <i class="fa-solid fa-calculator mr-1"></i>Terhitung Otomatis
+                    </span>
+                </div>
+
+                <table class="monev-table mb-2" id="table-rekap">
+                    <colgroup>
+                        <col style="width: 30%;">
+                        <col style="width: 12%;">
+                        <col style="width: 12%;">
+                        <col style="width: 12%;">
+                        <col style="width: 34%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Aspek / Dimensi Monev</th>
+                            <th>Skor diperoleh</th>
+                            <th>Skor maksimal</th>
+                            <th>Persentase</th>
+                            <th>Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recap-tbody">
+                        <!-- Diisi otomatis sesuai 5 dimensi program aktif -->
+                    </tbody>
+                </table>
+                <p contenteditable="true" class="text-xs italic text-slate-600 mb-4">
+                    Rumus: Persentase = (skor diperoleh ÷ skor maksimal indikator yang dinilai) × 100%. Indikator NA tidak masuk penyebut.
+                </p>
+
+                <!-- Tabel Rentang & Interpretasi -->
+                <table class="monev-table">
+                    <colgroup>
+                        <col style="width: 20%;">
+                        <col style="width: 25%;">
+                        <col style="width: 55%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Rentang (operasional)</th>
+                            <th>Interpretasi</th>
+                            <th>Arah pembinaan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">90–100%</div></td>
+                            <td class="font-semibold text-emerald-700"><div contenteditable="true">Sangat baik</div></td>
+                            <td><div contenteditable="true">Pertahankan dan kembangkan praktik baik sebagai rujukan</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">80–89%</div></td>
+                            <td class="font-semibold text-blue-700"><div contenteditable="true">Baik</div></td>
+                            <td><div contenteditable="true">Penguatan aspek spesifik dan konsistensi mutu</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">70–79%</div></td>
+                            <td class="font-semibold text-amber-700"><div contenteditable="true">Cukup</div></td>
+                            <td><div contenteditable="true">Pembinaan terarah dan pemantauan berkala</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">60–69%</div></td>
+                            <td class="font-semibold text-orange-700"><div contenteditable="true">Perlu perbaikan intensif</div></td>
+                            <td><div contenteditable="true">Pendampingan khusus dan RTL terukur</div></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">&lt;60%</div></td>
+                            <td class="font-semibold text-rose-700"><div contenteditable="true">Prioritas pendampingan</div></td>
+                            <td><div contenteditable="true">Pembinaan intensif dan verifikasi progres langsung</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- RINGKASAN TEMUAN DAN REKOMENDASI -->
+            <section class="mb-6">
+                <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 mb-2 tracking-wide">
+                    RINGKASAN TEMUAN DAN REKOMENDASI
+                </h3>
+                <table class="monev-table" id="table-temuan">
+                    <colgroup>
+                        <col style="width: 18%;">
+                        <col style="width: 30%;">
+                        <col style="width: 26%;">
+                        <col style="width: 26%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Temuan faktual / bukti</th>
+                            <th>Analisis / penyebab</th>
+                            <th>Rekomendasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Praktik baik</div></td>
+                            <td><div contenteditable="true" data-placeholder="Praktik baik yang ditemukan..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Faktor pendukung keberhasilan..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Langkah pengimbasan/pengembangan..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Temuan prioritas 1</div></td>
+                            <td><div contenteditable="true" data-placeholder="Temuan utama yang perlu diperbaiki..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Akar penyebab masalah..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Rekomendasi perbaikan konkret..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Temuan prioritas 2</div></td>
+                            <td><div contenteditable="true" data-placeholder="Temuan kedua yang perlu diperbaiki..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Akar penyebab masalah..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Rekomendasi perbaikan konkret..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Kebutuhan pembinaan</div></td>
+                            <td><div contenteditable="true" data-placeholder="Area kompetensi guru/panitia yang perlu didampingi..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Kendala yang dihadapi sekolah..."></div></td>
+                            <td><div contenteditable="true" data-placeholder="Bentuk pendampingan/workshop/supervisi..."></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- CATATAN DIALOG REFLEKTIF -->
+            <section class="mb-6">
+                <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 mb-2 tracking-wide">
+                    CATATAN DIALOG REFLEKTIF
+                </h3>
+                <table class="monev-table" id="table-dialog">
+                    <colgroup>
+                        <col style="width: 42%;">
+                        <col style="width: 58%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Pertanyaan Pemantik</th>
+                            <th>Catatan Hasil Dialog</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Apa praktik baik yang perlu dipertahankan?</div></td>
+                            <td><div contenteditable="true" data-placeholder="Hasil dialog dengan Kepala Sekolah & Tim..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Apa kesenjangan atau masalah utama yang ditemukan?</div></td>
+                            <td><div contenteditable="true" data-placeholder="Kesenjangan antara regulasi dan pelaksanaan..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Apa faktor penyebab yang perlu diverifikasi/didalami?</div></td>
+                            <td><div contenteditable="true" data-placeholder="Faktor penyebab yang disepakati untuk didalami..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Solusi apa yang disepakati bersama?</div></td>
+                            <td><div contenteditable="true" data-placeholder="Langkah solusi yang disepakati bersama..."></div></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium"><div contenteditable="true">Apa komitmen, penanggung jawab, dan batas waktunya?</div></td>
+                            <td><div contenteditable="true" data-placeholder="Komitmen tindak lanjut, PIC, dan tenggat waktu..."></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- RENCANA TINDAK LANJUT (RTL) -->
+            <section class="mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 tracking-wide">
+                        RENCANA TINDAK LANJUT (RTL)
+                    </h3>
+                    <button type="button" onclick="addRtlRow()" class="no-print text-xs bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-1 rounded-lg font-medium transition">
+                        <i class="fa-solid fa-plus mr-1"></i>Tambah Baris RTL
+                    </button>
+                </div>
+                <table class="monev-table" id="table-rtl">
+                    <colgroup>
+                        <col style="width: 6%;">
+                        <col style="width: 21%;">
+                        <col style="width: 25%;">
+                        <col style="width: 17%;">
+                        <col style="width: 13%;">
+                        <col style="width: 18%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Temuan prioritas</th>
+                            <th>Tindak lanjut</th>
+                            <th>Penanggung jawab</th>
+                            <th>Target waktu</th>
+                            <th>Bukti progres</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rtl-tbody"></tbody>
+                </table>
+            </section>
+
+            <!-- PENGESAHAN, TITI MANGSA & TANDA TANGAN -->
+            <section class="mt-6">
+                <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 mb-2 tracking-wide">
+                    PENGESAHAN / CATATAN KUNJUNGAN
+                </h3>
+                <div class="border border-slate-400 rounded-md p-3 mb-4 bg-slate-50/40">
+                    <p class="text-xs font-semibold text-slate-700 mb-1">Catatan tambahan / kesimpulan kunjungan:</p>
+                    <div id="field-catatan-akhir" contenteditable="true" class="min-h-[3.2rem] text-sm text-slate-800" data-placeholder="Tuliskan catatan tambahan atau kesimpulan akhir monev di sini..."></div>
+                </div>
+
+                <!-- Titi Mangsa -->
+                <div class="flex justify-end mb-2 text-sm">
+                    <div class="w-1/2 pl-4 font-medium text-slate-800">
+                        <span id="field-titimangsa" contenteditable="true" data-placeholder="Garut, 27 November 2026">Garut, 27 November 2026</span>
+                    </div>
+                </div>
+
+                <!-- Tabel Tanda Tangan -->
+                <table class="monev-table" id="table-ttd">
+                    <colgroup>
+                        <col style="width: 50%;">
+                        <col style="width: 50%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Pengawas Sekolah,</th>
+                            <th>Kepala Sekolah,</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-4">
+                                <div class="h-16"></div>
+                                <div id="sign-pengawas" contenteditable="true" class="font-bold underline text-slate-900">Ida Faridlah, M.Ag.</div>
+                                <div class="text-xs text-slate-700 mt-0.5">NIP. <span id="sign-nip" contenteditable="true">197211141998022002</span></div>
+                            </td>
+                            <td class="p-4">
+                                <div class="h-16"></div>
+                                <div id="sign-kepsek" contenteditable="true" class="font-bold underline text-slate-900" data-placeholder="Nama & Gelar Kepala Sekolah">................................................</div>
+                                <div class="text-xs text-slate-700 mt-0.5">NIP. <span id="sign-nip-kepsek" contenteditable="true" data-placeholder="NIP Kepala Sekolah">........................................</span></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal Riwayat Database Google Sheets -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl border border-slate-200 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-bold text-slate-900">Riwayat Database Monev (Google Sheets)</h4>
+                        <p class="text-xs text-slate-500">Pilih data untuk dimuat kembali ke formulir dan diedit atau diunduh</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeHistoryModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="history-list-container" class="overflow-y-auto flex-1 space-y-2 pr-1">
+                <div class="text-center py-8 text-sm text-slate-500">Memuat data dari Google Sheets...</div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3 mt-4 flex justify-between items-center">
+                <button type="button" onclick="startNewSession()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold">
+                    <i class="fa-solid fa-file-circle-plus mr-1"></i>Buat Sesi Baru
+                </button>
+                <button type="button" onclick="closeHistoryModal()" class="px-4 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pengaturan URL Apps Script (Untuk Hosting GitHub Pages) -->
+    <div id="api-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+            <h4 class="text-base font-bold text-slate-900 mb-1">Koneksi Database Google Apps Script</h4>
+            <p class="text-xs text-slate-600 mb-4">
+                Jika Anda membuka file HTML ini dari <strong>GitHub Pages</strong>, tempelkan URL Web App dari Google Apps Script (<code>Code.gs</code>) agar tombol <em>Simpan ke Sheets</em> terhubung langsung ke Google Spreadsheet Anda.
+            </p>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">URL Web App Google Apps Script:</label>
+            <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/AKfycbxjPO0P8_j84HYHVkPfwDT8GHu7hbtdvwJR0UDspbtiFYnk5zCYDGKC8TIFYNTtXVwT/exec" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono mb-4 focus:outline-none focus:border-blue-600">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeApiConfigModal()" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
+                <button type="button" onclick="saveGasUrl()" class="px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold">Simpan URL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Reset -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">Reset Isian Formulir?</h4>
+            </div>
+            <p class="text-sm text-slate-600 mb-5">
+                Seluruh skor, catatan bukti, rincian siswa, dan temuan pada instrumen aktif akan dikosongkan.
+            </p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">Batal</button>
+                <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Ya, Kosongkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * BANK DATA 7 INSTRUMEN MONEV BERDASARKAN REGULASI TERBARU KEMENDIKDASMEN
+         * ============================================================================
+         */
+        const MONEV_PROGRAMS = {
+            ASAS: {
+                code: "ASAS",
+                filePrefix: "Instrumen_Monev_ASAS_SMP",
+                titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR SEMESTER (ASAS)",
+                subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Permendikbudristek No. 21 Tahun 2022 (Standar Penilaian), Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025 & Panduan Pembelajaran dan Asesmen Revisi 2025",
+                labelKoordinator: "Nama Koordinator / Ketua Panitia ASAS",
+                labelObjek: "Jumlah Guru / Mata Pelajaran yang diases",
+                labelTanggal: "Tanggal Pelaksanaan ASAS",
+                dimensions: [
+                    {
+                        shortName: "1. Perencanaan dan kesiapan",
+                        title: "INSTRUMEN 1 — TELAAH PERENCANAAN DAN KESIAPAN ASAS",
+                        goal: "Tujuan: memverifikasi kesiapan satuan pendidikan dan mutu perencanaan ASAS berbasis Capaian Pembelajaran (CP) dan Tujuan Pembelajaran (TP).",
+                        col2: "Indikator",
+                        noteLabel: "Catatan/ringkasan telaah perencanaan ASAS:",
+                        items: [
+                            "Program kerja, SK panitia, dan jadwal ASAS tersedia, jelas, serta disosialisasikan kepada guru, murid, dan orang tua.",
+                            "Pembagian tugas panitia, penyusun kisi-kisi/soal, penelaah, pengawas ruang, dan pengolah nilai terstruktur jelas.",
+                            "Perencanaan asesmen mengacu pada Tujuan Pembelajaran (TP) dan lingkup materi semester berjalan yang benar-benar telah dipelajari.",
+                            "Kisi-kisi soal memuat identitas mapel, CP/TP, indikator soal, level kognitif (penalaran/HOTS), bentuk soal, dan proporsi yang memadai.",
+                            "Instrumen soal ditelaah secara kualitatif dari aspek materi, konstruksi, bahasa, serta bebas bias/SARA.",
+                            "Kunci jawaban, rubrik penilaian uraian/praktik, dan pedoman penskoran tersedia lengkap sebelum pelaksanaan.",
+                            "SOP pelaksanaan, pakta integritas, keamanan naskah/token CBT, dan prosedur penanganan kendala tersedia.",
+                            "Kesiapan ruang ujian, perangkat/server CBT (atau naskah cetak), dan dukungan teknis telah diverifikasi.",
+                            "Perencanaan menyediakan akomodasi yang layak bagi murid berkebutuhan khusus / penyandang disabilitas.",
+                            "Koordinasi dan komunikasi teknis antara panitia, wali kelas, dan guru mata pelajaran berjalan efektif."
+                        ]
+                    },
+                    {
+                        shortName: "2. Kualitas instrumen",
+                        title: "INSTRUMEN 2 — TELAAH KUALITAS INSTRUMEN ASESMEN",
+                        goal: "Tujuan: menelaah kesesuaian kisi-kisi, mutu stimulus/butir soal, dan validitas pedoman penskoran sesuai Panduan Pembelajaran & Asesmen.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan telaah instrumen (contoh mapel/soal yang ditelaah):",
+                        items: [
+                            "Butir soal selaras dengan TP dan materi esensial yang diajarkan pada semester berjalan.",
+                            "Cakupan materi dan kompetensi proporsional sesuai alokasi waktu pembelajaran.",
+                            "Rumusan pokok soal dan pertanyaan jelas, tidak ambigu, serta sesuai tahap perkembangan kognitif murid SMP.",
+                            "Konstruksi soal (pilihan ganda, PG kompleks, menjodohkan, isian, uraian) memenuhi kaidah penulisan soal baku.",
+                            "Bahasa Indonesia baik dan benar; stimulus kontekstual serta tidak bias gender, budaya, maupun sosial ekonomi.",
+                            "Variasi level berpikir mengukur pemahaman konseptual, aplikasi, dan penalaran (tidak sekadar hafalan mekanis).",
+                            "Rubrik/kunci jawaban dan bobot penskoran konsisten serta objektif.",
+                            "Instrumen menjamin aksesibilitas dan keadilan kesempatan bagi seluruh murid menunjukkan kompetensinya.",
+                            "Terdapat bukti kartu telaah/validasi dan tindak lanjut revisi soal sebelum digandakan/diunggah.",
+                            "Pengelolaan naskah soal, master soal, dan bank data asesmen terjaga kerahasiaannya."
+                        ]
+                    },
+                    {
+                        shortName: "3. Pelaksanaan",
+                        title: "INSTRUMEN 3 — OBSERVASI PELAKSANAAN ASAS",
+                        goal: "Tujuan: mengamati pelaksanaan ASAS secara langsung dan memverifikasi kepatuhan terhadap prosedur operasional standar.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi (waktu, moda CBT/kertas, dan ruang yang diamati):",
+                        items: [
+                            "Ruang asesmen, daftar hadir, berita acara, kartu peserta, dan perangkat ujian siap sebelum sesi dimulai.",
+                            "Pelaksanaan berjalan tepat waktu sesuai jadwal dan tata tertib yang ditetapkan.",
+                            "Pengawas ruang membacakan tata tertib dan petunjuk pengerjaan soal dengan jelas.",
+                            "Suasana lingkungan sekolah dan ruang asesmen tenang, kondusif, serta mendukung konsentrasi murid.",
+                            "Pengawas ruang menjalankan pengawasan secara aktif, profesional, dan humanis.",
+                            "Integritas, kejujuran akademik, serta pembatasan penggunaan gawai tidak relevan (SE Mendikdasmen No. 18/2026) dijaga ketat.",
+                            "Perlakuan terhadap seluruh murid adil, inklusif, dan tidak diskriminatif.",
+                            "Akomodasi murid berkebutuhan khusus atau murid sakit/berhalangan sah ditangani sesuai SOP.",
+                            "Kendala teknis jaringan/listrik/perangkat atau ujian susulan ditangani cepat sesuai prosedur.",
+                            "Pelaksanaan bebas dari intervensi pihak luar yang mengganggu kemandirian murid."
+                        ]
+                    },
+                    {
+                        shortName: "4. Pengolahan dan analisis",
+                        title: "INSTRUMEN 4 — TELAAH PENGOLAHAN, ANALISIS, DAN PELAPORAN",
+                        goal: "Tujuan: memverifikasi objektivitas pengolahan nilai dan pemanfaatan hasil asesmen untuk memetakan ketercapaian TP.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan analisis/pengolahan hasil ASAS:",
+                        items: [
+                            "Penskoran hasil pekerjaan murid mengacu penuh pada kunci jawaban dan rubrik penskoran yang ditetapkan.",
+                            "Pengolahan nilai akhir rapor memadukan asesmen formatif dan sumatif secara akurat dan akuntabel.",
+                            "Rekapitulasi nilai terdokumentasi rapi dan dikelola dengan menjaga kerahasiaan data murid.",
+                            "Guru melakukan analisis ketercapaian Tujuan Pembelajaran (KKTP) per kelas dan per mata pelajaran.",
+                            "Guru mengidentifikasi pola kesulitan belajar, miskonsepsi, atau TP yang belum dikuasai mayoritas murid.",
+                            "Analisis butir soal (tingkat kesukaran/daya pembeda atau pola jawaban) dilakukan sesuai kebutuhan.",
+                            "Hasil analisis digunakan untuk memetakan profil kebutuhan belajar murid pada semester berikutnya.",
+                            "Pelaporan hasil belajar (rapor) disusun tepat waktu dan komunikatif sesuai Panduan Pembelajaran & Asesmen.",
+                            "Guru melakukan refleksi tertulis terhadap efektivitas pembelajaran dan instrumen asesmen yang digunakan.",
+                            "Data hasil ASAS dijadikan dasar penyusunan program tindak lanjut pembelajaran."
+                        ]
+                    },
+                    {
+                        shortName: "5. Tindak lanjut",
+                        title: "INSTRUMEN 5 — TELAAH TINDAK LANJUT HASIL ASAS",
+                        goal: "Tujuan: memverifikasi pemanfaatan hasil ASAS sebagai dasar perbaikan pembelajaran dan peningkatan mutu berkelanjutan.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan tindak lanjut hasil ASAS:",
+                        items: [
+                            "Program pembelajaran remedial/intervensi dirancang spesifik berdasarkan TP yang belum tercapai.",
+                            "Program pengayaan diberikan bagi murid yang telah melampaui ketercapaian kompetensi.",
+                            "Strategi, metode, dan desain pembelajaran mendalam (deep learning) diperbaiki berdasarkan temuan hasil ASAS.",
+                            "Guru mendiskusikan temuan hasil ASAS dalam komunitas belajar (Kombel) / MGMP sekolah.",
+                            "Butir soal yang bermasalah direvisi untuk perbaikan bank soal satuan pendidikan.",
+                            "Umpan balik hasil asesmen dikomunikasikan secara konstruktif kepada murid dan orang tua/wali.",
+                            "Kolaborasi guru mapel, wali kelas, dan guru BK dilakukan untuk pendampingan murid yang membutuhkan.",
+                            "Rencana Tindak Lanjut (RTL) memuat sasaran, strategi, penanggung jawab, dan jadwal pelaksanaan jelas.",
+                            "Pelaksanaan tindak lanjut didokumentasikan secara proporsional.",
+                            "Kepala sekolah memantau dan mengevaluasi efektivitas tindak lanjut hasil ASAS."
+                        ]
+                    }
+                ]
+            },
+
+            ASAT: {
+                code: "ASAT",
+                filePrefix: "Instrumen_Monev_ASAT_SMP",
+                titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR TAHUN (ASAT)",
+                subTitle: "Jenjang SMP (Kelas VII & VIII — Kenaikan Kelas) • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Permendikbudristek No. 21 Tahun 2022 (Standar Penilaian), Permendikdasmen No. 10 & 13 Tahun 2025, Panduan Pembelajaran dan Asesmen Revisi 2025",
+                labelKoordinator: "Nama Koordinator / Ketua Panitia ASAT",
+                labelObjek: "Jumlah Guru / Mata Pelajaran yang diases (Kelas VII & VIII)",
+                labelTanggal: "Tanggal Pelaksanaan ASAT",
+                dimensions: [
+                    {
+                        shortName: "1. Perencanaan dan kesiapan",
+                        title: "INSTRUMEN 1 — PERENCANAAN DAN KESIAPAN ASAT (KENAIKAN KELAS)",
+                        goal: "Tujuan: memverifikasi kesiapan panitia dan keselarasan perencanaan ASAT dengan kriteria kenaikan kelas pada KSP.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan telaah perencanaan ASAT:",
+                        items: [
+                            "Program kerja, SK panitia, dan jadwal ASAT kelas VII & VIII ditetapkan dan disosialisasikan kepada warga sekolah & orang tua.",
+                            "Kriteria kenaikan kelas dalam Kurikulum Satuan Pendidikan (KSP) selaras dengan Permendikbudristek No. 21/2022 & PPA Revisi 2025.",
+                            "Perencanaan ASAT mencakup lingkup CP/TP semester genap secara proporsional.",
+                            "Kisi-kisi memuat CP/TP, indikator soal, variasi level kognitif, bentuk soal, dan alokasi waktu yang tepat.",
+                            "Instrumen soal melalui proses telaah kualitatif (isi, konstruksi, bahasa, inklusivitas) sebelum digunakan.",
+                            "Kunci jawaban, rubrik penilaian proyek/praktik/uraian, dan pedoman penskoran tersedia lengkap.",
+                            "SOP pelaksanaan ASAT, pakta integritas pengawas, serta mitigasi kendala teknis/susulan tersedia.",
+                            "Kesiapan ruang ujian, server/perangkat CBT atau penggandaan naskah cetak telah diverifikasi.",
+                            "Akomodasi aksesibilitas disiapkan bagi murid berkebutuhan khusus atau kondisi khusus.",
+                            "Koordinasi jadwal antara ASAT tulis dan asesmen praktik/portofolio akhir tahun tertata rapi."
+                        ]
+                    },
+                    {
+                        shortName: "2. Kualitas instrumen",
+                        title: "INSTRUMEN 2 — TELAAH KUALITAS INSTRUMEN ASAT",
+                        goal: "Tujuan: memverifikasi validitas, reliabilitas, dan keberpihakan instrumen ASAT terhadap perkembangan kompetensi murid.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan telaah instrumen soal ASAT:",
+                        items: [
+                            "Butir soal mengukur ketercapaian TP semester genap yang benar-benar telah dipelajari murid.",
+                            "Proporsi materi dan tingkat kesulitan soal seimbang antara pemahaman dasar, aplikasi, dan penalaran.",
+                            "Rumusan kalimat soal komunikatif, lugas, dan tidak menimbulkan penafsiran ganda.",
+                            "Kaidah penulisan soal (PG, PG kompleks, menjodohkan, uraian) terpenuhi dengan baik.",
+                            "Stimulus soal (teks, grafik, infografis, studi kasus) kontekstual dan bebas bias diskriminatif.",
+                            "Instrumen mendorong kemampuan berpikir kritis dan pemecahan masalah sesuai karakter mata pelajaran.",
+                            "Rubrik penskoran uraian/kinerja mencantumkan kriteria bertingkat yang jelas dan terukur.",
+                            "Instrumen memperhatikan prinsip keadilan dan aksesibilitas bagi semua murid.",
+                            "Bukti validasi/telaah instrumen dan revisi oleh tim MGMP sekolah terdokumentasi.",
+                            "Keamanan dan kerahasiaan master naskah soal ASAT terjaga dengan baik."
+                        ]
+                    },
+                    {
+                        shortName: "3. Pelaksanaan",
+                        title: "INSTRUMEN 3 — OBSERVASI PELAKSANAAN ASAT",
+                        goal: "Tujuan: mengamati ketertiban, integritas, dan kondusivitas pelaksanaan ASAT di ruang ujian.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi pelaksanaan ASAT:",
+                        items: [
+                            "Administrasi ruang (daftar hadir, berita acara, denah duduk, kartu peserta) siap sebelum bel masuk.",
+                            "Pelaksanaan ASAT dimulai dan diakhiri tepat waktu sesuai jadwal resmi.",
+                            "Pengawas ruang memberikan instruksi tata tertib dengan ramah, jelas, dan tegas.",
+                            "Lingkungan belajar kondusif, bersih, pencahayaan/ventilasi memadai, dan bebas gangguan.",
+                            "Pengawas ruang melaksanakan tugas pengawasan secara profesional tanpa aktivitas yang mengganggu.",
+                            "Kepatuhan integritas akademik dan larangan penggunaan gawai tidak sah diawasi konsisten.",
+                            "Seluruh murid diperlakukan adil, ramah anak, dan setara selama asesmen berlangsung.",
+                            "Murid yang memerlukan akomodasi khusus atau mengalami kendala kesehatan ditangani sesuai prosedur.",
+                            "Gangguan teknis perangkat/jaringan ditangani tim teknis dengan cepat tanpa merugikan waktu murid.",
+                            "Proses asesmen bebas dari intervensi yang mencederai objektivitas hasil."
+                        ]
+                    },
+                    {
+                        shortName: "4. Pengolahan dan analisis",
+                        title: "INSTRUMEN 4 — PENGOLAHAN NILAI & KEPUTUSAN KENAIKAN KELAS",
+                        goal: "Tujuan: memverifikasi akurasi pengolahan nilai akhir tahun dan objektivitas penetapan kenaikan kelas.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan pengolahan nilai & rapat kenaikan kelas:",
+                        items: [
+                            "Koreksi dan penskoran hasil ASAT dilakukan objektif sesuai pedoman penskoran.",
+                            "Pengolahan nilai rapor semester genap mengintegrasikan asesmen formatif dan sumatif secara proporsional.",
+                            "Rekap nilai seluruh mata pelajaran terdokumentasi akurat dan terjaga kerahasiaannya.",
+                            "Guru menganalisis ketercapaian TP akhir tahun sebagai bahan laporan perkembangan belajar murid.",
+                            "Identifikasi murid yang memerlukan pendampingan khusus/remedial dilakukan sebelum rapat pleno kenaikan kelas.",
+                            "Penetapan kenaikan kelas mempertimbangkan laporan kemajuan belajar seluruh mapel, kokurikuler (P5/profil lulusan), dan kehadiran secara adil.",
+                            "Keputusan kenaikan kelas ditetapkan melalui rapat dewan guru yang terdokumentasi melalui notula dan berita acara.",
+                            "Rapor kenaikan kelas memuat deskripsi capaian kompetensi yang informatif dan memotivasi.",
+                            "Guru melakukan refleksi evaluasi pembelajaran satu tahun penuh bersama komunitas belajar.",
+                            "Data capaian akhir tahun dipetakan sebagai dasar penyusunan program tahun ajaran berikutnya."
+                        ]
+                    },
+                    {
+                        shortName: "5. Tindak lanjut",
+                        title: "INSTRUMEN 5 — TINDAK LANJUT HASIL ASAT & PERENCANAAN TAHUN BERIKUTNYA",
+                        goal: "Tujuan: memverifikasi pemanfaatan hasil ASAT untuk transisi jenjang kelas (VII ke VIII, VIII ke IX) dan perbaikan KSP.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan tindak lanjut hasil ASAT:",
+                        items: [
+                            "Pelaksanaan remedial dan pemberian kesempatan perbaikan nilai dilakukan secara transparan dan edukatif.",
+                            "Program pengayaan atau pengembangan bakat minat disiapkan bagi murid berprestasi.",
+                            "Hasil analisis capaian kelas VII & VIII diserahkan kepada guru pengampu tingkat berikutnya sebagai asesmen awal.",
+                            "Komunitas belajar sekolah merefleksikan tren capaian belajar per mata pelajaran untuk perbaikan RPP/Modul Ajar.",
+                            "Evaluasi mutu soal ASAT digunakan untuk pemutakhiran bank soal sekolah.",
+                            "Komunikasi hasil belajar dan perkembangan murid disampaikan kepada orang tua saat pembagian rapor.",
+                            "Tindak lanjut pendampingan khusus bagi murid yang naik kelas dengan catatan pembinaan dikoordinasikan dengan wali kelas & BK.",
+                            "RTL hasil evaluasi akhir tahun disusun dengan target, penanggung jawab, dan linimasa yang jelas.",
+                            "Dokumentasi lengkap penyelenggaraan ASAT dan rapat pleno kenaikan kelas diarsipkan rapi.",
+                            "Hasil ASAT dimanfaatkan dalam evaluasi dan revisi Kurikulum Satuan Pendidikan (KSP) tahun ajaran baru."
+                        ]
+                    }
+                ]
+            },
+
+            ASAJ: {
+                code: "ASAJ",
+                filePrefix: "Instrumen_Monev_ASAJ_Kelas_IX_SMP",
+                titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR JENJANG (ASAJ) MURID KELAS IX",
+                subTitle: "Jenjang SMP (Penilaian Sumatif Akhir Jenjang & Penentuan Kelulusan) • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Permendikbudristek No. 21 Tahun 2022 (Pasal 9–10 Kelulusan), Permendikdasmen No. 10 Tahun 2025 (SKL), Permendikdasmen No. 12 & 13 Tahun 2025, Panduan Pembelajaran & Asesmen Revisi 2025",
+                labelKoordinator: "Nama Koordinator / Ketua Panitia ASAJ Kelas IX",
+                labelObjek: "Jumlah Peserta Kelas IX / Mata Pelajaran Diujikan",
+                labelTanggal: "Tanggal Pelaksanaan ASAJ (Tulis & Praktik)",
+                dimensions: [
+                    {
+                        shortName: "1. Perencanaan & POS ASAJ",
+                        title: "INSTRUMEN 1 — PERENCANAAN, POS ASAJ & PENETAPAN KRITERIA KELULUSAN",
+                        goal: "Tujuan: memverifikasi legalitas POS ASAJ satuan pendidikan, kesesuaian dengan Standar Kompetensi Lulusan (Permendikdasmen No. 10/2025), dan kesiapan panitia.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan telaah perencanaan & POS ASAJ Kelas IX:",
+                        items: [
+                            "Satuan pendidikan menetapkan Prosedur Operasional Standar (POS) ASAJ dan SK Panitia Penyelenggara secara resmi.",
+                            "Kriteria kelulusan murid kelas IX dalam KSP mengacu pada Permendikbudristek No. 21/2022 dan SKL Permendikdasmen No. 10/2025 (menyelesaikan seluruh program pembelajaran & mengikuti penilaian sumatif satuan pendidikan).",
+                            "Bentuk ASAJ dirancang komprehensif sesuai karakteristik mata pelajaran (tes tertulis, praktik/kinerja, proyek, dan/atau portofolio).",
+                            "Jadwal ASAJ tulis maupun praktik ditetapkan dan disosialisasikan kepada murid kelas IX serta orang tua/wali.",
+                            "Kisi-kisi ASAJ mencakup lingkup materi esensial fase D (kelas VII, VIII, IX) secara proporsional sesuai Standar Isi (Permendikdasmen No. 12/2025).",
+                            "Instrumen soal dan perangkat penilaian praktik ASAJ ditelaah oleh tim penelaah/MGMP sekolah.",
+                            "Kunci jawaban, pedoman penskoran, dan rubrik penilaian praktik/portofolio tersedia lengkap dan baku.",
+                            "Verifikasi daftar nominasi peserta ASAJ kelas IX (kesesuaian data Dapodik/NISN/identitas ijazah) telah dilakukan.",
+                            "Kesiapan ruang ujian, perangkat CBT/naskah cetak, alat/bahan ujian praktik, dan ruang akomodasi inklusif terencana matang.",
+                            "Pakta integritas panitia, penyusun soal, dan pengawas ruang ASAJ telah ditandatangani."
+                        ]
+                    },
+                    {
+                        shortName: "2. Kualitas instrumen ASAJ",
+                        title: "INSTRUMEN 2 — TELAAH KUALITAS INSTRUMEN ASAJ (TULIS & PRAKTIK)",
+                        goal: "Tujuan: memverifikasi mutu soal dan rubrik ASAJ dalam mengukur ketercapaian Standar Kompetensi Lulusan (SKL) Fase D.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan telaah kualitas soal/rubrik ASAJ Kelas IX:",
+                        items: [
+                            "Butir soal dan tugas kinerja selaras dengan CP Fase D dan Standar Kompetensi Lulusan SMP.",
+                            "Sebaran materi mencakup kompetensi esensial kelas VII, VIII, dan IX secara berimbang.",
+                            "Rumusan soal jelas, tidak ambigu, dan menggunakan kaidah Bahasa Indonesia yang baik dan benar.",
+                            "Konstruksi butir soal pilihan ganda, pilihan ganda kompleks, menjodohkan, dan uraian memenuhi standar baku.",
+                            "Stimulus soal bersifat kontekstual, literat, numerat, serta bebas dari unsur SARA, kekerasan, maupun bias.",
+                            "Proporsi soal penalaran/HOTS memadai untuk mengukur kedalaman berpikir lulusan SMP.",
+                            "Rubrik penilaian praktik/proyek/portofolio memiliki indikator capaian dan skala skor yang jelas dan terukur.",
+                            "Instrumen menyediakan penyesuaian yang adil bagi murid berkebutuhan khusus.",
+                            "Terdapat dokumen kartu telaah soal dan bukti perbaikan butir soal sebelum perakitan naskah.",
+                            "Pengamanan master soal, paket soal utama/susulan, dan akun server CBT terjaga kerahasiaannya."
+                        ]
+                    },
+                    {
+                        shortName: "3. Pelaksanaan ASAJ",
+                        title: "INSTRUMEN 3 — OBSERVASI PELAKSANAAN ASAJ KELAS IX",
+                        goal: "Tujuan: mengamati pelaksanaan ASAJ tulis dan/atau praktik secara langsung untuk menjamin kredibilitas dan integritas ujian akhir jenjang.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi pelaksanaan ASAJ (sesi/ruang/praktik):",
+                        items: [
+                            "Kelengkapan administrasi ruang (daftar hadir, berita acara, kartu peserta, tata tertib, denah tempat duduk) tersedia lengkap.",
+                            "Pelaksanaan ASAJ tulis maupun praktik berjalan tepat waktu sesuai jadwal yang ditetapkan.",
+                            "Pengawas ruang/penguji praktik menyampaikan petunjuk teknis dan tata tertib secara jelas.",
+                            "Lingkungan satuan pendidikan tertib, tenang, dan mendukung konsentrasi peserta didik kelas IX.",
+                            "Pengawas ruang dan penguji praktik menjalankan tugas secara objektif, profesional, dan berintegritas.",
+                            "Pengawasan penggunaan gawai/alat bantu tidak sah (SE Mendikdasmen No. 18/2026) ditegakkan dengan disiplin.",
+                            "Perlakuan terhadap seluruh peserta kelas IX adil, ramah, dan bebas tekanan psikologis.",
+                            "Pelayanan bagi peserta berkebutuhan khusus atau peserta sakit/izin sah (mekanisme ASAJ susulan) terlaksana sesuai POS.",
+                            "Penanganan kendala teknis server/listrik/perangkat berjalan cepat sesuai prosedur mitigasi.",
+                            "Area sekitar ruang ujian steril dari pihak-pihak yang tidak berkepentingan."
+                        ]
+                    },
+                    {
+                        shortName: "4. Pengolahan & Kelulusan",
+                        title: "INSTRUMEN 4 — PENGOLAHAN NILAI ASAJ, RAPOR & PENETAPAN KELULUSAN",
+                        goal: "Tujuan: memverifikasi akurasi pengolahan nilai akhir satuan pendidikan, verifikasi ijazah/transkrip, dan akuntabilitas pleno kelulusan.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan pengolahan nilai akhir & verifikasi kelulusan:",
+                        items: [
+                            "Penskoran hasil ASAJ tulis dan praktik dilakukan secara objektif menggunakan kunci dan rubrik resmi.",
+                            "Formula pengolahan nilai akhir jenjang (gabungan nilai rapor semester 1–6 dan nilai ASAJ) sesuai ketentuan KSP/POS ASAJ.",
+                            "Verifikasi silang data nilai antara guru mapel, wali kelas, dan operator Dapodik/e-Rapor dilakukan cermat.",
+                            "Satuan pendidikan melakukan analisis capaian kompetensi lulusan per mata pelajaran sebagai potret mutu akhir jenjang.",
+                            "Mekanisme perbaikan/remedial bagi murid kelas IX yang belum memenuhi ketercapaian kompetensi dilaksanakan sebelum pleno kelulusan.",
+                            "Penetapan kelulusan murid kelas IX diputuskan melalui Rapat Pleno Dewan Guru secara objektif dan berkeadilan.",
+                            "Berita acara Rapat Pleno Kelulusan, daftar hadir dewan guru, dan SK Penetapan Kelulusan terdokumentasi sah.",
+                            "Pengumuman kelulusan dikelola secara tertib, edukatif, dan terkoordinasi untuk mencegah konvoi/vandalisme murid.",
+                            "Penerbitan Surat Keterangan Lulus (SKL) dan penyiapan data blangko/e-Ijazah dilakukan akurat dan tepat waktu.",
+                            "Kerahasiaan dokumen nilai dan berita acara kelulusan dijaga sesuai ketentuan."
+                        ]
+                    },
+                    {
+                        shortName: "5. Tindak lanjut & Mutu Lulusan",
+                        title: "INSTRUMEN 5 — TINDAK LANJUT HASIL ASAJ & PENJAMINAN MUTU LULUSAN",
+                        goal: "Tujuan: memverifikasi pemanfaatan data hasil ASAJ untuk evaluasi mutu sekolah, pendampingan studi lanjut, dan pelaporan ke Dinas Pendidikan.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan tindak lanjut & pelaporan ASAJ Kelas IX:",
+                        items: [
+                            "Laporan penyelenggaraan dan rekapitulasi hasil ASAJ serta kelulusan disampaikan tepat waktu ke Dinas Pendidikan.",
+                            "Hasil analisis capaian ASAJ dibandingkan dengan Rapor Pendidikan sekolah untuk memetakan kekuatan dan kelemahan pembelajaran.",
+                            "Temuan kompetensi yang masih rendah pada kelas IX ditindaklanjuti melalui penguatan pembelajaran di kelas VII dan VIII.",
+                            "Komunitas belajar sekolah merefleksikan efektivitas kurikulum dan asesmen lintas tingkat selama 3 tahun (Fase D).",
+                            "Satuan pendidikan memfasilitasi informasi dan pendampingan bimbingan karier/studi lanjut lulusan ke jenjang SMA/SMK/MA.",
+                            "Komunikasi intensif dengan orang tua kelas IX dilakukan terkait pengambilan SKL/Ijazah dan kelanjutan studi.",
+                            "Pendataan penelusuran lulusan (tracer study) disiapkan oleh tim BK/kesiswaan.",
+                            "Arsip master soal ASAJ, kisi-kisi, berita acara, dan daftar nilai akhir jenjang terdokumentasi sebagai arsip permanen sekolah.",
+                            "RTL peningkatan mutu lulusan tahun pelajaran berikutnya disusun secara konkret.",
+                            "Kepala sekolah memastikan seluruh rekomendasi pengawas terkait mutu asesmen akhir jenjang ditindaklanjuti."
+                        ]
+                    }
+                ]
+            },
+
+            TKA: {
+                code: "TKA",
+                filePrefix: "Instrumen_Monev_TKA_SMP",
+                titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>TES KEMAMPUAN AKADEMIK (TKA) JENJANG SMP",
+                subTitle: "Asesmen Terstandar Capaian Akademik Murid • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Kepka BSKAP No. 059/H/M/2025 (Juknis Pelaksanaan TKA), Juknis TKA-AN Pusmendik Tahun 2026, SE Mendikdasmen No. 18 & 22 Tahun 2026, SE Kepala BKPDM No. 001 Tahun 2026",
+                labelKoordinator: "Nama Proktor / Koordinator Teknis TKA",
+                labelObjek: "Jumlah Peserta Terdaftar TKA (Bahasa Indonesia & Matematika)",
+                labelTanggal: "Tanggal Pelaksanaan / Gladi TKA",
+                dimensions: [
+                    {
+                        shortName: "1. Sosialisasi & Pendaftaran",
+                        title: "INSTRUMEN 1 — SOSIALISASI KEBIJAKAN & PENDAFTARAN PESERTA TKA",
+                        goal: "Tujuan: memverifikasi pemahaman sekolah dan akurasi pendaftaran peserta TKA sesuai Juknis Pusmendik Kemendikdasmen.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan sosialisasi & validasi DNT TKA:",
+                        items: [
+                            "Sekolah mensosialisasikan tujuan dan sifat TKA (asesmen sukarela/terstandar untuk pemetaan capaian akademik objektif, bukan penentu kelulusan) kepada murid dan orang tua.",
+                            "Pendaftaran peserta TKA dilakukan berbasis persetujuan/minat murid tanpa paksaan maupun pungutan biaya.",
+                            "Verifikasi dan validasi biodata calon peserta (NISN, NIK, nama, tanggal lahir) pada portal TKA berjalan akurat.",
+                            "Penetapan Daftar Nominasi Sementara (DNS) dan Daftar Nominasi Tetap (DNT) terdokumentasi dan ditandatangani kepala sekolah.",
+                            "SK Tim Pelaksana TKA tingkat satuan pendidikan (Penanggung Jawab, Proktor, Teknisi, Pengawas Ruang) telah diterbitkan.",
+                            "Sekolah memetakan peserta TKA berkebutuhan khusus yang memerlukan penyesuaian teknis pelaksanaan.",
+                            "Pembagian sesi dan ruang tes disusun sesuai kapasitas komputer/klien yang tersedia.",
+                            "Kartu login / kartu peserta TKA dicetak dan didistribusikan kepada peserta tepat waktu.",
+                            "Pakta integritas panitia, proktor, teknisi, dan pengawas ruang TKA telah ditandatangani.",
+                            "Koordinasi dengan Dinas Pendidikan Kabupaten/Kota dan tim teknis daerah berjalan lancar."
+                        ]
+                    },
+                    {
+                        shortName: "2. Kesiapan Infrastruktur CBT",
+                        title: "INSTRUMEN 2 — KESIAPAN INFRASTRUKTUR, SERVER & SIMULASI / GLADI TKA",
+                        goal: "Tujuan: memverifikasi kesiapan perangkat keras, jaringan internet, aplikasi Exambrowser, dan pelaksanaan gladi bersih.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan kesiapan teknis & hasil gladi bersih TKA:",
+                        items: [
+                            "Spesifikasi komputer server/proktor dan komputer klien memenuhi standar teknis Juknis TKA-AN 2026.",
+                            "Jaringan LAN/WiFi ruang tes stabil dan bandwidth internet mencukupi untuk sinkronisasi/moda daring/semi-daring.",
+                            "Aplikasi Proktor Browser dan Exambrowser klien terpasang versi terbaru dan bebas dari aplikasi terlarang.",
+                            "Sinkronisasi data peserta dan paket tes (jika semi-daring) berhasil 100% sebelum hari pelaksanaan.",
+                            "Satuan pendidikan melaksanakan simulasi dan gladi bersih TKA sesuai jadwal Pusmendik.",
+                            "Kendala teknis yang muncul saat gladi bersih telah diidentifikasi dan diselesaikan oleh teknisi.",
+                            "Pasokan listrik utama dan cadangan (genset/UPS) tersedia untuk mengantisipasi pemadaman.",
+                            "Tata letak komputer klien memenuhi jarak aman dan menjaga kerahasiaan layar antarpeserta.",
+                            "Nomor kontak layanan bantuan (Helpdesk TKA Kabupaten/Provinsi) tersedia di ruang proktor.",
+                            "Keamanan ruang server/ruang tes terjaga dari akses pihak yang tidak berwenang."
+                        ]
+                    },
+                    {
+                        shortName: "3. Pelaksanaan & Integritas",
+                        title: "INSTRUMEN 3 — OBSERVASI PELAKSANAAN & PROTOKOL INTEGRITAS TKA",
+                        goal: "Tujuan: mengamati kepatuhan SOP pelaksanaan TKA (mata uji Bahasa Indonesia & Matematika) dan protokol integritas.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi sesi pelaksanaan TKA:",
+                        items: [
+                            "Proktor membuka aplikasi dan merilis token tes tepat waktu sesuai jadwal sesi.",
+                            "Pengawas ruang melakukan verifikasi kesesuaian identitas peserta dengan kartu login dan daftar hadir.",
+                            "Tata tertib dan petunjuk pengerjaan soal PG biasa maupun PG kompleks disampaikan jelas kepada peserta.",
+                            "Sterilisasi ruang tes dari gawai pintar/ponsel, jam pintar, kalkulator, dan catatan (SE Mendikdasmen No. 18/2026) diterapkan ketat.",
+                            "Pengawas ruang mengawasi secara aktif dan tidak membantu/mengarahkan jawaban peserta.",
+                            "Proktor dan teknisi sigap menangani kendala teknis peserta (reset login, ganti komputer cadangan) sesuai SOP.",
+                            "Suasana ruang tes kondusif, tenang, dan mendukung fokus penalaran peserta.",
+                            "Berita acara pelaksanaan dan daftar hadir setiap sesi diisi lengkap dan diunggah ke sistem TKA.",
+                            "Mekanisme TKA susulan (SE Mendikdasmen No. 22/2026) disiapkan bagi peserta yang mengalami force majeure/sakit sah.",
+                            "Pelaksanaan TKA bebas dari kecurangan, perjokian, maupun kebocoran soal/foto layar."
+                        ]
+                    },
+                    {
+                        shortName: "4. Pengayaan Penalaran",
+                        title: "INSTRUMEN 4 — KESIAPAN AKADEMIK & PENGUATAN PENALARAN MURID",
+                        goal: "Tujuan: memverifikasi pendampingan akademik yang sehat, edukatif, dan berbasis kerangka asesmen Pusmendik.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan pendampingan akademik TKA:",
+                        items: [
+                            "Guru Bahasa Indonesia dan Matematika memahami kerangka asesmen (framework) TKA yang dipublikasikan Pusmendik.",
+                            "Sekolah mengenalkan bentuk soal TKA (pilihan ganda tunggal dan pilihan ganda kompleks) agar murid familier dengan format tes.",
+                            "Pendampingan belajar difokuskan pada penguatan literasi membaca, numerasi, dan penalaran pemecahan masalah.",
+                            "Kegiatan pengayaan TKA dirancang tanpa mengurangi hak belajar murid pada mata pelajaran lain.",
+                            "Sekolah memberikan dukungan psikologis agar murid mengikuti TKA dengan percaya diri tanpa kecemasan berlebih.",
+                            "Pendampingan diberikan secara inklusif bagi semua peserta tanpa diskriminasi kemampuan.",
+                            "Guru memanfaatkan contoh soal resmi Pusmendik sebagai bahan diskusi diagnostik di kelas.",
+                            "Tidak terdapat praktik pelatihan instan yang bersifat manipulatif atau melanggar etika pendidikan.",
+                            "Monitoring kehadiran dan kesiapan belajar peserta TKA dilakukan secara humanis.",
+                            "Orang tua dilibatkan untuk mendukung kesiapan fisik dan mental murid menjelang TKA."
+                        ]
+                    },
+                    {
+                        shortName: "5. Pemanfaatan Hasil TKA",
+                        title: "INSTRUMEN 5 — PEMANFAATAN HASIL TKA & RENCANA TINDAK LANJUT",
+                        goal: "Tujuan: memverifikasi rencana pemanfaatan sertifikat/laporan hasil TKA untuk refleksi mutu pembelajaran dan bimbingan studi lanjut.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan pemanfaatan hasil & evaluasi TKA:",
+                        items: [
+                            "Satuan pendidikan memastikan setiap peserta TKA menerima dokumen/sertifikat hasil TKA secara tepat waktu.",
+                            "Hasil TKA digunakan sebagai informasi diagnostik kekuatan dan kelemahan capaian akademik individu murid.",
+                            "Guru BK dan wali kelas memanfaatkan hasil TKA sebagai salah satu bahan bimbingan peminatan studi lanjut ke jenjang menengah.",
+                            "Satuan pendidikan menjaga kerahasiaan data hasil TKA individu murid sesuai regulasi perlindungan data.",
+                            "Hasil agregat capaian TKA dikaji bersama kombel sekolah untuk mengevaluasi mutu pembelajaran Bahasa Indonesia & Matematika.",
+                            "Sekolah tidak menggunakan hasil TKA sebagai syarat penentu kelulusan murid dari SMP.",
+                            "Evaluasi penyelenggaraan teknis TKA dilakukan bersama proktor, teknisi, dan pengawas ruang.",
+                            "Kendala sarana TIK selama TKA dicatat sebagai prioritas penguatan sarpras digital sekolah.",
+                            "RTL peningkatan kualitas pembelajaran berbasis penalaran disusun berdasarkan refleksi TKA.",
+                            "Laporan evaluasi pelaksanaan TKA terdokumentasi dan disampaikan kepada pengawas pembina."
+                        ]
+                    }
+                ]
+            },
+
+            SPMB: {
+                code: "SPMB",
+                filePrefix: "Instrumen_Monev_SPMB_PPDB_SMP",
+                titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>SISTEM PENERIMAAN MURID BARU (SPMB / PPDB) SMP",
+                subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Peraturan Menteri Pendidikan Dasar dan Menengah (Permendikdasmen) No. 3 Tahun 2025 tentang Sistem Penerimaan Murid Baru (SPMB) & Petunjuk Teknis SPMB Pemerintah Daerah",
+                labelKoordinator: "Nama Ketua Panitia SPMB / PPDB Sekolah",
+                labelObjek: "Daya Tampung Rombel & Total Kuota Murid Baru",
+                labelTanggal: "Tanggal Pelaksanaan Pendaftaran & Seleksi SPMB",
+                dimensions: [
+                    {
+                        shortName: "1. Perencanaan & Daya Tampung",
+                        title: "INSTRUMEN 1 — PERENCANAAN, DAYA TAMPUNG & SOSIALISASI SPMB",
+                        goal: "Tujuan: memverifikasi kepatuhan penetapan daya tampung, kuota jalur, dan keterbukaan informasi publik sesuai Permendikdasmen No. 3 Tahun 2025.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan perencanaan & kuota jalur SPMB:",
+                        items: [
+                            "SK Panitia SPMB tingkat satuan pendidikan telah ditetapkan oleh Kepala Sekolah.",
+                            "Penetapan daya tampung (jumlah rombel dan jumlah murid per rombel) sesuai Dapodik dan ketetapan Pemerintah Daerah.",
+                            "Komposisi kuota 4 jalur utama SPMB SMP (Jalur Domisili, Jalur Afirmasi, Jalur Prestasi, dan Jalur Mutasi) sesuai Permendikdasmen No. 3/2025 dan Juknis Pemda.",
+                            "Wilayah penerimaan (rayon/domisili) diumumkan secara jelas dan transparan kepada masyarakat.",
+                            "Informasi persyaratan, jadwal pendaftaran, tata cara seleksi, dan daya tampung dipublikasikan melalui papan pengumuman dan kanal digital sekolah.",
+                            "Sekolah menyediakan posko/loket layanan informasi dan bantuan pendaftaran bagi orang tua yang mengalami kendala teknis.",
+                            "Mekanisme kanal pengaduan masyarakat (helpdesk SPMB sekolah & terhubung ke Dinas Pendidikan) tersedia jelas.",
+                            "Pakta integritas panitia SPMB untuk menyelenggarakan penerimaan yang objektif, transparan, akuntabel, dan bebas pungli telah ditandatangani.",
+                            "Tidak ada persyaratan tes membaca, menulis, berhitung (calistung) maupun pungutan biaya pendaftaran.",
+                            "Koordinasi dengan SD/MI sekitar dan Dinas Pendidikan berjalan efektif."
+                        ]
+                    },
+                    {
+                        shortName: "2. Verifikasi 4 Jalur SPMB",
+                        title: "INSTRUMEN 2 — VERIFIKASI PERSYARATAN 4 JALUR SPMB (PERMENDIKDASMEN NO. 3/2025)",
+                        goal: "Tujuan: memverifikasi ketelitian dan keabsahan verifikasi berkas pada Jalur Domisili, Afirmasi, Prestasi, dan Mutasi.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan verifikasi berkas per jalur SPMB:",
+                        items: [
+                            "Verifikasi usia dan kelulusan SD/MI/sederajat calon murid baru dilakukan secara cermat.",
+                            "Jalur Domisili: verifikasi Kartu Keluarga (KK) dan kesesuaian alamat tempat tinggal calon murid dengan wilayah domisili sesuai ketentuan batas waktu penerbitan KK.",
+                            "Jalur Afirmasi: verifikasi bukti keikutsertaan program penanganan keluarga ekonomi tidak mampu dari pemerintah pusat/daerah (KIP/PKH/DTKS) dan/atau penyandang disabilitas dilakukan sahih.",
+                            "Jalur Prestasi: penghitungan bobot nilai rapor dan/atau bukti prestasi akademik/non-akademik (serta hasil tes terstandar Pemda bila ada) dilakukan objektif dan terverifikasi.",
+                            "Jalur Mutasi: verifikasi surat penugasan perpindahan tugas orang tua/wali dari instansi/perusahaan serta surat keterangan anak guru yang mengajar di sekolah tujuan dilakukan akurat.",
+                            "Tim verifikator melakukan pengecekan keaslian dokumen (termasuk verifikasi faktual/lapangan bila ditemukan keraguan).",
+                            "Calon murid yang berkasnya belum lengkap diberikan notifikasi perbaikan secara transparan selama masa pendaftaran.",
+                            "Perlindungan data pribadi calon murid dan keluarga dijaga dalam proses pengunggahan/penyimpanan berkas.",
+                            "Pelayanan verifikasi berlangsung ramah, tertib, dan bebas perlakuan istimewa/titipan.",
+                            "Rekapitulasi pendaftar terverifikasi per jalur tercatat akurat setiap hari."
+                        ]
+                    },
+                    {
+                        shortName: "3. Seleksi & Pemeringkatan",
+                        title: "INSTRUMEN 3 — OBJEKTIVITAS SELEKSI, PEMERINGKATAN & PENGUMUMAN",
+                        goal: "Tujuan: memverifikasi akuntabilitas pemeringkatan hasil seleksi dan pengumuman penetapan murid baru.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan proses seleksi & pengumuman SPMB:",
+                        items: [
+                            "Proses seleksi dan pemeringkatan berjalan otomatis/objektif sesuai kriteria prioritas tiap jalur dalam Juknis SPMB.",
+                            "Pemenuhan sisa kuota antarjalur (apabila ada jalur yang belum terpenuhi) dilaksanakan sesuai mekanisme resmi Pemda.",
+                            "Sekolah tidak melakukan penambahan rombel atau melebihi batas maksimal murid per rombel di luar izin Pemda.",
+                            "Rapat dewan guru untuk penetapan hasil seleksi SPMB dilaksanakan dan dituangkan dalam Berita Acara.",
+                            "Pengumuman hasil seleksi dipublikasikan secara terbuka dan mudah diakses pada tanggal yang ditetapkan.",
+                            "Daftar ulang calon murid yang diterima dilaksanakan sesuai jadwal tanpa pungutan biaya pendaftaran ulang.",
+                            "Mekanisme pengisian bangku kosong akibat calon murid tidak daftar ulang dilakukan secara transparan berdasarkan peringkat berikutnya.",
+                            "Seluruh pengaduan atau sanggahan masyarakat selama proses seleksi ditangani dan dijawab secara profesional.",
+                            "Aksesibilitas dan penerimaan peserta didik penyandang disabilitas difasilitasi tanpa penolakan diskriminatif.",
+                            "Situasi keamanan dan ketertiban lingkungan sekolah selama masa pengumuman terjaga kondusif."
+                        ]
+                    },
+                    {
+                        shortName: "4. Pelaporan & Sinkronisasi",
+                        title: "INSTRUMEN 4 — PELAPORAN HASIL SPMB & SINKRONISASI DAPODIK",
+                        goal: "Tujuan: memverifikasi akuntabilitas laporan penyelenggaraan SPMB dan integrasi data murid baru ke Dapodik.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan pelaporan & sinkronisasi data murid baru:",
+                        items: [
+                            "Laporan pelaksanaan SPMB (jumlah pendaftar, daya tampung, diterima per jalur, dan pengaduan) disusun lengkap.",
+                            "Laporan resmi SPMB disampaikan kepada Dinas Pendidikan Kabupaten/Kota tepat waktu.",
+                            "Data seluruh murid baru kelas VII hasil SPMB diinput dan disinkronkan ke dalam Dapodik secara akurat.",
+                            "Tidak terdapat murid baru yang diterima di luar mekanisme sistem SPMB resmi.",
+                            "Arsip berkas pendaftaran, berita acara verifikasi, dan SK penetapan murid baru terdokumentasi tertib.",
+                            "Pemetaan karakteristik awal murid baru (latar belakang, kebutuhan khusus, jarak domisili) disiapkan untuk masa transisi.",
+                            "Evaluasi internal panitia SPMB dilakukan untuk mengidentifikasi kendala teknis maupun administratif.",
+                            "Data hasil SPMB diserahkan kepada panitia MPLS Ramah dan tim kurikulum/kesiswaan.",
+                            "Transparansi penggunaan anggaran operasional SPMB (BOS/APBD) tercatat akuntabel.",
+                            "Rekomendasi perbaikan layanan SPMB tahun berikutnya dirumuskan oleh tim sekolah."
+                        ]
+                    },
+                    {
+                        shortName: "5. Tindak lanjut Transisi",
+                        title: "INSTRUMEN 5 — TINDAK LANJUT TRANSISI MURID BARU SD KE SMP",
+                        goal: "Tujuan: memverifikasi kesiapan sekolah menyambut murid baru menuju pelaksanaan MPLS Ramah.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan tindak lanjut pasca-SPMB:",
+                        items: [
+                            "Pembagian rombongan belajar kelas VII disusun secara heterogen, inklusif, dan berkeadilan.",
+                            "Penetapan wali kelas VII dan guru BK pendamping dilakukan sebelum hari pertama masuk sekolah.",
+                            "Pertemuan awal / sosialisasi program sekolah dan MPLS Ramah kepada orang tua murid baru dijadwalkan.",
+                            "Identifikasi murid jalur afirmasi dan disabilitas ditindaklanjuti dengan rencana dukungan layanan belajar/beasiswa.",
+                            "Sarana prasarana ruang kelas VII dan fasilitas sanitasi/ramah anak dipastikan siap digunakan.",
+                            "Koordinasi antara panitia SPMB dan panitia MPLS Ramah berjalan berkesinambungan.",
+                            "Informasi perlengkapan belajar murid baru disampaikan secara wajar dan tidak memberatkan orang tua.",
+                            "Data kontak orang tua/wali murid baru terhimpun dalam sistem komunikasi resmi sekolah.",
+                            "RTL peningkatan mutu layanan penerimaan murid baru terdokumentasi.",
+                            "Sekolah menindaklanjuti catatan hasil pengawasan SPMB dari pengawas sekolah/Dinas Pendidikan."
+                        ]
+                    }
+                ]
+            },
+
+            MPLS: {
+                code: "MPLS",
+                filePrefix: "Instrumen_Monev_MPLS_Ramah_SMP",
+                titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>MASA PENGENALAN LINGKUNGAN SEKOLAH (MPLS) RAMAH SMP",
+                subTitle: "Jenjang SMP (Penguatan Karakter & Budaya Sekolah Aman Nyaman) • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Permendikdasmen No. 12 Tahun 2026 tentang Masa Pengenalan Lingkungan Sekolah (MPLS), Kepmendikdasmen No. 198 Tahun 2026, & Panduan MPLS Ramah Kemendikdasmen",
+                labelKoordinator: "Nama Ketua Panitia MPLS Ramah (Guru/Tendik)",
+                labelObjek: "Jumlah Murid Baru Kelas VII Peserta MPLS Ramah",
+                labelTanggal: "Tanggal Pelaksanaan MPLS Ramah (5 Hari)",
+                dimensions: [
+                    {
+                        shortName: "1. Perencanaan MPLS Ramah",
+                        title: "INSTRUMEN 1 — PERENCANAAN, KEPANITIAAN & SOSIALISASI MPLS RAMAH",
+                        goal: "Tujuan: memverifikasi kepatuhan perencanaan MPLS terhadap Permendikdasmen No. 12 Tahun 2026 (bebas perpeloncoan, edukatif, dan transparan).",
+                        col2: "Indikator",
+                        noteLabel: "Catatan perencanaan & sosialisasi MPLS Ramah:",
+                        items: [
+                            "SK Panitia MPLS ditetapkan Kepala Sekolah yang beranggotakan pendidik dan tenaga kependidikan (tanpa melibatkan alumni sebagai penyelenggara).",
+                            "Program dan jadwal MPLS dirancang berlangsung selama 5 hari pada minggu pertama awal tahun ajaran.",
+                            "Kegiatan MPLS bersifat inklusif, bebas pungutan biaya, dan tidak mewajibkan atribut/tugas yang tidak edukatif atau memberatkan orang tua.",
+                            "Sekolah melakukan sosialisasi resmi kepada orang tua/wali murid sebelum MPLS dimulai.",
+                            "Materi sosialisasi memuat tujuan, asas MPLS Ramah, jadwal, materi, larangan, peran orang tua, serta kanal pengaduan.",
+                            "Rancangan aktivitas menghadirkan pengalaman belajar yang berkesadaran, bermakna, dan menggembirakan.",
+                            "Sekolah menyiapkan pelibatan orang tua/keluarga pada hari pertama pengantaran murid baru.",
+                            "Perencanaan mempertimbangkan aksesibilitas dan dukungan penuh bagi murid baru penyandang disabilitas.",
+                            "Rencana pembiayaan MPLS bersumber dari anggaran sekolah yang sah dan dikelola akuntabel.",
+                            "Tim Pencegahan dan Penanganan Kekerasan (TPPK) sekolah dilibatkan dalam pengawasan MPLS Ramah."
+                        ]
+                    },
+                    {
+                        shortName: "2. Materi Utama MPLS",
+                        title: "INSTRUMEN 2 — KESESUAIAN MATERI UTAMA MPLS RAMAH (PERMENDIKDASMEN NO. 12/2026)",
+                        goal: "Tujuan: memverifikasi muatan materi wajib MPLS Ramah dalam menumbuhkan karakter dan budaya sekolah aman nyaman.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan kesesuaian materi & aktivitas MPLS Ramah:",
+                        items: [
+                            "Memuat pembiasaan Gerakan Tujuh Kebiasaan Anak Indonesia Hebat (bangun pagi, beribadah, berolahraga, makan sehat & bergizi, gemar belajar, bermasyarakat, tidur cepat).",
+                            "Melaksanakan kegiatan Pagi Ceria (senam anak Indonesia hebat, menyanyikan lagu Indonesia Raya, dan doa bersama) secara rutin.",
+                            "Memuat materi penguatan keadaban digital, sopan santun bermedia sosial, serta pencegahan judi online dan bahaya NAPZA.",
+                            "Menumbuhkan pembiasaan budaya Senyum, Salam, Sapa, Sopan, dan Santun (5S) di lingkungan sekolah.",
+                            "Memperkenalkan warga sekolah (kepala sekolah, guru, tendik, pengurus OSIS) secara ramah dan setara.",
+                            "Memperkenalkan fasilitas/lingkungan fisik sekolah (ruang kelas, perpustakaan, UKS, toilet, kantin sehat, jalur evakuasi) dan lingkungan sekitar.",
+                            "Memperkenalkan kurikulum, cara belajar efektif di SMP (pembelajaran mendalam), dan budaya positif sekolah.",
+                            "Memperkenalkan kegiatan ekstrakurikuler, kepanduan/kepramukaan, dan wadah pengembangan minat bakat murid.",
+                            "Menyediakan ruang perjumpaan yang membangun keakraban, empati, dan inklusivitas antarmurid baru.",
+                            "Memfasilitasi asesmen awal / instrumen pemetaan kondisi awal murid baru secara ramah tanpa tes seleksi."
+                        ]
+                    },
+                    {
+                        shortName: "3. Observasi Pelaksanaan",
+                        title: "INSTRUMEN 3 — OBSERVASI PELAKSANAAN MPLS RAMAH DI LAPANGAN",
+                        goal: "Tujuan: mengamati suasana interaksi dan memastikan tidak ada pelanggaran larangan MPLS sesuai Permendikdasmen No. 12 Tahun 2026.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi langsung kegiatan MPLS Ramah:",
+                        items: [
+                            "Penyambutan murid baru dan orang tua di gerbang sekolah berlangsung hangat, ramah, dan penuh penghormatan.",
+                            "Seluruh kegiatan dipimpin/didampingi langsung oleh guru; OSIS berperan terbatas sebagai pendamping positif di bawah pengawasan guru.",
+                            "Nihil praktik perpeloncoan, hukuman fisik/verbal, perundungan (bullying), maupun kekerasan dalam bentuk apa pun.",
+                            "Murid baru mengenakan seragam dan atribut yang wajar, rapi, serta edukatif (tanpa atribut aneh/merendahkan martabat).",
+                            "Interaksi antarpanitia, guru, kakak kelas, dan murid baru mencerminkan suasana aman, nyaman, dan menggembirakan.",
+                            "Waktu istirahat, ibadah, dan makan sehat terjaga dengan baik selama kegiatan berlangsung.",
+                            "Murid baru penyandang disabilitas atau murid pemalu didampingi secara inklusif agar merasa diterima.",
+                            "Kebersihan, keamanan lingkungan, dan kesiapan layanan UKS terjaga selama 5 hari pelaksanaan.",
+                            "Penggunaan gawai murid selama MPLS dikelola edukatif sesuai SE Mendikdasmen No. 18 Tahun 2026.",
+                            "Tidak terdapat pelibatan alumni dalam kepanitiaan maupun pengisian kegiatan tanpa izin resmi dan pengawasan guru."
+                        ]
+                    },
+                    {
+                        shortName: "4. Evaluasi & Pelaporan",
+                        title: "INSTRUMEN 4 — EVALUASI, UMPAN BALIK & PELAPORAN MPLS RAMAH",
+                        goal: "Tujuan: memverifikasi akuntabilitas evaluasi dan pelaporan penyelenggaraan MPLS Ramah kepada orang tua dan Dinas Pendidikan.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan evaluasi & pelaporan MPLS Ramah:",
+                        items: [
+                            "Satuan pendidikan melakukan evaluasi pelaksanaan MPLS Ramah pada akhir kegiatan bersama panitia dan guru.",
+                            "Sekolah menjaring umpan balik/refleksi dari murid baru dan orang tua mengenai rasa aman dan kenyamanan MPLS.",
+                            "Hasil instrumen pemetaan awal murid baru direkapitulasi untuk memahami profil kesiapan belajar murid kelas VII.",
+                            "Hasil evaluasi pelaksanaan MPLS disampaikan secara transparan kepada orang tua/wali murid.",
+                            "Laporan penyelenggaraan MPLS Ramah disusun lengkap (program, jadwal, daftar hadir, dokumentasi, hasil evaluasi).",
+                            "Laporan MPLS disampaikan kepada Dinas Pendidikan Kabupaten/Kota dan/atau Kemendikdasmen paling lambat 30 hari kerja.",
+                            "Kanal pengaduan MPLS (ULT 177 / LAPOR / kanal sekolah) terpantau dan nihil pelanggaran berat.",
+                            "Dokumentasi foto/video kegiatan MPLS memperhatikan etika perlindungan privasi anak.",
+                            "Penutupan MPLS Ramah dilaksanakan secara bermakna dan memotivasi semangat belajar murid.",
+                            "Pertanggungjawaban anggaran MPLS disusun sesuai ketentuan administrasi sekolah."
+                        ]
+                    },
+                    {
+                        shortName: "5. Tindak lanjut Budaya Sekolah",
+                        title: "INSTRUMEN 5 — TINDAK LANJUT & KEBERLANJUTAN BUDAYA SEKOLAH AMAN NYAMAN",
+                        goal: "Tujuan: memverifikasi keberlanjutan pembiasaan positif MPLS Ramah ke dalam kegiatan intrakurikuler dan kokurikuler.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan tindak lanjut pasca-MPLS Ramah:",
+                        items: [
+                            "Pembiasaan Tujuh Kebiasaan Anak Indonesia Hebat dan Pagi Ceria dilanjutkan secara konsisten setelah MPLS berakhir.",
+                            "Hasil asesmen awal murid baru diserahkan kepada guru mata pelajaran, wali kelas, dan guru BK sebagai dasar pembelajaran berdiferensiasi.",
+                            "Murid baru yang teridentifikasi membutuhkan dukungan belajar atau psikososial segera ditindaklanjuti wali kelas dan BK.",
+                            "Kesepakatan kelas (keyakinan kelas positif) disusun bersama murid di setiap rombel kelas VII.",
+                            "Pendaftaran dan penyaluran murid baru ke kegiatan ekstrakurikuler sesuai minat dan bakat terlaksana.",
+                            "TPPK sekolah melakukan pemantauan berkelanjutan untuk menjaga iklim sekolah bebas perundungan.",
+                            "Komunikasi kemitraan antara wali kelas VII dan orang tua murid terjalin aktif.",
+                            "Evaluasi penyelenggaraan MPLS dicatat sebagai bahan perbaikan program awal tahun ajaran mendatang.",
+                            "RTL penguatan karakter dan budaya sekolah aman nyaman disusun dengan penanggung jawab jelas.",
+                            "Rekomendasi pengawas sekolah terkait MPLS Ramah ditindaklanjuti oleh kepala sekolah."
+                        ]
+                    }
+                ]
+            },
+
+            SUPERVISI: {
+                code: "SUPERVISI",
+                filePrefix: "Instrumen_Supervisi_Pembelajaran_SMP",
+                titleHtml: "INSTRUMEN SUPERVISI PEMBELAJARAN MENDALAM<br>(PERENCANAAN, PELAKSANAAN & ASESMEN PEMBELAJARAN)",
+                subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
+                regulasi: "Dasar Regulasi: Permendikbudristek No. 16 Tahun 2022 (Standar Proses) & No. 21 Tahun 2022 (Standar Penilaian), Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025 & Panduan Pembelajaran dan Asesmen Revisi 2025",
+                labelKoordinator: "Nama Guru yang Disupervisi / Mata Pelajaran",
+                labelObjek: "Kelas / Materi Pokok / Alokasi Waktu",
+                labelTanggal: "Tanggal Pelaksanaan Supervisi Kelas",
+                dimensions: [
+                    {
+                        shortName: "1. Perencanaan Pembelajaran",
+                        title: "INSTRUMEN 1 — TELAAH PERENCANAAN PEMBELAJARAN (RPP / MODUL AJAR)",
+                        goal: "Tujuan: memverifikasi kualitas perencanaan pembelajaran mendalam (berkesadaran, bermakna, menggembirakan) berbasis CP terbaru.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan telaah RPP / Modul Ajar guru:",
+                        items: [
+                            "Tujuan Pembelajaran (TP) dan Alur Tujuan Pembelajaran (ATP) diturunkan secara logis dari Capaian Pembelajaran (Kepka BSKAP No. 046/H/Kr/2025).",
+                            "Perencanaan memetakan dimensi profil lulusan (keimanan, kewargaan, penalaran kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi).",
+                            "Rencana pembelajaran dirancang berdasarkan pemetaan kesiapan, minat, atau profil belajar murid (asesmen awal).",
+                            "Langkah kegiatan memuat tahapan pengalaman belajar mendalam: memahami, mengaplikasi, dan merefleksi.",
+                            "Pemilihan model, metode, dan strategi pembelajaran mendorong partisipasi aktif, inkuiri, dan kolaborasi murid.",
+                            "Media, sumber belajar, dan pemanfaatan teknologi digital relevan dengan materi serta karakteristik murid SMP.",
+                            "Rencana asesmen formatif (awal dan proses) serta asesmen sumatif terintegrasi dengan Tujuan Pembelajaran.",
+                            "Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) dan instrumen/rubrik penilaian dirumuskan jelas.",
+                            "Perencanaan memuat penyesuaian/akomodasi bagi murid yang memerlukan dukungan belajar khusus.",
+                            "Alokasi waktu pendahuluan, inti, dan penutup dirancang proporsional dan realistis."
+                        ]
+                    },
+                    {
+                        shortName: "2. Kegiatan Pendahuluan",
+                        title: "INSTRUMEN 2 — OBSERVASI KEGIATAN PENDAHULUAN & IKLIM BELAJAR",
+                        goal: "Tujuan: mengamati kemampuan guru membangun kesiapan psikologis, kesadaran belajar, dan keterkaitan konteks di awal pembelajaran.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi kegiatan pendahuluan:",
+                        items: [
+                            "Guru membuka pelajaran dengan salam, doa, sapaan hangat, dan memeriksa kesiapan fisik maupun emosional murid.",
+                            "Guru menciptakan iklim kelas yang aman, nyaman, inklusif, dan saling menghargai.",
+                            "Guru melakukan apersepsi dengan mengaitkan pengetahuan sebelumnya atau pengalaman nyata murid dengan materi baru.",
+                            "Guru memberikan pertanyaan pemantik atau stimulus kontekstual untuk menumbuhkan rasa ingin tahu (berkesadaran).",
+                            "Guru menyampaikan tujuan pembelajaran, alur aktivitas, dan manfaat mempelajari materi secara jelas.",
+                            "Guru melakukan pengecekan pemahaman awal (asesmen diagnostik ringan) sebelum masuk materi inti.",
+                            "Kesepakatan/aturan belajar kelas ditegakkan secara positif dan partisipatif.",
+                            "Pengelolaan waktu pendahuluan efektif dan langsung memfokuskan perhatian murid.",
+                            "Guru menunjukkan antusiasme, keteladanan sikap, dan komunikasi yang memuliakan murid.",
+                            "Penataan ruang duduk dan kesiapan media/alat peraga mendukung kelancaran belajar."
+                        ]
+                    },
+                    {
+                        shortName: "3. Kegiatan Inti (Deep Learning)",
+                        title: "INSTRUMEN 3 — OBSERVASI KEGIATAN INTI (PEMBELAJARAN MENDALAM)",
+                        goal: "Tujuan: mengamati fasilitasi pengalaman belajar berkesadaran, bermakna, dan menggembirakan melalui olah pikir, olah hati, olah rasa, dan olah raga.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi kegiatan inti pembelajaran:",
+                        items: [
+                            "Guru memfasilitasi murid untuk membangun pemahaman konseptual secara mendalam (tidak sekadar menyalin/menghafal).",
+                            "Guru mendorong murid mengaplikasikan konsep dalam konteks nyata, pemecahan masalah, atau proyek bermakna.",
+                            "Pertanyaan-pertanyaan guru menstimulasi penalaran kritis, analisis, dan kreativitas murid (HOTS).",
+                            "Pembelajaran berlangsung interaktif dan dialogis; murid aktif bertanya, berpendapat, dan berkolaborasi.",
+                            "Guru menerapkan diferensiasi proses/konten/produk sesuai kebutuhan belajar murid di kelas.",
+                            "Pemanfaatan media/alat peraga/sumber belajar digital digunakan secara efektif untuk memperjelas konsep.",
+                            "Guru memberikan bimbingan dan scaffolding yang tepat sasaran kepada kelompok maupun individu yang kesulitan.",
+                            "Suasana belajar menggembirakan, menghargai keberagaman pendapat, dan bebas dari perundungan/ejekan.",
+                            "Guru mengintegrasikan penguatan nilai karakter, literasi, dan numerasi secara alami dalam aktivitas belajar.",
+                            "Penguasaan materi oleh guru akurat, sistematis, dan menggunakan bahasa yang santun serta mudah dipahami."
+                        ]
+                    },
+                    {
+                        shortName: "4. Asesmen Proses & Penutup",
+                        title: "INSTRUMEN 4 — ASESMEN FORMATIF PROSES & KEGIATAN PENUTUP",
+                        goal: "Tujuan: mengamati pelaksanaan asesmen dalam proses pembelajaran (assessment for/as learning) dan refleksi penutup.",
+                        col2: "Indikator observasi",
+                        noteLabel: "Catatan observasi asesmen formatif & penutup:",
+                        items: [
+                            "Guru melakukan pemantauan/observasi kemajuan belajar murid secara berkelanjutan selama kegiatan inti.",
+                            "Guru memberikan umpan balik (feedback) yang spesifik, konstruktif, dan memotivasi perbaikan belajar murid.",
+                            "Guru melibatkan murid dalam penilaian diri (self-assessment) atau penilaian antarteman (peer-assessment).",
+                            "Guru memfasilitasi murid menyimpulkan poin-poin penting pembelajaran dengan bahasa mereka sendiri.",
+                            "Guru mengajak murid melakukan refleksi bermakna atas proses, pemahaman, dan perasaan selama belajar.",
+                            "Guru melaksanakan evaluasi/pengecekan ketercapaian tujuan pembelajaran di akhir sesi.",
+                            "Guru menyampaikan tindak lanjut belajar (penguatan, tugas bermakna, atau gambaran materi pertemuan berikutnya).",
+                            "Guru menutup pembelajaran tepat waktu dengan penguatan karakter positif dan doa/salam.",
+                            "Instrumen asesmen yang digunakan selaras dengan KKTP dalam perencanaan pembelajaran.",
+                            "Catatan hasil asesmen formatif terdokumentasi sebagai dasar penyesuaian pembelajaran berikutnya."
+                        ]
+                    },
+                    {
+                        shortName: "5. Refleksi Pasca-Observasi",
+                        title: "INSTRUMEN 5 — DIALOG REFLEKTIF PASCA-OBSERVASI & TINDAK LANJUT GURU",
+                        goal: "Tujuan: memverifikasi kemampuan refleksi guru dan komitmen pengembangan kompetensi berkelanjutan.",
+                        col2: "Indikator",
+                        noteLabel: "Catatan refleksi pasca-observasi & komitmen guru:",
+                        items: [
+                            "Guru mampu mengidentifikasi kekuatan dan praktik baik dari pembelajaran yang baru dilaksanakan.",
+                            "Guru secara terbuka menganalisis bagian pembelajaran yang masih perlu ditingkatkan.",
+                            "Guru memahami keterkaitan antara strategi mengajar yang dipilih dengan respons dan capaian belajar murid.",
+                            "Guru merumuskan rencana perbaikan spesifik untuk pertemuan pembelajaran berikutnya.",
+                            "Guru memanfaatkan hasil asesmen formatif hari ini untuk merancang diferensiasi/pendampingan murid.",
+                            "Guru aktif berbagi praktik baik dan berdiskusi memecahkan tantangan kelas dalam Komunitas Belajar (Kombel).",
+                            "Guru terbuka terhadap masukan konstruktif dari kepala sekolah/pengawas melalui pendekatan coaching.",
+                            "Rencana pengembangan diri guru (pelatihan mandiri PMM/Ruang GTK, workshop, peer observation) teridentifikasi.",
+                            "RTL peningkatan kualitas pembelajaran disepakati dengan target waktu dan bukti perubahan yang jelas.",
+                            "Kepala sekolah memfasilitasi tindak lanjut hasil supervisi akademik secara berkelanjutan."
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // State Aplikasi
+        let activeProgramKey = "ASAS";
+        let currentOrientation = "portrait";
+        let currentRecordId = "";
+        const LOCAL_DRAFT_PREFIX = "monev_kemendikdasmen_draft_";
+        const GAS_URL_STORAGE_KEY = "monev_gas_webapp_url";
+
+        /**
+         * Inisialisasi Aplikasi
+         */
+        window.addEventListener("DOMContentLoaded", () => {
+            updateConnectionBadge();
+            switchProgram("ASAS", false);
+            document.getElementById("document-container").addEventListener("input", () => {
+                autoSaveLocalDraft();
+            });
+        });
+
+        /**
+         * Berpindah antar 7 Program Monev (ASAS, ASAT, ASAJ, TKA, SPMB, MPLS, SUPERVISI)
+         */
+        function switchProgram(progKey, saveCurrentFirst = true) {
+            if (saveCurrentFirst) {
+                saveLocalDraftForProgram(activeProgramKey);
+            }
+
+            activeProgramKey = progKey;
+            const prog = MONEV_PROGRAMS[progKey];
+            if (!prog) return;
+
+            // Update tampilan tombol tab aktif
+            document.querySelectorAll(".program-tab").forEach(btn => {
+                if (btn.dataset.prog === progKey) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            // Perbarui Judul, Subjudul, dan Dasar Regulasi
+            document.getElementById("doc-main-title").innerHTML = prog.titleHtml;
+            document.getElementById("doc-sub-title").textContent = prog.subTitle;
+            document.getElementById("doc-regulasi-badge").textContent = prog.regulasi;
+
+            // Perbarui label khusus pada tabel identitas
+            document.getElementById("label-koordinator").textContent = prog.labelKoordinator;
+            document.getElementById("label-objek-sasaran").textContent = prog.labelObjek;
+            document.getElementById("label-tanggal-kegiatan").textContent = prog.labelTanggal;
+
+            // Render ulang 5 tabel instrumen & tabel rekapitulasi
+            renderInstrumentsForProgram(prog);
+            renderRecapTableForProgram(prog);
+            renderInitialRtl();
+
+            // Reset ID sesi kecuali sedang memuat record tertentu
+            currentRecordId = "";
+            document.getElementById("current-session-id").textContent = "Baru (Belum Disimpan DB)";
+
+            // Muat draft lokal jika ada untuk program ini
+            loadLocalDraftForProgram(progKey);
+
+            recalculateScores();
+            updateFilenamePreview();
+        }
+
+        /**
+         * Render 5 Instrumen / Aspek untuk Program Aktif
+         */
+        function renderInstrumentsForProgram(prog) {
+            const wrapper = document.getElementById("instruments-wrapper");
+            wrapper.innerHTML = "";
+
+            prog.dimensions.forEach((dim, dIdx) => {
+                const instNum = dIdx + 1;
+                const section = document.createElement("section");
+                section.className = "instrument-section";
+                section.dataset.instId = instNum;
+
+                let rowsHtml = "";
+                dim.items.forEach((text, idx) => {
+                    rowsHtml += `
+                        <tr>
+                            <td class="text-center font-medium"><div contenteditable="true">${idx + 1}</div></td>
+                            <td><div contenteditable="true">${text}</div></td>
+                            <td class="text-center align-middle">
+                                <select class="score-select" data-inst="${instNum}" onchange="recalculateScores(); autoSaveLocalDraft();">
+                                    <option value="">-</option>
+                                    <option value="4">4</option>
+                                    <option value="3">3</option>
+                                    <option value="2">2</option>
+                                    <option value="1">1</option>
+                                    <option value="NA">NA</option>
+                                </select>
+                            </td>
+                            <td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td>
+                        </tr>
+                    `;
+                });
+
+                section.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <h3 contenteditable="true" class="text-sm font-bold uppercase text-blue-950 tracking-wide">${dim.title}</h3>
+                        <button type="button" onclick="addIndicatorRow(${instNum})" class="no-print text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-300 px-2 py-0.5 rounded font-medium transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Tambah Indikator
+                        </button>
+                    </div>
+                    <p contenteditable="true" class="text-xs italic text-slate-600 mb-2">${dim.goal}</p>
+                    <table class="monev-table mb-2" id="table-inst-${instNum}">
+                        <colgroup>
+                            <col style="width: 6%;">
+                            <col style="width: 52%;">
+                            <col style="width: 12%;">
+                            <col style="width: 30%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>${dim.col2}</th>
+                                <th>Skor (4–1/NA)</th>
+                                <th>Catatan bukti</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-inst-${instNum}">
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                    <div class="border border-slate-300 rounded p-2.5 bg-slate-50/50">
+                        <p contenteditable="true" class="text-xs font-semibold text-slate-700 mb-1">${dim.noteLabel}</p>
+                        <div class="inst-summary-note min-h-[2.6rem] text-xs sm:text-sm text-slate-800" contenteditable="true" data-placeholder="Tuliskan ringkasan catatan di sini..."></div>
+                    </div>
+                `;
+                wrapper.appendChild(section);
+            });
+        }
+
+        /**
+         * Render Tabel Rekapitulasi Dinamis Sesuai 5 Dimensi Program Aktif
+         */
+        function renderRecapTableForProgram(prog) {
+            const tbody = document.getElementById("recap-tbody");
+            tbody.innerHTML = "";
+
+            prog.dimensions.forEach((dim, idx) => {
+                const num = idx + 1;
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="font-medium"><div contenteditable="true">${dim.shortName}</div></td>
+                    <td class="text-center font-semibold" id="recap-obt-${num}">0</td>
+                    <td class="text-center" id="recap-max-${num}">0</td>
+                    <td class="text-center font-bold text-blue-900" id="recap-pct-${num}">0,0%</td>
+                    <td><div class="recap-note" contenteditable="true" data-placeholder="Catatan aspek ${num}..."></div></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const trTotal = document.createElement("tr");
+            trTotal.className = "bg-blue-50 font-bold";
+            trTotal.innerHTML = `
+                <td class="bg-blue-100/70"><div contenteditable="true">TOTAL</div></td>
+                <td class="text-center bg-blue-100/70" id="recap-obt-total">0</td>
+                <td class="text-center bg-blue-100/70" id="recap-max-total">0</td>
+                <td class="text-center bg-blue-100/70 text-blue-950" id="recap-pct-total">0,0%</td>
+                <td class="bg-blue-100/70"><div id="recap-predikat-total" contenteditable="true" class="text-blue-900 font-semibold" data-placeholder="Predikat otomatis muncul saat skor diisi"></div></td>
+            `;
+            tbody.appendChild(trTotal);
+        }
+
+        /**
+         * Hitung Otomatis Total Peserta Didik (Kelas VII + VIII + IX)
+         */
+        function calculateTotalSiswa() {
+            const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
+            const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
+            const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
+            const total = v7 + v8 + v9;
+            document.getElementById("jml-total-siswa").textContent = total;
+            autoSaveLocalDraft();
+        }
+
+        /**
+         * Hitung Otomatis Skor & Persentase Setiap Dimensi dan Total
+         */
+        function recalculateScores() {
+            let grandObtained = 0;
+            let grandMax = 0;
+
+            for (let i = 1; i <= 5; i++) {
+                const selects = document.querySelectorAll(`select.score-select[data-inst="${i}"]`);
+                let obtained = 0;
+                let validCount = 0;
+
+                selects.forEach(sel => {
+                    const val = sel.value;
+                    if (val === "4" || val === "3" || val === "2" || val === "1") {
+                        obtained += parseInt(val, 10);
+                        validCount += 1;
+                    }
+                });
+
+                const maxScore = validCount * 4;
+                const pct = maxScore > 0 ? (obtained / maxScore) * 100 : 0;
+
+                const obtEl = document.getElementById(`recap-obt-${i}`);
+                const maxEl = document.getElementById(`recap-max-${i}`);
+                const pctEl = document.getElementById(`recap-pct-${i}`);
+
+                if (obtEl) obtEl.textContent = obtained;
+                if (maxEl) maxEl.textContent = maxScore;
+                if (pctEl) pctEl.textContent = pct.toFixed(1).replace('.', ',') + "%";
+
+                grandObtained += obtained;
+                grandMax += maxScore;
+            }
+
+            const totalPct = grandMax > 0 ? (grandObtained / grandMax) * 100 : 0;
+            const totObtEl = document.getElementById("recap-obt-total");
+            const totMaxEl = document.getElementById("recap-max-total");
+            const totPctEl = document.getElementById("recap-pct-total");
+
+            if (totObtEl) totObtEl.textContent = grandObtained;
+            if (totMaxEl) totMaxEl.textContent = grandMax;
+            if (totPctEl) totPctEl.textContent = totalPct.toFixed(1).replace('.', ',') + "%";
+
+            const predikatEl = document.getElementById("recap-predikat-total");
+            if (predikatEl) {
+                if (grandMax === 0) {
+                    predikatEl.textContent = "";
+                } else if (totalPct >= 90) {
+                    predikatEl.textContent = "Kategori: Sangat Baik";
+                } else if (totalPct >= 80) {
+                    predikatEl.textContent = "Kategori: Baik";
+                } else if (totalPct >= 70) {
+                    predikatEl.textContent = "Kategori: Cukup";
+                } else if (totalPct >= 60) {
+                    predikatEl.textContent = "Kategori: Perlu Perbaikan Intensif";
+                } else {
+                    predikatEl.textContent = "Kategori: Prioritas Pendampingan";
+                }
+            }
+        }
+
+        /**
+         * Tambah Baris Indikator & Baris RTL Secara Dinamis
+         */
+        function addIndicatorRow(instId) {
+            const tbody = document.getElementById(`tbody-inst-${instId}`);
+            const nextNum = tbody.children.length + 1;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="text-center font-medium"><div contenteditable="true">${nextNum}</div></td>
+                <td><div contenteditable="true" data-placeholder="Tuliskan indikator tambahan..."></div></td>
+                <td class="text-center align-middle">
+                    <select class="score-select" data-inst="${instId}" onchange="recalculateScores(); autoSaveLocalDraft();">
+                        <option value="">-</option>
+                        <option value="4">4</option>
+                        <option value="3">3</option>
+                        <option value="2">2</option>
+                        <option value="1">1</option>
+                        <option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><div contenteditable="true" data-placeholder="Catat bukti faktual..."></div></td>
+            `;
+            tbody.appendChild(tr);
+            showToast(`Baris indikator ke-${nextNum} ditambahkan.`);
+            autoSaveLocalDraft();
+        }
+
+        function renderInitialRtl() {
+            const tbody = document.getElementById("rtl-tbody");
+            tbody.innerHTML = "";
+            for (let i = 1; i <= 4; i++) {
+                addRtlRow(i, false);
+            }
+        }
+
+        function addRtlRow(customNumber = null, triggerSave = true) {
+            const tbody = document.getElementById("rtl-tbody");
+            const rowNum = customNumber || (tbody.children.length + 1);
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="text-center font-medium"><div contenteditable="true">${rowNum}</div></td>
+                <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
+                <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Bulan/Tanggal..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Dokumen/bukti fisik..."></div></td>
+            `;
+            tbody.appendChild(tr);
+            if (triggerSave) autoSaveLocalDraft();
+        }
+
+        /**
+         * Sinkronisasi Otomatis Identitas Pengawas, Kepala Sekolah & Titi Mangsa ke Tanda Tangan
+         */
+        function syncPengawasInfo() {
+            const pengawas = document.getElementById("field-pengawas").innerText.trim();
+            const nip = document.getElementById("field-nip").innerText.trim();
+            document.getElementById("sign-pengawas").innerText = pengawas || "................................................";
+            document.getElementById("sign-nip").innerText = nip || "........................................";
+            updateFilenamePreview();
+        }
+
+        function syncKepsekName() {
+            const kepsek = document.getElementById("field-kepsek").innerText.trim();
+            document.getElementById("sign-kepsek").innerText = kepsek || "................................................";
+        }
+
+        function syncKepsekNip() {
+            const nipKepsek = document.getElementById("field-nip-kepsek").innerText.trim();
+            document.getElementById("sign-nip-kepsek").innerText = nipKepsek || "........................................";
+        }
+
+        function syncTitiMangsa() {
+            const tgl = document.getElementById("field-tgl-monev").innerText.trim();
+            if (tgl) {
+                document.getElementById("field-titimangsa").innerText = `Garut, ${tgl}`;
+            }
+        }
+
+        /**
+         * Penamaan File Unduhan Otomatis Menyesuaikan Jenis Program, Nama Pengawas & Sekolah
+         */
+        function generateSmartFilename() {
+            const prog = MONEV_PROGRAMS[activeProgramKey] || MONEV_PROGRAMS.ASAS;
+            const rawPengawas = document.getElementById("field-pengawas").innerText.trim();
+            const rawSekolah = document.getElementById("field-sekolah").innerText.trim();
+
+            const sanitize = (str) => str
+                .replace(/[^a-zA-Z0-9\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '_');
+
+            const cleanPengawas = sanitize(rawPengawas) || "Pengawas";
+            const cleanSekolah = sanitize(rawSekolah);
+
+            if (cleanSekolah) {
+                return `${prog.filePrefix}_${cleanPengawas}_${cleanSekolah}.doc`;
+            }
+            return `${prog.filePrefix}_${cleanPengawas}.doc`;
+        }
+
+        function updateFilenamePreview() {
+            const previewEl = document.getElementById("filename-preview");
+            if (previewEl) {
+                previewEl.textContent = generateSmartFilename();
+            }
+        }
+
+        /**
+         * Pengaturan Orientasi Kertas (Portrait / Landscape)
+         */
+        function setOrientation(mode) {
+            currentOrientation = mode;
+            const container = document.getElementById("document-container");
+            const btnP = document.getElementById("btn-portrait");
+            const btnL = document.getElementById("btn-landscape");
+
+            if (mode === "landscape") {
+                container.classList.remove("paper-portrait");
+                container.classList.add("paper-landscape");
+                btnL.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-sm font-semibold transition";
+                btnP.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+            } else {
+                container.classList.remove("paper-landscape");
+                container.classList.add("paper-portrait");
+                btnP.className = "px-2 py-1 rounded-md bg-white text-blue-900 shadow-sm font-semibold transition";
+                btnL.className = "px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+            }
+            autoSaveLocalDraft();
+        }
+
+        /**
+         * ============================================================================
+         * SERIALISASI & DESERIALISASI DATA FORMULIR (UNTUK DATABASE & DRAFT LOKAL)
+         * ============================================================================
+         */
+        function collectFormPayload() {
+            const container = document.getElementById("document-container");
+
+            // Kumpulkan seluruh HTML editable dan nilai select
+            const editables = Array.from(container.querySelectorAll("[contenteditable='true']")).map(el => el.innerHTML);
+            const selects = Array.from(container.querySelectorAll("select.score-select")).map(sel => sel.value);
+
+            const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
+            const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
+            const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
+            const totalSiswa = parseInt(document.getElementById("jml-total-siswa").innerText.trim(), 10) || (v7 + v8 + v9);
+
+            const getDimSummary = (idx) => {
+                const o = document.getElementById(`recap-obt-${idx}`)?.textContent || "0";
+                const m = document.getElementById(`recap-max-${idx}`)?.textContent || "0";
+                const p = document.getElementById(`recap-pct-${idx}`)?.textContent || "0,0%";
+                return `${o}/${m} (${p})`;
+            };
+
+            return {
+                idMonev: currentRecordId,
+                programKey: activeProgramKey,
+                orientation: currentOrientation,
+                meta: {
+                    jenisInstrumen: activeProgramKey,
+                    namaSekolah: document.getElementById("field-sekolah").innerText.trim(),
+                    npsn: document.getElementById("field-npsn").innerText.trim(),
+                    kecamatan: document.getElementById("field-kecamatan").innerText.trim(),
+                    namaKepsek: document.getElementById("field-kepsek").innerText.trim(),
+                    nipKepsek: document.getElementById("field-nip-kepsek").innerText.trim(),
+                    jmlVII: v7,
+                    jmlVIII: v8,
+                    jmlIX: v9,
+                    totalSiswa: totalSiswa,
+                    tanggalMonev: document.getElementById("field-tgl-monev").innerText.trim(),
+                    titiMangsa: document.getElementById("field-titimangsa").innerText.trim(),
+                    namaPengawas: document.getElementById("field-pengawas").innerText.trim(),
+                    nipPengawas: document.getElementById("field-nip").innerText.trim()
+                },
+                recap: {
+                    d1: getDimSummary(1),
+                    d2: getDimSummary(2),
+                    d3: getDimSummary(3),
+                    d4: getDimSummary(4),
+                    d5: getDimSummary(5),
+                    totalObt: document.getElementById("recap-obt-total")?.textContent || "0",
+                    totalMax: document.getElementById("recap-max-total")?.textContent || "0",
+                    totalPct: document.getElementById("recap-pct-total")?.textContent || "0,0%",
+                    predikat: document.getElementById("recap-predikat-total")?.innerText.trim() || ""
+                },
+                editables: editables,
+                selects: selects
+            };
+        }
+
+        function applyFormPayload(payload) {
+            if (!payload) return;
+
+            if (payload.programKey && payload.programKey !== activeProgramKey) {
+                switchProgram(payload.programKey, false);
+            }
+
+            if (payload.orientation) {
+                setOrientation(payload.orientation);
+            }
+
+            if (payload.meta) {
+                document.getElementById("jml-vii").value = payload.meta.jmlVII || "";
+                document.getElementById("jml-viii").value = payload.meta.jmlVIII || "";
+                document.getElementById("jml-ix").value = payload.meta.jmlIX || "";
+            }
+
+            const container = document.getElementById("document-container");
+            const editables = container.querySelectorAll("[contenteditable='true']");
+            if (payload.editables && payload.editables.length === editables.length) {
+                editables.forEach((el, idx) => {
+                    el.innerHTML = payload.editables[idx];
+                });
+            }
+
+            const selects = container.querySelectorAll("select.score-select");
+            if (payload.selects && payload.selects.length === selects.length) {
+                selects.forEach((sel, idx) => {
+                    sel.value = payload.selects[idx];
+                });
+            }
+
+            if (payload.idMonev) {
+                currentRecordId = payload.idMonev;
+                document.getElementById("current-session-id").textContent = currentRecordId;
+            }
+
+            recalculateScores();
+            updateFilenamePreview();
+        }
+
+        /**
+         * ============================================================================
+         * INTEGRASI GOOGLE APPS SCRIPT & GITHUB PAGES (BACKEND GOOGLE SHEETS)
+         * ============================================================================
+         */
+        function isInsideAppsScript() {
+            return typeof google !== "undefined" && google.script && google.script.run;
+        }
+
+        function getConfiguredGasUrl() {
+            return localStorage.getItem(GAS_URL_STORAGE_KEY) || "";
+        }
+
+        function updateConnectionBadge() {
+            const badge = document.getElementById("db-badge");
+            if (isInsideAppsScript()) {
+                badge.textContent = "Terhubung Google Sheets";
+                badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+            } else if (getConfiguredGasUrl()) {
+                badge.textContent = "GitHub ↔ Apps Script Aktif";
+                badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200";
+            } else {
+                badge.textContent = "Mode Offline / GitHub Lokal";
+                badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200";
+            }
+        }
+
+        function saveToGoogleSheets() {
+            const payload = collectFormPayload();
+            saveLocalDraftForProgram(activeProgramKey);
+
+            const btn = document.getElementById("btn-save-db");
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>`;
+
+            if (isInsideAppsScript()) {
+                google.script.run
+                    .withSuccessHandler(res => {
+                        btn.disabled = false;
+                        btn.innerHTML = origHtml;
+                        if (res && res.success) {
+                            currentRecordId = res.idMonev;
+                            document.getElementById("current-session-id").textContent = currentRecordId;
+                            saveLocalDraftForProgram(activeProgramKey);
+                            showToast(res.message);
+                        } else {
+                            showToast(res?.message || "Gagal menyimpan ke Google Sheets.", true);
+                        }
+                    })
+                    .withFailureHandler(err => {
+                        btn.disabled = false;
+                        btn.innerHTML = origHtml;
+                        showToast("Error Apps Script: " + err.message, true);
+                    })
+                    .saveMonevToDatabase(payload);
+            } else {
+                const gasUrl = getConfiguredGasUrl();
+                if (!gasUrl) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    showToast("Draft tersimpan lokal di browser. Atur URL Web App untuk sinkron ke Google Sheets.", false);
+                    openApiConfigModal();
+                    return;
+                }
+
+                // Kirim ke Google Apps Script Web App dari GitHub Pages
+                fetch(gasUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "save", payload: payload })
+                })
+                .then(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    if (!currentRecordId) {
+                        currentRecordId = "MNV-" + new Date().toISOString().slice(0,19).replace(/[-:T]/g, "");
+                        document.getElementById("current-session-id").textContent = currentRecordId;
+                    }
+                    showToast("Data terkirim ke Google Sheets via Apps Script!");
+                })
+                .catch(err => {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    showToast("Gagal mengirim data: " + err.message, true);
+                });
+            }
+        }
+
+        function openHistoryModal() {
+            const modal = document.getElementById("history-modal");
+            const container = document.getElementById("history-list-container");
+            modal.classList.remove("hidden");
+
+            if (!isInsideAppsScript()) {
+                container.innerHTML = `
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        <p class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1"></i>Info Akses Riwayat Database</p>
+                        <p>Fitur pembacaan langsung daftar riwayat dari Google Sheets aktif otomatis saat aplikasi dibuka melalui URL Web App Google Apps Script. Pada mode lokal/GitHub, draft Anda tersimpan otomatis di memori browser tiap jenis instrumen.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat data dari Google Sheets...</div>`;
+
+            google.script.run
+                .withSuccessHandler(list => {
+                    if (!list || list.length === 0) {
+                        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Belum ada data Monev yang tersimpan di Google Sheets.</div>`;
+                        return;
+                    }
+                    container.innerHTML = list.map(item => `
+                        <div class="p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">${item.jenisInstrumen}</span>
+                                    <span class="font-bold text-sm text-slate-900">${item.namaSekolah}</span>
+                                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">${item.persentaseAkhir}</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">
+                                    Pengawas: <strong>${item.namaPengawas}</strong> • Tgl Monev: ${item.tanggalMonev} • ID: <code class="font-mono text-[11px]">${item.idMonev}</code>
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="loadRecordFromDb('${item.idMonev}')" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+                                    <i class="fa-solid fa-folder-open mr-1"></i>Buka & Edit
+                                </button>
+                                <button type="button" onclick="deleteRecordFromDb('${item.idMonev}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium" title="Hapus record">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join("");
+                })
+                .withFailureHandler(err => {
+                    container.innerHTML = `<div class="text-center py-6 text-sm text-rose-600">Gagal memuat riwayat: ${err.message}</div>`;
+                })
+                .getHistoryList();
+        }
+
+        function loadRecordFromDb(idMonev) {
+            showToast("Memuat data dari Google Sheets...");
+            google.script.run
+                .withSuccessHandler(res => {
+                    if (res && res.success) {
+                        applyFormPayload(res.payload);
+                        closeHistoryModal();
+                        showToast(`Data ${idMonev} berhasil dimuat!`);
+                    } else {
+                        showToast(res?.message || "Gagal memuat data.", true);
+                    }
+                })
+                .withFailureHandler(err => showToast("Error: " + err.message, true))
+                .loadMonevById(idMonev);
+        }
+
+        function deleteRecordFromDb(idMonev) {
+            google.script.run
+                .withSuccessHandler(res => {
+                    if (res && res.success) {
+                        showToast(res.message);
+                        openHistoryModal();
+                    } else {
+                        showToast(res?.message || "Gagal menghapus.", true);
+                    }
+                })
+                .deleteMonevById(idMonev);
+        }
+
+        function startNewSession() {
+            currentRecordId = "";
+            document.getElementById("current-session-id").textContent = "Baru (Belum Disimpan DB)";
+            switchProgram(activeProgramKey, false);
+            closeHistoryModal();
+            showToast("Sesi formulir baru siap diisi.");
+        }
+
+        function closeHistoryModal() {
+            document.getElementById("history-modal").classList.add("hidden");
+        }
+
+        function openApiConfigModal() {
+            document.getElementById("gas-url-input").value = getConfiguredGasUrl();
+            document.getElementById("api-modal").classList.remove("hidden");
+        }
+
+        function closeApiConfigModal() {
+            document.getElementById("api-modal").classList.add("hidden");
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById("gas-url-input").value.trim();
+            localStorage.setItem(GAS_URL_STORAGE_KEY, url);
+            updateConnectionBadge();
+            closeApiConfigModal();
+            showToast("Konfigurasi URL Apps Script disimpan!");
+        }
+
+        /**
+         * ============================================================================
+         * UNDUH WORD (.DOC) PRESISI DENGAN PENAMAAN OTOMATIS NAMA PENGAWAS
+         * ============================================================================
+         */
+        function downloadWordDoc() {
+            try {
+                const clone = document.getElementById("document-container").cloneNode(true);
+
+                // Hapus elemen UI khusus layar
+                clone.querySelectorAll(".no-print").forEach(el => el.remove());
+
+                // Ganti input angka kelas (VII, VIII, IX) menjadi teks angka bersih
+                const origInputs = document.getElementById("document-container").querySelectorAll("input.kelas-input");
+                const cloneInputs = clone.querySelectorAll("input.kelas-input");
+                origInputs.forEach((inp, idx) => {
+                    const span = document.createElement("span");
+                    span.style.fontWeight = "bold";
+                    span.textContent = inp.value ? inp.value : "0";
+                    if (cloneInputs[idx] && cloneInputs[idx].parentNode) {
+                        cloneInputs[idx].parentNode.replaceChild(span, cloneInputs[idx]);
+                    }
+                });
+
+                // Ganti dropdown skor menjadi teks nilai skor
+                const origSelects = document.getElementById("document-container").querySelectorAll("select.score-select");
+                const cloneSelects = clone.querySelectorAll("select.score-select");
+                origSelects.forEach((sel, idx) => {
+                    const span = document.createElement("span");
+                    span.style.fontWeight = "bold";
+                    span.textContent = sel.value === "" ? "" : sel.value;
+                    if (cloneSelects[idx] && cloneSelects[idx].parentNode) {
+                        cloneSelects[idx].parentNode.replaceChild(span, cloneSelects[idx]);
+                    }
+                });
+
+                // Bersihkan atribut contenteditable
+                clone.querySelectorAll("[contenteditable]").forEach(el => {
+                    el.removeAttribute("contenteditable");
+                    el.removeAttribute("data-placeholder");
+                });
+
+                const isLandscape = currentOrientation === "landscape";
+                const pageSizeCss = isLandscape ? "29.7cm 21.0cm" : "21.0cm 29.7cm";
+                const pageOrientationCss = isLandscape ? "landscape" : "portrait";
+
+                const htmlDoc = `
+                    <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                          xmlns:w='urn:schemas-microsoft-com:office:word'
+                          xmlns='http://www.w3.org/TR/REC-html40'>
+                    <head>
+                        <meta charset='utf-8'>
+                        <title>${generateSmartFilename()}</title>
+                        <style>
+                            @page Section1 {
+                                size: ${pageSizeCss};
+                                mso-page-orientation: ${pageOrientationCss};
+                                margin: 1.4cm 1.4cm 1.4cm 1.4cm;
+                            }
+                            div.Section1 { page: Section1; }
+                            body {
+                                font-family: 'Calibri', 'Arial', sans-serif;
+                                font-size: 10pt;
+                                color: #111827;
+                                line-height: 1.35;
+                            }
+                            h2 {
+                                font-size: 12.5pt;
+                                text-align: center;
+                                margin-bottom: 4pt;
+                                text-transform: uppercase;
+                            }
+                            h3 {
+                                font-size: 10.5pt;
+                                font-weight: bold;
+                                color: #1e3a8a;
+                                margin-top: 12pt;
+                                margin-bottom: 4pt;
+                                text-transform: uppercase;
+                            }
+                            p { margin: 2pt 0 6pt 0; }
+                            ul { margin: 4pt 0 8pt 16pt; padding: 0; }
+                            li { margin-bottom: 2pt; }
+                            table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                table-layout: fixed;
+                                margin-bottom: 8pt;
+                                font-size: 9.5pt;
+                            }
+                            th, td {
+                                border: 1px solid #334155;
+                                padding: 4pt 6pt;
+                                vertical-align: top;
+                                word-wrap: break-word;
+                            }
+                            th {
+                                background-color: #1e3a8a;
+                                color: #ffffff;
+                                font-weight: bold;
+                                text-align: center;
+                            }
+                            .text-center { text-align: center; }
+                            .font-bold { font-weight: bold; }
+                            .underline { text-decoration: underline; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="Section1">
+                            ${clone.innerHTML}
+                        </div>
+                    </body>
+                    </html>
+                `;
+
+                const blob = new Blob(['\ufeff', htmlDoc], {
+                    type: 'application/msword;charset=utf-8'
+                });
+
+                const filename = generateSmartFilename();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast(`File "${filename}" otomatis terunduh!`);
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal mengunduh file Word.", true);
+            }
+        }
+
+        /**
+         * Auto-Save & Load Draft Lokal Per Jenis Program
+         */
+        let draftTimer = null;
+        function autoSaveLocalDraft() {
+            clearTimeout(draftTimer);
+            draftTimer = setTimeout(() => saveLocalDraftForProgram(activeProgramKey), 600);
+        }
+
+        function saveLocalDraftForProgram(progKey) {
+            try {
+                const payload = collectFormPayload();
+                localStorage.setItem(LOCAL_DRAFT_PREFIX + progKey, JSON.stringify(payload));
+            } catch (e) {
+                console.warn("Gagal menyimpan draft lokal:", e);
+            }
+        }
+
+        function loadLocalDraftForProgram(progKey) {
+            try {
+                const raw = localStorage.getItem(LOCAL_DRAFT_PREFIX + progKey);
+                if (!raw) return;
+                const payload = JSON.parse(raw);
+                applyFormPayload(payload);
+            } catch (e) {
+                console.warn("Gagal memuat draft lokal:", e);
+            }
+        }
+
+        /**
+         * Modal Reset
+         */
+        function openResetModal() {
+            document.getElementById("reset-modal").classList.remove("hidden");
+        }
+        function closeResetModal() {
+            document.getElementById("reset-modal").classList.add("hidden");
+        }
+        function confirmReset() {
+            localStorage.removeItem(LOCAL_DRAFT_PREFIX + activeProgramKey);
+            closeResetModal();
+            switchProgram(activeProgramKey, false);
+            document.getElementById("jml-vii").value = "";
+            document.getElementById("jml-viii").value = "";
+            document.getElementById("jml-ix").value = "";
+            document.getElementById("jml-total-siswa").textContent = "0";
+            showToast("Isian instrumen aktif telah dikosongkan.");
+        }
+
+        /**
+         * Notifikasi Toast
+         */
+        let toastTimeout = null;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            const iconEl = document.getElementById("toast-icon");
+
+            msgEl.textContent = msg;
+            iconEl.className = isError
+                ? "fa-solid fa-circle-xmark text-rose-400 text-base"
+                : "fa-solid fa-circle-check text-emerald-400 text-base";
+
+            toast.classList.remove("hidden");
+            setTimeout(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            }, 10);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-2", "opacity-0");
+                setTimeout(() => toast.classList.add("hidden"), 300);
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
