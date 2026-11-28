@@ -120,15 +120,15 @@
 
         /* Input Angka Kelas (VII, VIII, IX) */
         input.kelas-input {
-            width: 64px;
+            width: 48px;
             text-align: center;
             font-weight: 600;
             border: 1px solid #cbd5e1;
             border-radius: 5px;
-            padding: 2px 4px;
+            padding: 2px 3px;
             background-color: #ffffff;
             color: #0f172a;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
         }
         input.kelas-input:focus {
             outline: none;
@@ -367,17 +367,25 @@
             [contenteditable="true"] {
                 min-height: 1.05em !important;
             }
-            #jml-kelas-row {
-                display: inline !important;
+            #jml-kelas-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 4px !important;
+                font-size: 7pt !important;
+            }
+            #jml-kelas-grid > div {
+                padding: 2px 4px !important;
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
             }
             #jml-total-row {
-                display: inline !important;
-                margin-top: 0 !important;
-                padding-top: 0 !important;
-                border-top: none !important;
-                margin-left: 6px !important;
+                display: flex !important;
+                margin-top: 3px !important;
+                padding-top: 2px !important;
+                border-top: 1px dashed #94a3b8 !important;
+                font-size: 7.2pt !important;
             }
-            #jml-total-siswa {
+            #jml-total-siswa, #jml-total-lk, #jml-total-pr {
                 background: transparent !important;
                 border: none !important;
                 padding: 0 !important;
@@ -975,7 +983,7 @@
                 </p>
                 <div class="mt-2">
                     <span id="doc-regulasi-badge" contenteditable="true" class="inline-block text-[11px] text-blue-950 bg-blue-50 border border-blue-200 px-3 py-1 rounded-md font-medium leading-relaxed">
-                        Regulasi: Permendikbudristek No. 21/2022, Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025 &amp; Panduan Pembelajaran dan Asesmen Revisi 2025
+                        Regulasi: Permendikbudristek No. 21/2022, Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025, Kepka BPKPDM No. 020 Tahun 2026 &amp; Panduan Pembelajaran dan Asesmen Revisi 2025
                     </span>
                 </div>
             </div>
@@ -1028,29 +1036,68 @@
                             <td><div id="field-koordinator" contenteditable="true" data-placeholder="Ketik nama Ketua/Koordinator Pelaksana..."></div></td>
                         </tr>
                         <tr>
-                            <td class="font-medium"><div contenteditable="true">Jumlah Peserta Didik per Kelas</div></td>
+                            <td class="font-medium"><div contenteditable="true">Jumlah Peserta Didik (Lk / Pr per Kelas)</div></td>
                             <td>
-                                <div id="jml-kelas-row" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-                                    <label class="inline-flex items-center gap-1">
-                                        <span class="font-medium text-slate-700">Kelas VII:</span>
-                                        <input type="number" min="0" id="jml-vii" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
-                                        <span>org</span>
-                                    </label>
-                                    <label class="inline-flex items-center gap-1">
-                                        <span class="font-medium text-slate-700">Kelas VIII:</span>
-                                        <input type="number" min="0" id="jml-viii" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
-                                        <span>org</span>
-                                    </label>
-                                    <label class="inline-flex items-center gap-1">
-                                        <span class="font-medium text-slate-700">Kelas IX:</span>
-                                        <input type="number" min="0" id="jml-ix" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
-                                        <span>org</span>
-                                    </label>
+                                <div id="jml-kelas-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs">
+                                    <!-- Kelas VII -->
+                                    <div class="p-1.5 rounded border border-slate-200 bg-slate-50/70 space-y-1">
+                                        <div class="font-bold text-blue-950 border-b border-slate-200 pb-0.5 flex items-center justify-between">
+                                            <span>Kelas VII</span>
+                                            <span class="text-[11px] font-bold text-blue-800">Jml: <span id="jml-vii-sub">0</span></span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1">
+                                            <label class="inline-flex items-center gap-1">
+                                                <span class="text-slate-600 font-medium">Lk:</span>
+                                                <input type="number" min="0" id="jml-vii-lk" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                            </label>
+                                            <label class="inline-flex items-center gap-1">
+                                                <span class="text-slate-600 font-medium">Pr:</span>
+                                                <input type="number" min="0" id="jml-vii-pr" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!-- Kelas VIII -->
+                                    <div class="p-1.5 rounded border border-slate-200 bg-slate-50/70 space-y-1">
+                                        <div class="font-bold text-blue-950 border-b border-slate-200 pb-0.5 flex items-center justify-between">
+                                            <span>Kelas VIII</span>
+                                            <span class="text-[11px] font-bold text-blue-800">Jml: <span id="jml-viii-sub">0</span></span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1">
+                                            <label class="inline-flex items-center gap-1">
+                                                <span class="text-slate-600 font-medium">Lk:</span>
+                                                <input type="number" min="0" id="jml-viii-lk" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                            </label>
+                                            <label class="inline-flex items-center gap-1">
+                                                <span class="text-slate-600 font-medium">Pr:</span>
+                                                <input type="number" min="0" id="jml-viii-pr" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!-- Kelas IX -->
+                                    <div class="p-1.5 rounded border border-slate-200 bg-slate-50/70 space-y-1">
+                                        <div class="font-bold text-blue-950 border-b border-slate-200 pb-0.5 flex items-center justify-between">
+                                            <span>Kelas IX</span>
+                                            <span class="text-[11px] font-bold text-blue-800">Jml: <span id="jml-ix-sub">0</span></span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-1">
+                                            <label class="inline-flex items-center gap-1">
+                                                <span class="text-slate-600 font-medium">Lk:</span>
+                                                <input type="number" min="0" id="jml-ix-lk" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                            </label>
+                                            <label class="inline-flex items-center gap-1">
+                                                <span class="text-slate-600 font-medium">Pr:</span>
+                                                <input type="number" min="0" id="jml-ix-pr" class="kelas-input" placeholder="0" oninput="calculateTotalSiswa()">
+                                            </label>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div id="jml-total-row" class="mt-1.5 pt-1.5 border-t border-slate-200 flex items-center gap-1.5 text-xs font-bold text-blue-950">
-                                    <span>(Total:</span>
-                                    <span id="jml-total-siswa" contenteditable="true" class="bg-blue-50 px-2 py-0.5 rounded border border-blue-200 text-blue-900">0</span>
-                                    <span>orang)</span>
+                                <div id="jml-total-row" class="mt-1.5 pt-1.5 border-t border-slate-200 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-blue-950">
+                                    <span>Total Keseluruhan:</span>
+                                    <span class="font-semibold text-slate-700">Lk: <strong id="jml-total-lk" class="text-blue-900">0</strong></span>
+                                    <span class="font-semibold text-slate-700">Pr: <strong id="jml-total-pr" class="text-blue-900">0</strong></span>
+                                    <span class="bg-blue-50 px-2 py-0.5 rounded border border-blue-200 text-blue-900">
+                                        Total: <span id="jml-total-siswa" contenteditable="true">0</span> orang
+                                    </span>
                                 </div>
                             </td>
                         </tr>
@@ -1386,7 +1433,7 @@
                 titlePlain: "INSTRUMEN MONITORING DAN EVALUASI\nASESMEN SUMATIF AKHIR SEMESTER (ASAS)",
                 titleHtml: "INSTRUMEN MONITORING DAN EVALUASI<br>ASESMEN SUMATIF AKHIR SEMESTER (ASAS)",
                 subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
-                regulasi: "Regulasi: Permendikbudristek No. 21/2022, Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025 & Panduan Pembelajaran dan Asesmen Revisi 2025",
+                regulasi: "Regulasi: Permendikbudristek No. 21/2022, Permendikdasmen No. 10, 12, 13 Tahun 2025, Kepka BSKAP No. 046/H/Kr/2025, Kepka BPKPDM No. 020 Tahun 2026 & Panduan Pembelajaran dan Asesmen Revisi 2025",
                 labelKoordinator: "Nama Ketua / Koordinator Panitia ASAS",
                 labelObjek: "Jumlah Guru / Mata Pelajaran Diases",
                 labelTanggal: "Tanggal Pelaksanaan ASAS",
@@ -1399,7 +1446,7 @@
                         noteLabel: "Catatan telaah perencanaan ASAS:",
                         items: [
                             "SK panitia, program kerja, jadwal, dan pembagian tugas penyusun/penelaah/pengawas tersedia jelas dan disosialisasikan.",
-                            "Perencanaan asesmen mengacu pada CP terbaru (Kepka BSKAP No. 046/H/Kr/2025) dan Tujuan Pembelajaran (TP) yang telah diajarkan.",
+                            "Perencanaan asesmen mengacu pada CP terbaru (Kepka BSKAP No. 046/H/Kr/2025 dan Kepka BPKPDM No. 020 Tahun 2026) serta Tujuan Pembelajaran (TP) yang telah diajarkan.",
                             "Kisi-kisi soal memuat identitas mapel, CP/TP, indikator soal, variasi level kognitif, bentuk soal, dan proporsi yang tepat.",
                             "Kunci jawaban, rubrik penskoran uraian/kinerja, dan pedoman pengolahan nilai tersedia lengkap sebelum pelaksanaan.",
                             "SOP pelaksanaan, pakta integritas, serta kesiapan ruang/perangkat CBT atau naskah cetak telah diverifikasi.",
@@ -1830,7 +1877,7 @@
                 titlePlain: "INSTRUMEN SUPERVISI PEMBELAJARAN MENDALAM\n(PERENCANAAN, PELAKSANAAN & ASESMEN PEMBELAJARAN)",
                 titleHtml: "INSTRUMEN SUPERVISI PEMBELAJARAN MENDALAM<br>(PERENCANAAN, PELAKSANAAN & ASESMEN PEMBELAJARAN)",
                 subTitle: "Jenjang SMP • Tahun Pelajaran 2026/2027",
-                regulasi: "Regulasi: Permendikbudristek No. 16/2022 (Standar Proses) & No. 21/2022 (Standar Penilaian), Permendikdasmen No. 10, 12, 13/2025, Kepka BSKAP No. 046/H/Kr/2025 & PPA Revisi 2025",
+                regulasi: "Regulasi: Permendikbudristek No. 16/2022 & No. 21/2022, Permendikdasmen No. 10, 12, 13/2025, Kepka BSKAP No. 046/H/Kr/2025, Kepka BPKPDM No. 020 Tahun 2026 & PPA Revisi 2025",
                 labelKoordinator: "Nama Guru Disupervisi / Mata Pelajaran",
                 labelObjek: "Kelas / Materi Pokok / Alokasi Waktu",
                 labelTanggal: "Tanggal Pelaksanaan Supervisi Kelas",
@@ -1842,7 +1889,7 @@
                         col2: "Indikator",
                         noteLabel: "Catatan telaah RPP / Modul Ajar guru:",
                         items: [
-                            "Tujuan Pembelajaran (TP) dan ATP diturunkan logis dari Capaian Pembelajaran terbaru (Kepka BSKAP No. 046/H/Kr/2025).",
+                            "Tujuan Pembelajaran (TP) dan ATP diturunkan logis dari Capaian Pembelajaran terbaru (Kepka BSKAP No. 046/H/Kr/2025 dan Kepka BPKPDM No. 020 Tahun 2026).",
                             "Perencanaan mengintegrasikan dimensi profil lulusan (keimanan, kewargaan, penalaran kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi).",
                             "Langkah pembelajaran memuat tahapan pengalaman belajar mendalam: memahami, mengaplikasi, dan merefleksi.",
                             "Rancangan aktivitas mempertimbangkan pemetaan kesiapan/kebutuhan belajar murid (asesmen awal & diferensiasi).",
@@ -1946,18 +1993,20 @@
 
         function autoHideSidebarIfEnabled() {
             const chk = document.getElementById("chk-auto-hide-sidebar");
-            const isMobile = window.innerWidth < 1024;
-            if ((chk && chk.checked) || isMobile) {
+            if (chk && chk.checked) {
                 window.toggleLeftSidebar(true);
             }
         }
 
-        // Sinkronisasi Identitas Umum Lintas 7 Tab Navigasi
+        // Sinkronisasi Identitas Umum Lintas 8 Tab Navigasi
         function saveSharedIdentity() {
             try {
-                const v7 = document.getElementById("jml-vii").value || "";
-                const v8 = document.getElementById("jml-viii").value || "";
-                const v9 = document.getElementById("jml-ix").value || "";
+                const v7Lk = document.getElementById("jml-vii-lk").value || "";
+                const v7Pr = document.getElementById("jml-vii-pr").value || "";
+                const v8Lk = document.getElementById("jml-viii-lk").value || "";
+                const v8Pr = document.getElementById("jml-viii-pr").value || "";
+                const v9Lk = document.getElementById("jml-ix-lk").value || "";
+                const v9Pr = document.getElementById("jml-ix-pr").value || "";
                 const sharedData = {
                     sekolah: document.getElementById("field-sekolah").innerText.trim(),
                     npsn: document.getElementById("field-npsn").innerText.trim(),
@@ -1965,9 +2014,12 @@
                     alamat: document.getElementById("field-alamat").innerText.trim(),
                     kepsek: document.getElementById("field-kepsek").innerText.trim(),
                     nipKepsek: document.getElementById("field-nip-kepsek").innerText.trim(),
-                    jmlVII: v7,
-                    jmlVIII: v8,
-                    jmlIX: v9,
+                    jmlVIILk: v7Lk,
+                    jmlVIIPr: v7Pr,
+                    jmlVIIILk: v8Lk,
+                    jmlVIIIPr: v8Pr,
+                    jmlIXLk: v9Lk,
+                    jmlIXPr: v9Pr,
                     jmlTotal: document.getElementById("jml-total-siswa").innerText.trim(),
                     periode: document.getElementById("field-periode").innerText.trim(),
                     pengawas: document.getElementById("field-pengawas").innerText.trim(),
@@ -1992,14 +2044,14 @@
                 document.getElementById("field-alamat").innerText = d.alamat || "";
                 document.getElementById("field-kepsek").innerText = d.kepsek || "";
                 document.getElementById("field-nip-kepsek").innerText = d.nipKepsek || "";
-                document.getElementById("jml-vii").value = d.jmlVII || "";
-                document.getElementById("jml-viii").value = d.jmlVIII || "";
-                document.getElementById("jml-ix").value = d.jmlIX || "";
+                document.getElementById("jml-vii-lk").value = d.jmlVIILk || "";
+                document.getElementById("jml-vii-pr").value = d.jmlVIIPr || "";
+                document.getElementById("jml-viii-lk").value = d.jmlVIIILk || "";
+                document.getElementById("jml-viii-pr").value = d.jmlVIIIPr || "";
+                document.getElementById("jml-ix-lk").value = d.jmlIXLk || "";
+                document.getElementById("jml-ix-pr").value = d.jmlIXPr || "";
 
-                const v7 = parseInt(d.jmlVII, 10) || 0;
-                const v8 = parseInt(d.jmlVIII, 10) || 0;
-                const v9 = parseInt(d.jmlIX, 10) || 0;
-                document.getElementById("jml-total-siswa").innerText = d.jmlTotal || String(v7 + v8 + v9);
+                updateStudentCountDisplay(d.jmlTotal);
 
                 if (d.periode) document.getElementById("field-periode").innerText = d.periode;
                 if (d.pengawas) document.getElementById("field-pengawas").innerText = d.pengawas;
@@ -2547,9 +2599,10 @@
                             <option value="Sangat Baik: Pelaksanaan konsisten & bukti lengkap. Pertahankan dan imbaskan praktik baik.">Sangat Baik (Pertahankan)</option>
                             <option value="Baik: Memenuhi standar, perlu penguatan spesifik pada kelengkapan analisis/dokumen.">Baik (Penguatan spesifik)</option>
                             <option value="Cukup: Perlu pembinaan terarah dan supervisi berkala dari Kepala Sekolah.">Cukup (Pembinaan terarah)</option>
-                            <option value="Perlu Perbaikan Intensif: Prioritas pendampingan teknis dalam Komunitas Belajar sekolah.">Perlu Perbaikan Intensif</option>
+                            <option value="Perlu Perbaikan Intensif: Pendampingan dan RTL terukur sangat diperlukan.">Perlu Perbaikan Intensif</option>
+                            <option value="Prioritas Pendampingan: Pembinaan intensif & verifikasi progres segera.">Prioritas Pendampingan</option>
                         </select>
-                        <div id="recap-note-${num}" class="recap-note" contenteditable="true" data-placeholder="Otomatis terisi saat skor dipilih..."></div>
+                        <div id="recap-note-${num}" data-auto-filled="1" contenteditable="true" data-placeholder="Catatan aspek ${num}..."></div>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -2558,20 +2611,40 @@
             const trTotal = document.createElement("tr");
             trTotal.className = "bg-blue-50 font-bold";
             trTotal.innerHTML = `
-                <td class="bg-blue-100/70"><div contenteditable="true">TOTAL CAPAIAN</div></td>
-                <td class="text-center bg-blue-100/70" id="recap-obt-total">0</td>
-                <td class="text-center bg-blue-100/70" id="recap-max-total">0</td>
-                <td class="text-center bg-blue-100/70 text-blue-950" id="recap-pct-total">0,0%</td>
-                <td class="bg-blue-100/70"><div id="recap-predikat-total" contenteditable="true" class="text-blue-900 font-semibold" data-placeholder="Predikat otomatis"></div></td>
+                <td class="bg-blue-100/80"><div contenteditable="true">TOTAL CAPAIAN</div></td>
+                <td class="text-center bg-blue-100/80" id="recap-obt-total">0</td>
+                <td class="text-center bg-blue-100/80" id="recap-max-total">0</td>
+                <td class="text-center bg-blue-100/80 text-blue-950" id="recap-pct-total">0,0%</td>
+                <td class="bg-blue-100/80"><div id="recap-predikat-total" contenteditable="true" class="text-blue-900 font-semibold" data-placeholder="Predikat otomatis terisi saat skor dipilih"></div></td>
             `;
             tbody.appendChild(trTotal);
         }
 
+        function updateStudentCountDisplay(overrideTotal = null) {
+            const v7Lk = parseInt(document.getElementById("jml-vii-lk").value, 10) || 0;
+            const v7Pr = parseInt(document.getElementById("jml-vii-pr").value, 10) || 0;
+            const v8Lk = parseInt(document.getElementById("jml-viii-lk").value, 10) || 0;
+            const v8Pr = parseInt(document.getElementById("jml-viii-pr").value, 10) || 0;
+            const v9Lk = parseInt(document.getElementById("jml-ix-lk").value, 10) || 0;
+            const v9Pr = parseInt(document.getElementById("jml-ix-pr").value, 10) || 0;
+
+            const sub7 = v7Lk + v7Pr;
+            const sub8 = v8Lk + v8Pr;
+            const sub9 = v9Lk + v9Pr;
+            const totLk = v7Lk + v8Lk + v9Lk;
+            const totPr = v7Pr + v8Pr + v9Pr;
+            const grandTot = sub7 + sub8 + sub9;
+
+            document.getElementById("jml-vii-sub").textContent = sub7;
+            document.getElementById("jml-viii-sub").textContent = sub8;
+            document.getElementById("jml-ix-sub").textContent = sub9;
+            document.getElementById("jml-total-lk").textContent = totLk;
+            document.getElementById("jml-total-pr").textContent = totPr;
+            document.getElementById("jml-total-siswa").textContent = (overrideTotal !== null && overrideTotal !== undefined && overrideTotal !== "") ? overrideTotal : grandTot;
+        }
+
         function calculateTotalSiswa() {
-            const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
-            const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
-            const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
-            document.getElementById("jml-total-siswa").textContent = v7 + v8 + v9;
+            updateStudentCountDisplay(null);
             saveSharedIdentity();
             autoSaveLocalDraft();
         }
@@ -3135,10 +3208,18 @@
                     children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 18, font: "Calibri", color: "1E3A8A" })]
                 }));
 
-                const v7 = document.getElementById("jml-vii").value || "0";
-                const v8 = document.getElementById("jml-viii").value || "0";
-                const v9 = document.getElementById("jml-ix").value || "0";
-                const vTot = document.getElementById("jml-total-siswa").innerText.trim() || "0";
+                const v7Lk = parseInt(document.getElementById("jml-vii-lk").value, 10) || 0;
+                const v7Pr = parseInt(document.getElementById("jml-vii-pr").value, 10) || 0;
+                const v8Lk = parseInt(document.getElementById("jml-viii-lk").value, 10) || 0;
+                const v8Pr = parseInt(document.getElementById("jml-viii-pr").value, 10) || 0;
+                const v9Lk = parseInt(document.getElementById("jml-ix-lk").value, 10) || 0;
+                const v9Pr = parseInt(document.getElementById("jml-ix-pr").value, 10) || 0;
+                const sub7 = v7Lk + v7Pr;
+                const sub8 = v8Lk + v8Pr;
+                const sub9 = v9Lk + v9Pr;
+                const totLk = v7Lk + v8Lk + v9Lk;
+                const totPr = v7Pr + v8Pr + v9Pr;
+                const vTot = document.getElementById("jml-total-siswa").innerText.trim() || String(sub7 + sub8 + sub9);
 
                 const npsnVal = document.getElementById("field-npsn").innerText.trim();
                 const kecVal = document.getElementById("field-kecamatan").innerText.trim();
@@ -3151,7 +3232,7 @@
                     ["Nama Kepala Sekolah", document.getElementById("field-kepsek").innerText.trim()],
                     ["NIP Kepala Sekolah", document.getElementById("field-nip-kepsek").innerText.trim()],
                     [document.getElementById("label-koordinator").innerText.trim(), document.getElementById("field-koordinator").innerText.trim()],
-                    ["Jumlah Peserta Didik per Kelas", `Kelas VII: ${v7} org | Kelas VIII: ${v8} org | Kelas IX: ${v9} org (Total: ${vTot} orang)`],
+                    ["Jumlah Peserta Didik (Lk / Pr per Kelas)", `Kls VII: Lk ${v7Lk}, Pr ${v7Pr} (Jml: ${sub7}) | Kls VIII: Lk ${v8Lk}, Pr ${v8Pr} (Jml: ${sub8}) | Kls IX: Lk ${v9Lk}, Pr ${v9Pr} (Jml: ${sub9})\nTotal Keseluruhan: Lk ${totLk}, Pr ${totPr}, Total: ${vTot} orang`],
                     [document.getElementById("label-objek-sasaran").innerText.trim(), document.getElementById("field-objek-sasaran").innerText.trim()],
                     [document.getElementById("label-tanggal-kegiatan").innerText.trim(), document.getElementById("field-tgl-kegiatan").innerText.trim()],
                     ["Tanggal Monev", document.getElementById("field-tgl-monev").innerText.trim()],
@@ -3591,9 +3672,15 @@
             const editables = Array.from(container.querySelectorAll("[contenteditable='true']")).map(el => el.innerHTML);
             const selects = Array.from(container.querySelectorAll("select.score-select")).map(sel => sel.value);
 
-            const v7 = parseInt(document.getElementById("jml-vii").value, 10) || 0;
-            const v8 = parseInt(document.getElementById("jml-viii").value, 10) || 0;
-            const v9 = parseInt(document.getElementById("jml-ix").value, 10) || 0;
+            const v7Lk = parseInt(document.getElementById("jml-vii-lk").value, 10) || 0;
+            const v7Pr = parseInt(document.getElementById("jml-vii-pr").value, 10) || 0;
+            const v8Lk = parseInt(document.getElementById("jml-viii-lk").value, 10) || 0;
+            const v8Pr = parseInt(document.getElementById("jml-viii-pr").value, 10) || 0;
+            const v9Lk = parseInt(document.getElementById("jml-ix-lk").value, 10) || 0;
+            const v9Pr = parseInt(document.getElementById("jml-ix-pr").value, 10) || 0;
+            const v7 = v7Lk + v7Pr;
+            const v8 = v8Lk + v8Pr;
+            const v9 = v9Lk + v9Pr;
             const totalSiswa = parseInt(document.getElementById("jml-total-siswa").innerText.trim(), 10) || (v7 + v8 + v9);
 
             const getDimSummary = (idx) => {
@@ -3614,6 +3701,12 @@
                     kecamatan: document.getElementById("field-kecamatan").innerText.trim(),
                     namaKepsek: document.getElementById("field-kepsek").innerText.trim(),
                     nipKepsek: document.getElementById("field-nip-kepsek").innerText.trim(),
+                    jmlVIILk: v7Lk,
+                    jmlVIIPr: v7Pr,
+                    jmlVIIILk: v8Lk,
+                    jmlVIIIPr: v8Pr,
+                    jmlIXLk: v9Lk,
+                    jmlIXPr: v9Pr,
                     jmlVII: v7,
                     jmlVIII: v8,
                     jmlIX: v9,
@@ -3651,9 +3744,13 @@
             }
 
             if (payload.meta) {
-                document.getElementById("jml-vii").value = payload.meta.jmlVII || "";
-                document.getElementById("jml-viii").value = payload.meta.jmlVIII || "";
-                document.getElementById("jml-ix").value = payload.meta.jmlIX || "";
+                document.getElementById("jml-vii-lk").value = payload.meta.jmlVIILk ?? payload.meta.jmlVII ?? "";
+                document.getElementById("jml-vii-pr").value = payload.meta.jmlVIIPr ?? "";
+                document.getElementById("jml-viii-lk").value = payload.meta.jmlVIIILk ?? payload.meta.jmlVIII ?? "";
+                document.getElementById("jml-viii-pr").value = payload.meta.jmlVIIIPr ?? "";
+                document.getElementById("jml-ix-lk").value = payload.meta.jmlIXLk ?? payload.meta.jmlIX ?? "";
+                document.getElementById("jml-ix-pr").value = payload.meta.jmlIXPr ?? "";
+                updateStudentCountDisplay();
             }
 
             const container = document.getElementById("document-container");
@@ -3973,10 +4070,13 @@
             document.getElementById("field-alamat").innerText = "";
             document.getElementById("field-kepsek").innerText = "";
             document.getElementById("field-nip-kepsek").innerText = "";
-            document.getElementById("jml-vii").value = "";
-            document.getElementById("jml-viii").value = "";
-            document.getElementById("jml-ix").value = "";
-            document.getElementById("jml-total-siswa").textContent = "0";
+            document.getElementById("jml-vii-lk").value = "";
+            document.getElementById("jml-vii-pr").value = "";
+            document.getElementById("jml-viii-lk").value = "";
+            document.getElementById("jml-viii-pr").value = "";
+            document.getElementById("jml-ix-lk").value = "";
+            document.getElementById("jml-ix-pr").value = "";
+            updateStudentCountDisplay("0");
             document.getElementById("field-periode").innerText = "Tahun Pelajaran 2026/2027";
             document.getElementById("field-pengawas").innerText = "Ida Faridlah, M.Ag.";
             document.getElementById("field-nip").innerText = "197211141998022002";
