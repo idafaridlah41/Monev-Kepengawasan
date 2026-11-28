@@ -235,6 +235,21 @@
             border-color: #60a5fa !important;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.38);
         }
+        .program-tab.home-tab {
+            background-color: rgba(56, 189, 248, 0.12) !important;
+            color: #bae6fd !important;
+            border-color: rgba(56, 189, 248, 0.28) !important;
+        }
+        .program-tab.home-tab:hover {
+            background-color: rgba(56, 189, 248, 0.22) !important;
+            color: #ffffff !important;
+        }
+        .program-tab.home-tab.active {
+            background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%) !important;
+            color: #ffffff !important;
+            border-color: #7dd3fc !important;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.38);
+        }
         .program-tab.guide-tab {
             background-color: rgba(16, 185, 129, 0.12) !important;
             color: #a7f3d0 !important;
@@ -491,6 +506,12 @@
 
             <!-- Kanan: Grup Kontrol Tampilan & Tombol Ekspor -->
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Tombol Cepat Kembali ke Beranda -->
+                <button type="button" id="btn-header-home" onclick="window.showHomeTab()" class="hidden px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 hover:text-white border border-sky-400/30 text-[11px] font-semibold transition flex items-center gap-1.5" title="Kembali ke Halaman Beranda">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">Beranda</span>
+                </button>
+
                 <!-- Kontrol Perbesaran Teks Layar (Aksesibilitas) -->
                 <div class="inline-flex items-center rounded-xl border border-white/15 bg-white/10 p-0.5 text-[11px] font-medium" title="Atur besar tulisan di layar (tidak mengubah hasil PDF/Word)">
                     <button type="button" onclick="changeScreenZoom(-10)" class="px-2 py-1 rounded-lg text-slate-200 hover:bg-white/15 hover:text-white font-bold transition" aria-label="Perkecil tulisan layar">
@@ -590,11 +611,15 @@
                 </div>
 
                 <nav class="flex flex-col gap-1.5" id="program-tabs-container" role="tablist" aria-label="Navigasi Instrumen Monev">
+                    <button type="button" role="tab" onclick="window.showHomeTab()" data-prog="BERANDA" class="program-tab home-tab active px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                        <i class="fa-solid fa-house w-4 text-center shrink-0"></i>
+                        <span class="truncate">Beranda</span>
+                    </button>
                     <button type="button" role="tab" onclick="window.showGuideTab()" data-prog="PANDUAN" class="program-tab guide-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
                         <i class="fa-solid fa-book-open w-4 text-center shrink-0"></i>
                         <span class="truncate">1. Panduan Singkat</span>
                     </button>
-                    <button type="button" role="tab" onclick="window.switchProgram('ASAS', true)" data-prog="ASAS" class="program-tab active px-3 py-2.5 rounded-xl border text-xs font-semibold">
+                    <button type="button" role="tab" onclick="window.switchProgram('ASAS', true)" data-prog="ASAS" class="program-tab px-3 py-2.5 rounded-xl border text-xs font-semibold">
                         <i class="fa-solid fa-file-pen w-4 text-center shrink-0"></i>
                         <span class="truncate">2. ASAS</span>
                     </button>
@@ -638,6 +663,172 @@
 
         <!-- Area Utama Dokumen -->
         <main class="flex-1 min-w-0 px-2 sm:px-6 pt-5">
+            <!-- Wadah Halaman Beranda (Layar Sambutan Awal) -->
+            <div id="home-container" class="max-w-5xl mx-auto mb-8">
+                <!-- Banner Selamat Datang Modern -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b192c] via-[#122b4d] to-[#1e3a8a] text-white p-6 sm:p-9 shadow-xl border border-sky-400/20 mb-6">
+                    <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-sky-400/10 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-10 -bottom-14 w-52 h-52 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                        <div class="space-y-3 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-200 text-xs font-semibold">
+                                <i class="fa-solid fa-sparkles text-amber-300"></i>
+                                <span>Dinas Pendidikan Kabupaten Garut • Jenjang SMP</span>
+                            </div>
+                            <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
+                                Selamat Datang di Aplikasi Instrumen Monev Terpadu SMP
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Perangkat kerja digital pengawas sekolah berbasis regulasi terbaru Kemendikdasmen. Dilengkapi sinkronisasi identitas lintas instrumen, rekomendasi catatan bukti otomatis, pilihan cetak lengkap maupun partisi, serta ekspor presisi ke <strong>Word (.docx)</strong> dan <strong>PDF</strong>.
+                            </p>
+                            <div class="pt-1 flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="window.showGuideTab()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-book-open"></i>
+                                    <span>Buka Panduan Penggunaan</span>
+                                </button>
+                                <button type="button" onclick="window.switchProgram('ASAS', true)" class="px-4 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                    <span>Langsung ke Instrumen ASAS</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hidden sm:flex shrink-0 w-24 h-24 lg:w-28 lg:h-28 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs items-center justify-center shadow-inner">
+                            <i class="fa-solid fa-clipboard-check text-4xl lg:text-5xl text-sky-300"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul Daftar Menu Navigasi -->
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Pilih Menu Panduan atau Instrumen Monev</h3>
+                        <p class="text-xs text-slate-500">Klik salah satu kartu menu di bawah ini untuk memulai</p>
+                    </div>
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                        <i class="fa-solid fa-circle-info text-sky-600"></i>
+                        <span>8 Menu Tersedia</span>
+                    </span>
+                </div>
+
+                <!-- Grid Kartu Navigasi (1. Panduan s.d. 8. Supervisi Pembelajaran) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- 1. Panduan Singkat -->
+                    <button type="button" onclick="window.showGuideTab()" class="group text-left p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/70 hover:from-emerald-100/80 hover:to-teal-100/70 border-2 border-emerald-300 hover:border-emerald-500 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition">
+                                <i class="fa-solid fa-book-open text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">Mulai Di Sini</span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-emerald-700">Menu 1</div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-emerald-900">Panduan Singkat</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Petunjuk praktis pengisian skor, opsi cetak lengkap/partisi &amp; unduh .docx/.pdf.</p>
+                        </div>
+                    </button>
+
+                    <!-- 2. ASAS -->
+                    <button type="button" onclick="window.switchProgram('ASAS', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-file-pen text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 2</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">ASAS</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Monitoring &amp; Evaluasi Asesmen Sumatif Akhir Semester.</p>
+                        </div>
+                    </button>
+
+                    <!-- 3. ASAT -->
+                    <button type="button" onclick="window.switchProgram('ASAT', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-calendar-check text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 3</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">ASAT</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Asesmen Sumatif Akhir Tahun &amp; Kenaikan Kelas VII–VIII.</p>
+                        </div>
+                    </button>
+
+                    <!-- 4. ASAJ (Kelas IX) -->
+                    <button type="button" onclick="window.switchProgram('ASAJ', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-graduation-cap text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 4</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">ASAJ (Kelas IX)</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Asesmen Sumatif Akhir Jenjang &amp; Pleno Kelulusan SMP.</p>
+                        </div>
+                    </button>
+
+                    <!-- 5. Monev TKA -->
+                    <button type="button" onclick="window.switchProgram('TKA', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-laptop-code text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 5</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">Monev TKA</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Tes Kemampuan Akademik SMP (Bahasa Indonesia &amp; Matematika).</p>
+                        </div>
+                    </button>
+
+                    <!-- 6. PPDB / SPMB -->
+                    <button type="button" onclick="window.switchProgram('SPMB', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-user-plus text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 6</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">PPDB / SPMB</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Sistem Penerimaan Murid Baru 4 Jalur (Permendikdasmen No. 3/2025).</p>
+                        </div>
+                    </button>
+
+                    <!-- 7. MPLS Ramah -->
+                    <button type="button" onclick="window.switchProgram('MPLS', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-hands-holding-child text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 7</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">MPLS Ramah</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Masa Pengenalan Lingkungan Sekolah Ramah &amp; Bebas Perpeloncoan.</p>
+                        </div>
+                    </button>
+
+                    <!-- 8. Supervisi Pembelajaran -->
+                    <button type="button" onclick="window.switchProgram('SUPERVISI', true)" class="group text-left p-4 rounded-2xl bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-400 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-2xs group-hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-chalkboard-user text-base"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-100 group-hover:text-blue-800">Menu 8</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-blue-900">Supervisi Pembelajaran</h4>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Supervisi Pembelajaran Mendalam (Perencanaan, Pelaksanaan &amp; Asesmen).</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
             <!-- Wadah Khusus Tab 1: Panduan Singkat Penggunaan Aplikasi -->
             <div id="guide-container" class="hidden paper-sheet paper-portrait p-5 sm:p-9 rounded-xl border border-slate-200/80 mb-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-emerald-700 pb-4 mb-5">
@@ -653,6 +844,10 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="window.showHomeTab()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Beranda</span>
+                        </button>
                         <button type="button" onclick="downloadGuideDocx()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                             <i class="fa-solid fa-file-word"></i>
                             <span>Unduh Panduan (.docx)</span>
@@ -710,6 +905,18 @@
 
             <div id="document-container" class="paper-sheet paper-portrait p-4 sm:p-9 rounded-xl border border-slate-200/80">
             
+            <!-- Bilah Navigasi Cepat Kembali ke Beranda (Hanya tampil di layar, tidak ikut dicetak) -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+                <button type="button" onclick="window.showHomeTab()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-900 border border-slate-200 hover:border-blue-300 text-xs font-semibold transition">
+                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                    <i class="fa-solid fa-house text-blue-700"></i>
+                    <span>Kembali ke Beranda</span>
+                </button>
+                <span id="active-instrument-breadcrumb" class="text-[11px] font-semibold text-slate-500">
+                    Beranda / Instrumen Monev
+                </span>
+            </div>
+
             <!-- Kop Resmi Dinas Pendidikan Kabupaten Garut -->
             <div id="kop-dinas-garut" class="border-b-[3px] border-double border-slate-900 pb-3 mb-5">
                 <div class="flex items-center justify-between gap-3 sm:gap-5 px-1 sm:px-3">
@@ -1705,6 +1912,7 @@
 
         // State Aplikasi
         let activeProgramKey = "ASAS";
+        let isHomeTabOpen = true;
         let isGuideTabOpen = false;
         let currentOrientation = "portrait";
         let currentExportScope = "all"; // 'all' (Lengkap Aspek 1-4) atau 'plan_exec' (Partisi Aspek 1 & 3)
@@ -1840,11 +2048,42 @@
             showToast("Ukuran tampilan tulisan dikembalikan ke 100%.");
         };
 
-        // Membuka Tab 1: Panduan Singkat Penggunaan Aplikasi
-        window.showGuideTab = function() {
-            if (!isGuideTabOpen && activeProgramKey) {
+        // Membuka Halaman Beranda (Layar Sambutan Awal)
+        window.showHomeTab = function(triggerAutoHide = true) {
+            if (!isHomeTabOpen && !isGuideTabOpen && activeProgramKey) {
                 saveLocalDraftForProgram(activeProgramKey);
             }
+            isHomeTabOpen = true;
+            isGuideTabOpen = false;
+
+            document.querySelectorAll("#program-tabs-container .program-tab").forEach(btn => {
+                const isMatch = btn.dataset.prog === "BERANDA";
+                btn.classList.toggle("active", isMatch);
+                btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+            });
+
+            document.getElementById("document-container").classList.add("hidden");
+            document.getElementById("guide-container").classList.add("hidden");
+            document.getElementById("home-container").classList.remove("hidden");
+            const headerHomeBtn = document.getElementById("btn-header-home");
+            if (headerHomeBtn) headerHomeBtn.classList.add("hidden");
+
+            const previewEl = document.getElementById("filename-preview");
+            if (previewEl) {
+                previewEl.textContent = "Pilih menu Panduan atau Instrumen Monev untuk mulai bekerja";
+            }
+            document.title = "Beranda — Instrumen Monev Terpadu SMP";
+            if (triggerAutoHide) {
+                autoHideSidebarIfEnabled();
+            }
+        };
+
+        // Membuka Tab 1: Panduan Singkat Penggunaan Aplikasi
+        window.showGuideTab = function() {
+            if (!isHomeTabOpen && !isGuideTabOpen && activeProgramKey) {
+                saveLocalDraftForProgram(activeProgramKey);
+            }
+            isHomeTabOpen = false;
             isGuideTabOpen = true;
 
             document.querySelectorAll("#program-tabs-container .program-tab").forEach(btn => {
@@ -1856,8 +2095,11 @@
                 }
             });
 
+            document.getElementById("home-container").classList.add("hidden");
             document.getElementById("document-container").classList.add("hidden");
             document.getElementById("guide-container").classList.remove("hidden");
+            const headerHomeBtn = document.getElementById("btn-header-home");
+            if (headerHomeBtn) headerHomeBtn.classList.remove("hidden");
 
             const previewEl = document.getElementById("filename-preview");
             if (previewEl) {
@@ -1951,16 +2193,24 @@
             try {
                 if (!MONEV_PROGRAMS[progKey]) return;
 
-                if (!isGuideTabOpen && saveCurrentFirst && activeProgramKey && activeProgramKey !== progKey) {
+                if (!isHomeTabOpen && !isGuideTabOpen && saveCurrentFirst && activeProgramKey && activeProgramKey !== progKey) {
                     saveLocalDraftForProgram(activeProgramKey);
                 }
 
+                isHomeTabOpen = false;
                 isGuideTabOpen = false;
+                document.getElementById("home-container").classList.add("hidden");
                 document.getElementById("guide-container").classList.add("hidden");
                 document.getElementById("document-container").classList.remove("hidden");
+                const headerHomeBtn = document.getElementById("btn-header-home");
+                if (headerHomeBtn) headerHomeBtn.classList.remove("hidden");
 
                 activeProgramKey = progKey;
                 const prog = MONEV_PROGRAMS[progKey];
+                const breadcrumbEl = document.getElementById("active-instrument-breadcrumb");
+                if (breadcrumbEl) {
+                    breadcrumbEl.textContent = `Beranda / Instrumen ${prog.code}`;
+                }
 
                 document.querySelectorAll("#program-tabs-container .program-tab").forEach(btn => {
                     const isMatch = btn.dataset.prog === progKey;
@@ -2115,6 +2365,7 @@
             }
 
             window.switchProgram("ASAS", false);
+            window.showHomeTab(false);
 
             document.getElementById("document-container").addEventListener("input", () => {
                 saveSharedIdentity();
@@ -2558,7 +2809,7 @@
         }
 
         function updateFilenamePreview() {
-            if (isGuideTabOpen) return;
+            if (isHomeTabOpen || isGuideTabOpen) return;
             const baseName = generateSmartBaseFilename();
             const previewEl = document.getElementById("filename-preview");
             if (previewEl) {
@@ -2585,6 +2836,10 @@
 
         // Fungsi Cetak / Simpan sebagai PDF dengan Penamaan File Otomatis
         window.printAsPdf = function() {
+            if (isHomeTabOpen) {
+                showToast("Silakan pilih salah satu menu instrumen atau panduan terlebih dahulu sebelum mencetak.", true);
+                return;
+            }
             if (isGuideTabOpen) {
                 document.title = "Panduan_Singkat_Penggunaan_Aplikasi_Monev_SMP";
                 window.print();
@@ -2649,6 +2904,10 @@
 
         // Generator File Microsoft Word (.DOCX) Asli — Presisi 3 Halaman Portrait (Lengkap) atau 2 Halaman (Partisi)
         async function downloadWordDocx() {
+            if (isHomeTabOpen) {
+                showToast("Silakan buka menu Panduan atau pilih salah satu menu instrumen terlebih dahulu.", true);
+                return;
+            }
             if (isGuideTabOpen) {
                 return window.downloadGuideDocx();
             }
