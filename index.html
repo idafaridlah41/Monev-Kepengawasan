@@ -569,7 +569,7 @@
                     <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-50 to-sky-50/50 border border-cyan-200/80 md:col-span-2">
                         <div class="w-8 h-8 rounded-xl bg-cyan-600 text-white font-bold flex items-center justify-center mb-3 shadow-xs">5</div>
                         <h3 class="font-bold text-cyan-950 mb-1.5">Unggah Folder / Tautkan Link Bukti Fisik per Menu Navigasi</h3>
-                        <p class="text-slate-700 text-xs leading-relaxed">Pada setiap halaman instrumen (Baris 10 Identitas &amp; Kolom Bukti/Tautan pada tabel indikator), Anda dapat langsung menempelkan <strong>tautan Google Drive / Cloud</strong> atau memilih <strong>folder bukti fisik dari perangkat</strong>. Seluruh tautan otomatis tercetak pada hasil ekspor Word (<code>.docx</code>) dan direkap di halaman Beranda.</p>
+                        <p class="text-slate-700 text-xs leading-relaxed">Pada setiap halaman instrumen (Baris 10 Identitas), tersedia <strong>1 kolom khusus</strong> untuk menempelkan tautan Google Drive / Cloud atau memilih folder bukti fisik dari perangkat yang mewakili seluruh kegiatan pada halaman tersebut. Seluruh tautan otomatis tercetak pada hasil ekspor Word (<code>.docx</code>) dan direkap di halaman Beranda.</p>
                     </div>
                 </div>
             </div>
@@ -1987,46 +1987,35 @@
                             </select>
                             <div id="note-asp-${asp.num}-row-${idx + 1}" contenteditable="true" data-placeholder="Tuliskan catatan bukti faktual..." class="text-xs leading-snug"></div>
                         </td>
-                        <td>
-                            <div class="no-print flex items-center gap-1 mb-1">
-                                <input type="url" id="link-input-asp-${asp.num}-row-${idx + 1}" oninput="syncIndicatorEvidenceDisplay(${asp.num}, ${idx + 1})" placeholder="Link Drive / Bukti..." class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[11px] focus:outline-none focus:border-blue-500">
-                                <label class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 cursor-pointer shrink-0 text-[11px]" title="Pilih Folder / File Bukti">
-                                    <i class="fa-solid fa-folder-open"></i>
-                                    <input type="file" webkitdirectory directory multiple class="hidden" onchange="handleIndicatorFolderSelect(this, ${asp.num}, ${idx + 1})">
-                                </label>
-                            </div>
-                            <div id="link-display-asp-${asp.num}-row-${idx + 1}" contenteditable="true" data-placeholder="Tautan / Folder..." class="text-[11px] text-blue-800 break-all leading-tight"></div>
-                        </td>
                     </tr>`;
                 });
 
-                sec.innerHTML = `
-                    <div class="bg-blue-950 text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-xs sm:text-sm font-bold tracking-wide">${aspTitle}</h3>
-                        <div class="no-print flex items-center gap-1.5 text-[11px]">
-                            <button type="button" onclick="fillAspectAllFour(${asp.num})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
-                                <i class="fa-solid fa-check-double mr-1"></i>Isi Semua Skor 4
-                            </button>
-                            <button type="button" onclick="clearAspectScores(${asp.num})" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-600 text-slate-200 hover:text-white font-medium transition">
-                                <i class="fa-solid fa-eraser mr-1"></i>Hapus Skor
-                            </button>
+                    sec.innerHTML = `
+                        <div class="bg-blue-950 text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xs sm:text-sm font-bold tracking-wide">${aspTitle}</h3>
+                            <div class="no-print flex items-center gap-1.5 text-[11px]">
+                                <button type="button" onclick="fillAspectAllFour(${asp.num})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
+                                    <i class="fa-solid fa-check-double mr-1"></i>Isi Semua Skor 4
+                                </button>
+                                <button type="button" onclick="clearAspectScores(${asp.num})" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-600 text-slate-200 hover:text-white font-medium transition">
+                                    <i class="fa-solid fa-eraser mr-1"></i>Hapus Skor
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <table class="monev-table text-xs">
-                        <thead>
-                            <tr>
-                                <th style="width: 5%;">No.</th>
-                                <th style="width: 37%;">Indikator yang Dinilai</th>
-                                <th style="width: 11%;">Skor (1–4)</th>
-                                <th style="width: 29%;">Catatan Bukti Faktual</th>
-                                <th style="width: 18%;">Folder / Link Bukti</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rowsHtml}
-                        </tbody>
-                    </table>
-                `;
+                        <table class="monev-table text-xs">
+                            <thead>
+                                <tr>
+                                    <th style="width: 6%;">No.</th>
+                                    <th style="width: 44%;">Indikator yang Dinilai</th>
+                                    <th style="width: 12%;">Skor (1–4)</th>
+                                    <th style="width: 38%;">Catatan Bukti Faktual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                    `;
                 container.appendChild(sec);
             });
 
@@ -2086,10 +2075,6 @@
                 const rowNum = sel.getAttribute("data-row");
                 const noteEl = document.getElementById(`note-asp-${aspNum}-row-${rowNum}`);
                 if (noteEl) noteEl.innerHTML = "";
-                const linkInput = document.getElementById(`link-input-asp-${aspNum}-row-${rowNum}`);
-                const linkDisp = document.getElementById(`link-display-asp-${aspNum}-row-${rowNum}`);
-                if (linkInput) linkInput.value = "";
-                if (linkDisp) linkDisp.innerHTML = "";
             });
             recalculateScores();
             showToast(`Skor dan catatan Aspek ${aspNum} dikosongkan.`);
@@ -2183,29 +2168,6 @@
             persistProgramEvidences();
             updateProgramEvidenceUI(currentProgramKey);
             showToast("Tautan / folder bukti fisik pada instrumen ini dikosongkan.");
-        }
-
-        function syncIndicatorEvidenceDisplay(aspNum, rowNum) {
-            const inp = document.getElementById(`link-input-asp-${aspNum}-row-${rowNum}`);
-            const disp = document.getElementById(`link-display-asp-${aspNum}-row-${rowNum}`);
-            if (!inp || !disp) return;
-            const val = inp.value.trim();
-            disp.textContent = val;
-        }
-
-        function handleIndicatorFolderSelect(input, aspNum, rowNum) {
-            const files = Array.from(input.files || []);
-            if (files.length === 0) return;
-            const firstPath = files[0].webkitRelativePath || files[0].name;
-            const folderName = firstPath.includes("/") ? firstPath.split("/")[0] : files[0].name;
-            const disp = document.getElementById(`link-display-asp-${aspNum}-row-${rowNum}`);
-            if (disp) {
-                const existing = disp.innerText.trim();
-                const tag = `Folder: ${folderName} (${files.length} file)`;
-                disp.textContent = existing ? `${existing} | ${tag}` : tag;
-            }
-            showToast(`Folder "${folderName}" ditautkan pada Aspek ${aspNum} No. ${rowNum}.`);
-            input.value = "";
         }
 
         function getProgramEvidenceSummaryText(key) {
@@ -2386,7 +2348,6 @@
         function saveCurrentDraft() {
             const selects = {};
             const notes = {};
-            const links = {};
             document.querySelectorAll("select.score-select").forEach(sel => {
                 const a = sel.getAttribute("data-aspect");
                 const r = sel.getAttribute("data-row");
@@ -2395,17 +2356,13 @@
             document.querySelectorAll("[id^='note-asp-']").forEach(el => {
                 notes[el.id] = el.innerHTML;
             });
-            document.querySelectorAll("[id^='link-display-asp-']").forEach(el => {
-                links[el.id] = el.innerHTML;
-            });
             programDrafts[currentProgramKey] = {
                 koordinator: document.getElementById("id-koordinator")?.innerHTML || "",
                 sasaran: document.getElementById("id-sasaran")?.innerHTML || "",
                 tglPelaksanaan: document.getElementById("id-tgl-pelaksanaan")?.innerHTML || "",
                 catatanAkhir: document.getElementById("catatan-pengawas-akhir")?.innerHTML || "",
                 selects,
-                notes,
-                links
+                notes
             };
         }
 
@@ -2439,15 +2396,6 @@
             Object.entries(draft.notes || {}).forEach(([id, html]) => {
                 const el = document.getElementById(id);
                 if (el && html) el.innerHTML = html;
-            });
-            Object.entries(draft.links || {}).forEach(([id, html]) => {
-                const el = document.getElementById(id);
-                if (el && html) {
-                    el.innerHTML = html;
-                    const suffix = id.replace("link-display-", "");
-                    const inp = document.getElementById("link-input-" + suffix);
-                    if (inp && el.innerText.trim().startsWith("http")) inp.value = el.innerText.trim();
-                }
             });
         }
 
@@ -2767,15 +2715,12 @@
 
             const scores = {};
             const notes = {};
-            const indicatorLinks = {};
             [1, 2, 3, 4].forEach(a => {
                 for (let r = 1; r <= 6; r++) {
                     const sel = document.querySelector(`select.score-select[data-aspect="${a}"][data-row="${r}"]`);
                     const noteEl = document.getElementById(`note-asp-${a}-row-${r}`);
-                    const linkEl = document.getElementById(`link-display-asp-${a}-row-${r}`);
                     scores[`${a}-${r}`] = sel ? sel.value : "";
                     notes[`${a}-${r}`] = noteEl ? noteEl.innerHTML : "";
-                    indicatorLinks[`${a}-${r}`] = linkEl ? linkEl.innerHTML : "";
                 }
             });
 
@@ -2842,7 +2787,6 @@
                 },
                 scores,
                 notes,
-                indicatorLinks,
                 temuan: {
                     f1: document.getElementById("temuan-1-faktual")?.innerHTML || "",
                     r1: document.getElementById("temuan-1-rekom")?.innerHTML || "",
@@ -3097,16 +3041,6 @@
                     if (el) el.innerHTML = html || "";
                 });
 
-                Object.entries(p.indicatorLinks || {}).forEach(([k, html]) => {
-                    const [a, r] = k.split("-");
-                    const el = document.getElementById(`link-display-asp-${a}-row-${r}`);
-                    const inp = document.getElementById(`link-input-asp-${a}-row-${r}`);
-                    if (el) {
-                        el.innerHTML = html || "";
-                        if (inp && el.innerText.trim().startsWith("http")) inp.value = el.innerText.trim();
-                    }
-                });
-
                 if (p.programEvidence) {
                     programEvidences[p.currentProgramKey || currentProgramKey] = p.programEvidence;
                     persistProgramEvidences();
@@ -3178,63 +3112,63 @@
         }
 
         function startNewMonevSession() {
-            currentSessionId = "";
-            updateSessionBadge();
-            confirmResetActiveForm();
             closeHistoryModal();
-            showView("form");
-            showToast("Sesi Monev baru siap diisi.");
+            confirmResetActiveForm();
+            showToast("Sesi baru siap diisi.");
         }
 
-        // =========================================================================
-        // 9. PENAMAAN FILE OTOMATIS, CETAK PDF & EKSPOR WORD (.DOCX) PRESISI
-        // =========================================================================
-        function buildSmartFilename(ext) {
+        function sanitizeFilenamePart(str) {
+            return String(str || "")
+                .replace(/[^a-zA-Z0-9\s-]/g, "")
+                .trim()
+                .replace(/\s+/g, "_");
+        }
+
+        function buildSmartFilename(ext = "docx") {
             const prog = programsData[currentProgramKey] || programsData.asas;
             const code = applyTermFilter(prog.code);
-            const scopeTag = currentOutputMode === "lengkap" ? "Lengkap_3Hal"
-                : currentOutputMode === "aspek12" ? "Aspek1_2_2Hal"
-                : currentOutputMode === "aspek123" ? "Aspek1_3_2Hal"
-                : "Aspek1dan3_2Hal";
-            const sekolah = (document.getElementById("id-nama-sekolah")?.innerText || "")
-                .trim().replace(/[^a-zA-Z0-9\s]/g, "").replace(/\s+/g, "_");
-            const parts = ["Instrumen_Monev", code, "SMP", scopeTag];
-            if (sekolah) parts.push(sekolah);
-            return parts.join("_") + "." + ext;
+            const modeTagMap = {
+                partisi: "Aspek1_3_2Hal",
+                aspek12: "Aspek1_2_2Hal",
+                aspek123: "Aspek1_3_Padat",
+                lengkap: "Lengkap_3Hal"
+            };
+            const modeTag = modeTagMap[currentOutputMode] || "2Hal";
+            const rawSekolah = document.getElementById("id-nama-sekolah")?.innerText.trim() || "";
+            const cleanSekolah = sanitizeFilenamePart(rawSekolah);
+            const base = cleanSekolah
+                ? `Instrumen_Monev_${code}_SMP_${cleanSekolah}_${modeTag}`
+                : `Instrumen_Monev_${code}_SMP_${modeTag}`;
+            return `${base}.${ext}`;
         }
 
         function updateFilenamePreview() {
             const el = document.getElementById("filename-preview");
-            if (el) el.textContent = buildSmartFilename("docx");
+            if (el) {
+                el.textContent = buildSmartFilename("docx");
+            }
         }
 
         function printWithSmartTitle() {
-            const oldTitle = document.title;
-            if (currentView === "home") {
-                document.title = "Daftar_9_Instrumen_Monev_Terpadu_SMP_Disdik_Garut";
-                window.print();
-                setTimeout(() => { document.title = oldTitle; }, 600);
-                return;
-            }
-            if (currentView === "guide") {
-                printGuidePdf();
-                return;
-            }
+            const origTitle = document.title;
             document.title = buildSmartFilename("pdf").replace(/\.pdf$/i, "");
             window.print();
-            setTimeout(() => { document.title = oldTitle; }, 600);
+            setTimeout(() => {
+                document.title = origTitle;
+            }, 500);
         }
 
         function printGuidePdf() {
-            if (currentView !== "guide") showView("guide");
-            const oldTitle = document.title;
-            document.title = "Panduan_Penggunaan_Aplikasi_Monev_Terpadu_SMP";
+            const origTitle = document.title;
+            document.title = "Panduan_Penggunaan_Aplikasi_Monev_SMP";
             window.print();
-            setTimeout(() => { document.title = oldTitle; }, 600);
+            setTimeout(() => {
+                document.title = origTitle;
+            }, 500);
         }
 
-        async function buildKopGarutDocxElements() {
-            const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ImageRun } = window.docx;
+        async function buildKopGarutDocxElements(contentWidthDxa = 10466) {
+            const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ImageRun, TableLayoutType } = window.docx;
             const logoPngDataUrl = await renderGarutLogoPngDataUrl(200);
             const borderNone = { style: BorderStyle.NONE, size: 0, color: "auto" };
 
@@ -3253,15 +3187,20 @@
                     bottom: { style: BorderStyle.DOUBLE, size: 12, color: "0f172a" }
                 };
 
+                const colLogo = Math.round(contentWidthDxa * 0.14);
+                const colText = contentWidthDxa - colLogo;
+
                 return [
                     new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        width: { size: contentWidthDxa, type: WidthType.DXA },
+                        layout: TableLayoutType.FIXED,
+                        columnWidths: [colLogo, colText],
                         rows: [
                             new TableRow({
                                 cantSplit: true,
                                 children: [
                                     new TableCell({
-                                        width: { size: 15, type: WidthType.PERCENTAGE },
+                                        width: { size: colLogo, type: WidthType.DXA },
                                         borders: kopBorders,
                                         verticalAlign: "center",
                                         margins: { top: 0, bottom: 70, left: 20, right: 40 },
@@ -3272,17 +3211,17 @@
                                                 children: [
                                                     new ImageRun({
                                                         data: imgBytes,
-                                                        transformation: { width: 58, height: 60 }
+                                                        transformation: { width: 54, height: 56 }
                                                     })
                                                 ]
                                             })
                                         ]
                                     }),
                                     new TableCell({
-                                        width: { size: 85, type: WidthType.PERCENTAGE },
+                                        width: { size: colText, type: WidthType.DXA },
                                         borders: kopBorders,
                                         verticalAlign: "center",
-                                        margins: { top: 0, bottom: 70, left: 20, right: 60 },
+                                        margins: { top: 0, bottom: 70, left: 20, right: 40 },
                                         children: [
                                             new Paragraph({
                                                 alignment: AlignmentType.CENTER,
@@ -3341,41 +3280,60 @@
             }
 
             try {
-                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, PageBreak, TabStopType, HeightRule } = window.docx;
+                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, PageBreak, HeightRule, TableLayoutType, PageOrientation } = window.docx;
 
                 const prog = programsData[currentProgramKey];
                 const isFullMode = currentOutputMode === "lengkap";
                 const activeAspects = getSelectedAspectsList();
                 const blankoStyle = document.getElementById("blanko-note-mode")?.value || "empty";
+                const isLandscape = currentOrientation === "landscape";
+
+                // Ukuran Kertas A4 dalam DXA (Twips): Portrait 11906 x 16838, Landscape 16838 x 11906
+                const pageW = isLandscape ? 16838 : 11906;
+                const pageH = isLandscape ? 11906 : 16838;
+                const marginX = 680; // ~1.2 cm kiri & kanan agar lega di Google Docs HP
+                const marginY = 620; // ~1.1 cm atas & bawah
+                const contentW = pageW - (marginX * 2); // 10546 DXA (Portrait) / 15478 DXA (Landscape)
+
+                // Helper konversi persentase ke lebar DXA eksak
+                const pctToDxa = (pctArr) => {
+                    const widths = pctArr.map(p => Math.floor((p / 100) * contentW));
+                    const sum = widths.reduce((a, b) => a + b, 0);
+                    widths[widths.length - 1] += (contentW - sum);
+                    return widths;
+                };
 
                 const borderSolid = { style: BorderStyle.SINGLE, size: 6, color: "334155" };
+                const borderNone = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
                 const cellBorders = { top: borderSolid, bottom: borderSolid, left: borderSolid, right: borderSolid };
+                const noBorders = { top: borderNone, bottom: borderNone, left: borderNone, right: borderNone };
 
                 const makeCell = (text, opts = {}) => {
                     const runs = Array.isArray(text) ? text : [new TextRun({
                         text: String(text ?? ""),
                         bold: !!opts.bold,
                         italics: !!opts.italic,
-                        size: opts.size || 19,
+                        underline: opts.underline ? {} : undefined,
+                        size: opts.size || 18,
                         color: opts.color || "0f172a",
                         font: "Calibri"
                     })];
                     return new TableCell({
-                        width: opts.width ? { size: opts.width, type: WidthType.PERCENTAGE } : undefined,
+                        width: opts.widthDxa ? { size: opts.widthDxa, type: WidthType.DXA } : undefined,
                         columnSpan: opts.colSpan || 1,
-                        borders: cellBorders,
+                        borders: opts.noBorder ? noBorders : cellBorders,
                         shading: opts.fill ? { fill: opts.fill } : undefined,
                         verticalAlign: "center",
-                        margins: { top: opts.padY || 55, bottom: opts.padY || 55, left: 90, right: 90 },
+                        margins: { top: opts.padY ?? 48, bottom: opts.padY ?? 48, left: opts.padX ?? 75, right: opts.padX ?? 75 },
                         children: [new Paragraph({
                             alignment: opts.align || AlignmentType.LEFT,
-                            spacing: { before: 0, after: 0, line: 230 },
+                            spacing: { before: 0, after: 0, line: 225 },
                             children: runs
                         })]
                     });
                 };
 
-                const page1Children = await buildKopGarutDocxElements();
+                const page1Children = await buildKopGarutDocxElements(contentW);
                 const namaSekolah = document.getElementById("id-nama-sekolah")?.innerText.trim() || "..................................................";
                 const npsn = document.getElementById("id-npsn")?.innerText.trim() || "................";
                 const kec = document.getElementById("id-kecamatan")?.innerText.trim() || "....................................";
@@ -3392,18 +3350,18 @@
                 page1Children.push(
                     new Paragraph({
                         alignment: AlignmentType.CENTER,
-                        spacing: { before: 100, after: 20 },
-                        children: [new TextRun({ text: applyTermFilter(prog.title), bold: true, size: 22, font: "Calibri" })]
+                        spacing: { before: 90, after: 15 },
+                        children: [new TextRun({ text: applyTermFilter(prog.title), bold: true, size: 21, font: "Calibri" })]
                     }),
                     new Paragraph({
                         alignment: AlignmentType.CENTER,
-                        spacing: { before: 0, after: 20 },
-                        children: [new TextRun({ text: "JENJANG SEKOLAH MENENGAH PERTAMA (SMP) • TAHUN PELAJARAN 2026/2027", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
+                        spacing: { before: 0, after: 15 },
+                        children: [new TextRun({ text: "JENJANG SEKOLAH MENENGAH PERTAMA (SMP) • TAHUN PELAJARAN 2026/2027", bold: true, size: 18, color: "1e3a8a", font: "Calibri" })]
                     }),
                     new Paragraph({
                         alignment: AlignmentType.CENTER,
-                        spacing: { before: 0, after: 90 },
-                        children: [new TextRun({ text: prog.reg, italics: true, size: 17, color: "475569", font: "Calibri" })]
+                        spacing: { before: 0, after: 75 },
+                        children: [new TextRun({ text: prog.reg, italics: true, size: 16, color: "475569", font: "Calibri" })]
                     })
                 );
 
@@ -3422,8 +3380,9 @@
                 }
 
                 page1Children.push(new Paragraph({
-                    spacing: { before: 40, after: 40 },
-                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 20, color: "1e3a8a", font: "Calibri" })]
+                    keepNext: true,
+                    spacing: { before: 30, after: 35 },
+                    children: [new TextRun({ text: "A. IDENTITAS SEKOLAH BINAAN & PELAKSANAAN", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
                 }));
 
                 const idRows = [
@@ -3439,39 +3398,42 @@
                     ["10. Folder / Link Bukti Fisik Kegiatan", getProgramEvidenceSummaryText(currentProgramKey) || "........................................................................"]
                 ];
 
+                const idColWidths = pctToDxa([35, 65]);
                 page1Children.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE },
+                    width: { size: contentW, type: WidthType.DXA },
+                    layout: TableLayoutType.FIXED,
+                    columnWidths: idColWidths,
                     rows: idRows.map(r => new TableRow({
                         cantSplit: true,
                         children: [
-                            makeCell(r[0], { width: 35, bold: true, fill: "f8fafc", size: 18, padY: 42 }),
-                            makeCell(r[1], { width: 65, size: 18, padY: 42 })
+                            makeCell(r[0], { widthDxa: idColWidths[0], bold: true, fill: "f8fafc", size: 17, padY: 38 }),
+                            makeCell(r[1], { widthDxa: idColWidths[1], size: 17, padY: 38 })
                         ]
                     }))
                 }));
 
                 page1Children.push(new Paragraph({
-                    spacing: { before: 60, after: 60 },
+                    spacing: { before: 55, after: 55 },
                     children: [
-                        new TextRun({ text: "B. PETUNJUK PENSKORAN: ", bold: true, size: 18, color: "1e3a8a", font: "Calibri" }),
-                        new TextRun({ text: "4 = Sangat Baik/Lengkap; 3 = Baik/Sebagian Besar; 2 = Cukup/Perlu Perbaikan; 1 = Kurang/Belum Tersedia; NA = Tidak Relevan.", size: 18, font: "Calibri" })
+                        new TextRun({ text: "B. PETUNJUK PENSKORAN: ", bold: true, size: 17, color: "1e3a8a", font: "Calibri" }),
+                        new TextRun({ text: "4 = Sangat Baik/Lengkap; 3 = Baik/Sebagian Besar; 2 = Cukup/Perlu Perbaikan; 1 = Kurang/Belum Tersedia; NA = Tidak Relevan.", size: 17, font: "Calibri" })
                     ]
                 }));
 
+                const aspColWidths = pctToDxa([6, 46, 13, 35]);
                 const buildAspectBlock = (aspNum, compact = false) => {
                     const asp = prog.aspects.find(a => a.num === aspNum);
                     if (!asp) return [];
-                    const fontSize = compact ? 17 : 18;
-                    const padY = compact ? 38 : 52;
+                    const fontSize = compact ? 16 : 17;
+                    const padY = compact ? 34 : 46;
                     const headerRow = new TableRow({
                         tableHeader: true,
                         cantSplit: true,
                         children: [
-                            makeCell("No.", { width: 5, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Indikator yang Dinilai", { width: 37, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Skor (1–4/NA)", { width: 12, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Catatan Bukti Faktual", { width: 28, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Folder / Link Bukti", { width: 18, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY })
+                            makeCell("No.", { widthDxa: aspColWidths[0], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Indikator yang Dinilai", { widthDxa: aspColWidths[1], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Skor (1–4/NA)", { widthDxa: aspColWidths[2], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Catatan Bukti Faktual", { widthDxa: aspColWidths[3], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY })
                         ]
                     });
 
@@ -3479,19 +3441,16 @@
                         const sel = document.querySelector(`select.score-select[data-aspect="${aspNum}"][data-row="${idx + 1}"]`);
                         const scoreVal = sel && sel.value ? sel.value : "1 · 2 · 3 · 4";
                         const noteRaw = document.getElementById(`note-asp-${aspNum}-row-${idx + 1}`)?.innerText.trim() || "";
-                        const noteFinal = noteRaw || (blankoStyle === "dotted" ? "................................................" : "");
-                        const linkRaw = document.getElementById(`link-display-asp-${aspNum}-row-${idx + 1}`)?.innerText.trim() || "";
-                        const linkFinal = linkRaw || (blankoStyle === "dotted" ? "............................" : "");
+                        const noteFinal = noteRaw || (blankoStyle === "dotted" ? "............................................................" : "");
 
                         return new TableRow({
                             cantSplit: true,
-                            height: { value: compact ? 360 : 440, rule: HeightRule.ATLEAST },
+                            height: { value: compact ? 340 : 410, rule: HeightRule.ATLEAST },
                             children: [
-                                makeCell(String(idx + 1), { width: 5, align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
-                                makeCell(applyTermFilter(item.text), { width: 37, size: fontSize, padY }),
-                                makeCell(scoreVal, { width: 12, align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
-                                makeCell(noteFinal, { width: 28, size: fontSize, padY }),
-                                makeCell(linkFinal, { width: 18, size: fontSize - 1, color: "1e40af", padY })
+                                makeCell(String(idx + 1), { widthDxa: aspColWidths[0], align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
+                                makeCell(applyTermFilter(item.text), { widthDxa: aspColWidths[1], size: fontSize, padY }),
+                                makeCell(scoreVal, { widthDxa: aspColWidths[2], align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
+                                makeCell(noteFinal, { widthDxa: aspColWidths[3], size: fontSize, padY })
                             ]
                         });
                     });
@@ -3499,11 +3458,13 @@
                     return [
                         new Paragraph({
                             keepNext: true,
-                            spacing: { before: compact ? 65 : 80, after: 30 },
-                            children: [new TextRun({ text: applyTermFilter(asp.title), bold: true, size: compact ? 18 : 20, color: "1e3a8a", font: "Calibri" })]
+                            spacing: { before: compact ? 55 : 70, after: 28 },
+                            children: [new TextRun({ text: applyTermFilter(asp.title), bold: true, size: compact ? 18 : 19, color: "1e3a8a", font: "Calibri" })]
                         }),
                         new Table({
-                            width: { size: 100, type: WidthType.PERCENTAGE },
+                            width: { size: contentW, type: WidthType.DXA },
+                            layout: TableLayoutType.FIXED,
+                            columnWidths: aspColWidths,
                             rows: [headerRow, ...bodyRows]
                         })
                     ];
@@ -3517,13 +3478,11 @@
                 extraPagesChildren.push(new Paragraph({ children: [new PageBreak()] }));
 
                 if (isFullMode) {
-                    // Mode Lengkap: Halaman 2 berisi Aspek 2, 3, 4 padat presisi; Halaman 3 berisi Rekap, Temuan, RTL & Tanda Tangan
                     extraPagesChildren.push(...buildAspectBlock(2, true));
                     extraPagesChildren.push(...buildAspectBlock(3, true));
                     extraPagesChildren.push(...buildAspectBlock(4, true));
                     extraPagesChildren.push(new Paragraph({ children: [new PageBreak()] }));
                 } else {
-                    // Mode 2 Halaman: Halaman 2 berisi aspek lanjutan (Aspek 2 atau Aspek 3 atau Aspek 2 & 3)
                     activeAspects.filter(n => n !== 1).forEach(n => {
                         extraPagesChildren.push(...buildAspectBlock(n, activeAspects.length >= 3));
                     });
@@ -3532,19 +3491,20 @@
                 // Bagian C Rekapitulasi
                 extraPagesChildren.push(new Paragraph({
                     keepNext: true,
-                    spacing: { before: 80, after: 35 },
-                    children: [new TextRun({ text: "C. REKAPITULASI SKOR & PREDIKAT CAPAIAN", bold: true, size: 20, color: "1e3a8a", font: "Calibri" })]
+                    spacing: { before: 70, after: 30 },
+                    children: [new TextRun({ text: "C. REKAPITULASI SKOR & PREDIKAT CAPAIAN", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
                 }));
 
+                const recapColWidths = pctToDxa([50, 15, 15, 20]);
                 const recapRows = [
                     new TableRow({
                         tableHeader: true,
                         cantSplit: true,
                         children: [
-                            makeCell("Komponen / Aspek Penilaian", { width: 50, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 45 }),
-                            makeCell("Skor Diperoleh", { width: 15, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 45 }),
-                            makeCell("Skor Maksimal", { width: 15, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 45 }),
-                            makeCell("Persentase", { width: 20, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 45 })
+                            makeCell("Komponen / Aspek Penilaian", { widthDxa: recapColWidths[0], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 40 }),
+                            makeCell("Skor Diperoleh", { widthDxa: recapColWidths[1], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 40 }),
+                            makeCell("Skor Maksimal", { widthDxa: recapColWidths[2], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 40 }),
+                            makeCell("Persentase", { widthDxa: recapColWidths[3], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 40 })
                         ]
                     })
                 ];
@@ -3557,10 +3517,10 @@
                     recapRows.push(new TableRow({
                         cantSplit: true,
                         children: [
-                            makeCell(lbl, { width: 50, size: 18, padY: 40 }),
-                            makeCell(o, { width: 15, align: AlignmentType.CENTER, bold: true, size: 18, padY: 40 }),
-                            makeCell(m, { width: 15, align: AlignmentType.CENTER, size: 18, padY: 40 }),
-                            makeCell(p, { width: 20, align: AlignmentType.CENTER, bold: true, size: 18, padY: 40 })
+                            makeCell(lbl, { widthDxa: recapColWidths[0], size: 17, padY: 36 }),
+                            makeCell(o, { widthDxa: recapColWidths[1], align: AlignmentType.CENTER, bold: true, size: 17, padY: 36 }),
+                            makeCell(m, { widthDxa: recapColWidths[2], align: AlignmentType.CENTER, size: 17, padY: 36 }),
+                            makeCell(p, { widthDxa: recapColWidths[3], align: AlignmentType.CENTER, bold: true, size: 17, padY: 36 })
                         ]
                     }));
                 });
@@ -3569,23 +3529,25 @@
                     new TableRow({
                         cantSplit: true,
                         children: [
-                            makeCell("TOTAL CAPAIAN KESELURUHAN", { width: 50, bold: true, fill: "eff6ff", size: 18, padY: 42 }),
-                            makeCell(document.getElementById("recap-obt-total")?.textContent || "0", { width: 15, align: AlignmentType.CENTER, bold: true, fill: "eff6ff", size: 18, padY: 42 }),
-                            makeCell(document.getElementById("recap-max-total")?.textContent || "0", { width: 15, align: AlignmentType.CENTER, bold: true, fill: "eff6ff", size: 18, padY: 42 }),
-                            makeCell(document.getElementById("recap-pct-total")?.textContent || "0,0%", { width: 20, align: AlignmentType.CENTER, bold: true, fill: "eff6ff", size: 18, padY: 42 })
+                            makeCell("TOTAL CAPAIAN KESELURUHAN", { widthDxa: recapColWidths[0], bold: true, fill: "eff6ff", size: 17, padY: 38 }),
+                            makeCell(document.getElementById("recap-obt-total")?.textContent || "0", { widthDxa: recapColWidths[1], align: AlignmentType.CENTER, bold: true, fill: "eff6ff", size: 17, padY: 38 }),
+                            makeCell(document.getElementById("recap-max-total")?.textContent || "0", { widthDxa: recapColWidths[2], align: AlignmentType.CENTER, bold: true, fill: "eff6ff", size: 17, padY: 38 }),
+                            makeCell(document.getElementById("recap-pct-total")?.textContent || "0,0%", { widthDxa: recapColWidths[3], align: AlignmentType.CENTER, bold: true, fill: "eff6ff", size: 17, padY: 38 })
                         ]
                     }),
                     new TableRow({
                         cantSplit: true,
                         children: [
-                            makeCell("Kategori / Predikat Capaian", { width: 50, bold: true, fill: "f8fafc", size: 18, padY: 42 }),
-                            makeCell(document.getElementById("recap-predikat-total")?.textContent || "-", { colSpan: 3, align: AlignmentType.CENTER, bold: true, color: "065f46", size: 18, padY: 42 })
+                            makeCell("Kategori / Predikat Capaian", { widthDxa: recapColWidths[0], bold: true, fill: "f8fafc", size: 17, padY: 38 }),
+                            makeCell(document.getElementById("recap-predikat-total")?.textContent || "-", { widthDxa: recapColWidths[1] + recapColWidths[2] + recapColWidths[3], colSpan: 3, align: AlignmentType.CENTER, bold: true, color: "065f46", size: 17, padY: 38 })
                         ]
                     })
                 );
 
                 extraPagesChildren.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE },
+                    width: { size: contentW, type: WidthType.DXA },
+                    layout: TableLayoutType.FIXED,
+                    columnWidths: recapColWidths,
                     rows: recapRows
                 }));
 
@@ -3593,29 +3555,32 @@
                 if (isFullMode) {
                     extraPagesChildren.push(new Paragraph({
                         keepNext: true,
-                        spacing: { before: 80, after: 35 },
-                        children: [new TextRun({ text: "D. RINGKASAN TEMUAN & DIALOG REFLEKTIF", bold: true, size: 20, color: "1e3a8a", font: "Calibri" })]
+                        spacing: { before: 70, after: 30 },
+                        children: [new TextRun({ text: "D. RINGKASAN TEMUAN & DIALOG REFLEKTIF", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
                     }));
+                    const temuanWidths = pctToDxa([30, 35, 35]);
                     const temuanLabels = ["1. Praktik Baik (Keunggulan)", "2. Temuan Prioritas (Kendala)", "3. Kebutuhan Pendampingan"];
                     extraPagesChildren.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        width: { size: contentW, type: WidthType.DXA },
+                        layout: TableLayoutType.FIXED,
+                        columnWidths: temuanWidths,
                         rows: [
                             new TableRow({
                                 tableHeader: true,
                                 cantSplit: true,
                                 children: [
-                                    makeCell("Fokus Dialog", { width: 30, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 40 }),
-                                    makeCell("Temuan Faktual Lapangan", { width: 35, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 40 }),
-                                    makeCell("Rekomendasi Penguatan", { width: 35, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 18, padY: 40 })
+                                    makeCell("Fokus Dialog", { widthDxa: temuanWidths[0], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 36 }),
+                                    makeCell("Temuan Faktual Lapangan", { widthDxa: temuanWidths[1], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 36 }),
+                                    makeCell("Rekomendasi Penguatan", { widthDxa: temuanWidths[2], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 36 })
                                 ]
                             }),
                             ...[1, 2, 3].map(i => new TableRow({
                                 cantSplit: true,
-                                height: { value: 420, rule: HeightRule.ATLEAST },
+                                height: { value: 380, rule: HeightRule.ATLEAST },
                                 children: [
-                                    makeCell(temuanLabels[i - 1], { width: 30, bold: true, size: 18, padY: 40 }),
-                                    makeCell(document.getElementById(`temuan-${i}-faktual`)?.innerText.trim() || "", { width: 35, size: 18, padY: 40 }),
-                                    makeCell(document.getElementById(`temuan-${i}-rekom`)?.innerText.trim() || "", { width: 35, size: 18, padY: 40 })
+                                    makeCell(temuanLabels[i - 1], { widthDxa: temuanWidths[0], bold: true, size: 17, padY: 36 }),
+                                    makeCell(document.getElementById(`temuan-${i}-faktual`)?.innerText.trim() || "", { widthDxa: temuanWidths[1], size: 17, padY: 36 }),
+                                    makeCell(document.getElementById(`temuan-${i}-rekom`)?.innerText.trim() || "", { widthDxa: temuanWidths[2], size: 17, padY: 36 })
                                 ]
                             }))
                         ]
@@ -3623,37 +3588,40 @@
 
                     extraPagesChildren.push(new Paragraph({
                         keepNext: true,
-                        spacing: { before: 80, after: 35 },
-                        children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 20, color: "1e3a8a", font: "Calibri" })]
+                        spacing: { before: 70, after: 30 },
+                        children: [new TextRun({ text: "E. RENCANA TINDAK LANJUT (RTL)", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
                     }));
+                    const rtlWidths = pctToDxa([6, 22, 26, 17, 13, 16]);
                     const rtlTrs = Array.from(document.querySelectorAll("#rtl-tbody tr"));
                     extraPagesChildren.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        width: { size: contentW, type: WidthType.DXA },
+                        layout: TableLayoutType.FIXED,
+                        columnWidths: rtlWidths,
                         rows: [
                             new TableRow({
                                 tableHeader: true,
                                 cantSplit: true,
                                 children: [
-                                    makeCell("No.", { width: 6, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 38 }),
-                                    makeCell("Temuan Prioritas", { width: 22, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 38 }),
-                                    makeCell("Tindak Lanjut", { width: 26, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 38 }),
-                                    makeCell("Penanggung Jawab", { width: 17, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 38 }),
-                                    makeCell("Target Waktu", { width: 13, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 38 }),
-                                    makeCell("Bukti Progres", { width: 16, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 17, padY: 38 })
+                                    makeCell("No.", { widthDxa: rtlWidths[0], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 16, padY: 34 }),
+                                    makeCell("Temuan Prioritas", { widthDxa: rtlWidths[1], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 16, padY: 34 }),
+                                    makeCell("Tindak Lanjut", { widthDxa: rtlWidths[2], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 16, padY: 34 }),
+                                    makeCell("Penanggung Jawab", { widthDxa: rtlWidths[3], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 16, padY: 34 }),
+                                    makeCell("Target Waktu", { widthDxa: rtlWidths[4], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 16, padY: 34 }),
+                                    makeCell("Bukti Progres", { widthDxa: rtlWidths[5], bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: 16, padY: 34 })
                                 ]
                             }),
                             ...rtlTrs.map((tr, idx) => {
                                 const cells = tr.querySelectorAll("td");
                                 return new TableRow({
                                     cantSplit: true,
-                                    height: { value: 380, rule: HeightRule.ATLEAST },
+                                    height: { value: 350, rule: HeightRule.ATLEAST },
                                     children: [
-                                        makeCell(String(idx + 1), { width: 6, align: AlignmentType.CENTER, size: 17, padY: 38 }),
-                                        makeCell(cells[1]?.innerText.trim() || "", { width: 22, size: 17, padY: 38 }),
-                                        makeCell(cells[2]?.innerText.trim() || "", { width: 26, size: 17, padY: 38 }),
-                                        makeCell(cells[3]?.innerText.trim() || "", { width: 17, size: 17, padY: 38 }),
-                                        makeCell(cells[4]?.innerText.trim() || "", { width: 13, size: 17, padY: 38 }),
-                                        makeCell(cells[5]?.innerText.trim() || "", { width: 16, size: 17, padY: 38 })
+                                        makeCell(String(idx + 1), { widthDxa: rtlWidths[0], align: AlignmentType.CENTER, size: 16, padY: 34 }),
+                                        makeCell(cells[1]?.innerText.trim() || "", { widthDxa: rtlWidths[1], size: 16, padY: 34 }),
+                                        makeCell(cells[2]?.innerText.trim() || "", { widthDxa: rtlWidths[2], size: 16, padY: 34 }),
+                                        makeCell(cells[3]?.innerText.trim() || "", { widthDxa: rtlWidths[3], size: 16, padY: 34 }),
+                                        makeCell(cells[4]?.innerText.trim() || "", { widthDxa: rtlWidths[4], size: 16, padY: 34 }),
+                                        makeCell(cells[5]?.innerText.trim() || "", { widthDxa: rtlWidths[5], size: 16, padY: 34 })
                                     ]
                                 });
                             })
@@ -3661,55 +3629,73 @@
                     }));
                 }
 
-                // Bagian Catatan & Pengesahan Tanda Tangan Murni Tab-Stops (Tanpa Tabel/Kotak)
+                // Bagian Catatan & Pengesahan Tanda Tangan (2 Kolom Eksak DXA agar Anti-Acak di Google Docs HP)
                 const catAkhir = document.getElementById("catatan-pengawas-akhir")?.innerText.trim() || "";
                 const titiMangsa = document.getElementById("sign-titi-mangsa")?.innerText.trim() || getTodayIndonesianDate();
+                const signColWidths = pctToDxa([52, 48]);
 
                 extraPagesChildren.push(
                     new Paragraph({
                         keepNext: true,
-                        spacing: { before: 90, after: 35 },
-                        children: [new TextRun({ text: isFullMode ? "F. CATATAN KUNJUNGAN & PENGESAHAN" : "D. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 20, color: "1e3a8a", font: "Calibri" })]
+                        spacing: { before: 75, after: 30 },
+                        children: [new TextRun({ text: isFullMode ? "F. CATATAN KUNJUNGAN & PENGESAHAN" : "D. CATATAN KUNJUNGAN & PENGESAHAN", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
                     }),
                     new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        width: { size: contentW, type: WidthType.DXA },
+                        layout: TableLayoutType.FIXED,
+                        columnWidths: [contentW],
                         rows: [new TableRow({
                             cantSplit: true,
-                            height: { value: 850, rule: HeightRule.ATLEAST },
-                            children: [makeCell(catAkhir ? `Catatan Pengawas Sekolah:\n${catAkhir}` : "Catatan Tambahan / Kesimpulan Pengawas Sekolah:", { width: 100, size: 18, padY: 70 })]
+                            height: { value: 780, rule: HeightRule.ATLEAST },
+                            children: [makeCell(catAkhir ? `Catatan Pengawas Sekolah:\n${catAkhir}` : "Catatan Tambahan / Kesimpulan Pengawas Sekolah:", { widthDxa: contentW, size: 17, padY: 60 })]
                         })]
                     }),
-                    new Paragraph({
-                        keepNext: true,
-                        spacing: { before: 160, after: 20 },
-                        tabStops: [{ type: TabStopType.LEFT, position: 5600 }],
-                        children: [
-                            new TextRun({ text: "Mengetahui,\tGarut, " + titiMangsa, size: 19, font: "Calibri" })
-                        ]
-                    }),
-                    new Paragraph({
-                        keepNext: true,
-                        spacing: { before: 0, after: 680 },
-                        tabStops: [{ type: TabStopType.LEFT, position: 5600 }],
-                        children: [
-                            new TextRun({ text: "Kepala Sekolah,\tPengawas Sekolah,", bold: true, size: 19, font: "Calibri" })
-                        ]
-                    }),
-                    new Paragraph({
-                        keepNext: true,
-                        spacing: { before: 0, after: 20 },
-                        tabStops: [{ type: TabStopType.LEFT, position: 5600 }],
-                        children: [
-                            new TextRun({ text: kepsek, bold: true, underline: {}, size: 19, font: "Calibri" }),
-                            new TextRun({ text: "\t", size: 19, font: "Calibri" }),
-                            new TextRun({ text: pengawas, bold: true, underline: {}, size: 19, font: "Calibri" })
-                        ]
-                    }),
-                    new Paragraph({
-                        spacing: { before: 0, after: 0 },
-                        tabStops: [{ type: TabStopType.LEFT, position: 5600 }],
-                        children: [
-                            new TextRun({ text: `NIP. ${nipKepsek}\tNIP. ${nipPengawas}`, size: 19, font: "Calibri" })
+                    new Paragraph({ spacing: { before: 110, after: 0 }, children: [] }),
+                    new Table({
+                        width: { size: contentW, type: WidthType.DXA },
+                        layout: TableLayoutType.FIXED,
+                        columnWidths: signColWidths,
+                        borders: {
+                            top: borderNone, bottom: borderNone, left: borderNone, right: borderNone,
+                            insideHorizontal: borderNone, insideVertical: borderNone
+                        },
+                        rows: [
+                            new TableRow({
+                                cantSplit: true,
+                                children: [
+                                    makeCell("Mengetahui,", { widthDxa: signColWidths[0], noBorder: true, size: 18, padY: 10, padX: 40 }),
+                                    makeCell("Garut, " + titiMangsa, { widthDxa: signColWidths[1], noBorder: true, size: 18, padY: 10, padX: 40 })
+                                ]
+                            }),
+                            new TableRow({
+                                cantSplit: true,
+                                children: [
+                                    makeCell("Kepala Sekolah,", { widthDxa: signColWidths[0], noBorder: true, bold: true, size: 18, padY: 10, padX: 40 }),
+                                    makeCell("Pengawas Sekolah,", { widthDxa: signColWidths[1], noBorder: true, bold: true, size: 18, padY: 10, padX: 40 })
+                                ]
+                            }),
+                            new TableRow({
+                                cantSplit: true,
+                                height: { value: 640, rule: HeightRule.ATLEAST },
+                                children: [
+                                    makeCell("", { widthDxa: signColWidths[0], noBorder: true, padY: 10, padX: 40 }),
+                                    makeCell("", { widthDxa: signColWidths[1], noBorder: true, padY: 10, padX: 40 })
+                                ]
+                            }),
+                            new TableRow({
+                                cantSplit: true,
+                                children: [
+                                    makeCell(kepsek, { widthDxa: signColWidths[0], noBorder: true, bold: true, underline: true, size: 18, padY: 10, padX: 40 }),
+                                    makeCell(pengawas, { widthDxa: signColWidths[1], noBorder: true, bold: true, underline: true, size: 18, padY: 10, padX: 40 })
+                                ]
+                            }),
+                            new TableRow({
+                                cantSplit: true,
+                                children: [
+                                    makeCell(`NIP. ${nipKepsek}`, { widthDxa: signColWidths[0], noBorder: true, size: 18, padY: 10, padX: 40 }),
+                                    makeCell(`NIP. ${nipPengawas}`, { widthDxa: signColWidths[1], noBorder: true, size: 18, padY: 10, padX: 40 })
+                                ]
+                            })
                         ]
                     })
                 );
@@ -3718,7 +3704,12 @@
                     sections: [{
                         properties: {
                             page: {
-                                margin: { top: 650, bottom: 650, left: 750, right: 750 }
+                                size: {
+                                    width: pageW,
+                                    height: pageH,
+                                    orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT
+                                },
+                                margin: { top: marginY, bottom: marginY, left: marginX, right: marginX }
                             }
                         },
                         children: [...page1Children, ...extraPagesChildren]
@@ -3734,7 +3725,7 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast("Dokumen Word (.docx) berhasil diunduh!");
+                showToast("Dokumen Word (.docx) berhasil diunduh & kompatibel HP/Google Docs!");
             } catch (err) {
                 console.error(err);
                 showToast("Gagal membuat file Word: " + err.message, "error");
