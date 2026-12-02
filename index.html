@@ -243,7 +243,7 @@
             </button>
 
             <div class="pt-4 pb-1.5 px-2 flex items-center justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">7 Instrumen Monev</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">9 Instrumen Monev</span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold">SMP</span>
             </div>
             <div id="sidebar-programs" class="space-y-1.5"></div>
@@ -261,57 +261,57 @@
         </div>
     </aside>
 
-    <!-- HEADER / BILAH KONTROL ATAS MODERN -->
-    <header class="no-print sticky top-0 z-40 bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white shadow-lg border-b border-white/10 backdrop-blur-md">
+    <!-- HEADER / BILAH KONTROL ATAS MODERN (PROPORSI LEGA & TEGAS) -->
+    <header class="no-print sticky top-0 z-40 bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white shadow-xl border-b border-white/15 backdrop-blur-md">
         <!-- Baris 1: Identitas Mini, Navigasi Cepat & Aksesibilitas -->
-        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleSidebar(true)" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-2 shadow-sm shadow-blue-950/50 transition active:scale-95">
-                    <i class="fa-solid fa-bars-staggered"></i>
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="toggleSidebar(true)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shadow-blue-950/50 transition active:scale-95">
+                    <i class="fa-solid fa-bars-staggered text-sm"></i>
                     <span>Menu Instrumen</span>
                 </button>
-                <button type="button" onclick="showView('home')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 text-xs font-semibold flex items-center gap-1.5 border border-white/10 transition" title="Kembali ke Beranda">
+                <button type="button" onclick="showView('home')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-white/15 transition" title="Kembali ke Beranda">
                     <i class="fa-solid fa-house"></i>
-                    <span class="hidden sm:inline">Beranda</span>
+                    <span>Beranda</span>
                 </button>
-                <button type="button" onclick="showView('guide')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-white/10 transition" title="Panduan Penggunaan">
+                <button type="button" onclick="showView('guide')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-white/15 transition" title="Panduan Penggunaan">
                     <i class="fa-solid fa-circle-question"></i>
-                    <span class="hidden md:inline">Panduan</span>
+                    <span>Panduan</span>
                 </button>
             </div>
 
             <!-- Kontrol Kanan Baris 1 -->
-            <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
                 <!-- Zoom Aksesibilitas -->
-                <div class="inline-flex items-center bg-white/10 rounded-xl border border-white/10 p-0.5">
-                    <button type="button" onclick="changeZoom(-0.05)" class="px-2 py-1 rounded-lg hover:bg-white/15 font-bold transition" title="Perkecil Layar">A-</button>
-                    <button type="button" onclick="resetZoom()" id="zoom-label" class="px-2 py-1 font-mono text-[11px] text-blue-200 font-semibold" title="Reset Zoom 100%">100%</button>
-                    <button type="button" onclick="changeZoom(0.05)" class="px-2 py-1 rounded-lg hover:bg-white/15 font-bold transition" title="Perbesar Layar">A+</button>
+                <div class="inline-flex items-center bg-white/10 rounded-xl border border-white/15 p-1">
+                    <button type="button" onclick="changeZoom(-0.05)" class="px-2.5 py-1 rounded-lg hover:bg-white/15 font-bold transition" title="Perkecil Layar">A-</button>
+                    <button type="button" onclick="resetZoom()" id="zoom-label" class="px-2.5 py-1 font-mono text-xs sm:text-sm text-blue-200 font-bold" title="Reset Zoom 100%">100%</button>
+                    <button type="button" onclick="changeZoom(0.05)" class="px-2.5 py-1 rounded-lg hover:bg-white/15 font-bold transition" title="Perbesar Layar">A+</button>
                 </div>
 
                 <!-- Sakelar Istilah Asesmen vs Penilaian -->
-                <div class="inline-flex items-center bg-white/10 rounded-xl border border-white/10 p-0.5" title="Ubah istilah ASAS/ASAT/ASAJ menjadi PSAS/PSAT/PSAJ">
-                    <button type="button" id="term-btn-asesmen" onclick="setTermMode('asesmen')" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold shadow-xs transition">Asesmen</button>
-                    <button type="button" id="term-btn-penilaian" onclick="setTermMode('penilaian')" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">Penilaian</button>
+                <div class="inline-flex items-center bg-white/10 rounded-xl border border-white/15 p-1" title="Ubah istilah ASAS/ASAT/ASAJ menjadi PSAS/PSAT/PSAJ">
+                    <button type="button" id="term-btn-asesmen" onclick="setTermMode('asesmen')" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-semibold shadow-xs transition">Asesmen</button>
+                    <button type="button" id="term-btn-penilaian" onclick="setTermMode('penilaian')" class="px-3 py-1 rounded-lg text-slate-200 hover:text-white transition">Penilaian</button>
                 </div>
 
                 <!-- Orientasi -->
-                <div class="hidden lg:inline-flex items-center bg-white/10 rounded-xl border border-white/10 p-0.5">
-                    <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-2.5 py-1 rounded-lg bg-slate-700 text-white font-semibold transition">Portrait</button>
-                    <button type="button" id="btn-landscape" onclick="setOrientation('landscape')" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">Landscape</button>
+                <div class="hidden lg:inline-flex items-center bg-white/10 rounded-xl border border-white/15 p-1">
+                    <button type="button" id="btn-portrait" onclick="setOrientation('portrait')" class="px-3 py-1 rounded-lg bg-slate-700 text-white font-semibold transition">Portrait</button>
+                    <button type="button" id="btn-landscape" onclick="setOrientation('landscape')" class="px-3 py-1 rounded-lg text-slate-200 hover:text-white transition">Landscape</button>
                 </div>
 
                 <!-- Google Sheets Sync (Disembunyikan untuk distribusi umum) -->
-                <div id="sheets-controls-group" class="hidden items-center gap-1.5">
-                    <button type="button" onclick="saveToGoogleSheets()" id="btn-save-sheets" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1 shadow-xs">
+                <div id="sheets-controls-group" class="hidden items-center gap-2">
+                    <button type="button" onclick="saveToGoogleSheets()" id="btn-save-sheets" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5 shadow-xs">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         <span>Simpan Sheets</span>
                     </button>
-                    <button type="button" onclick="openHistoryModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium flex items-center gap-1">
+                    <button type="button" onclick="openHistoryModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium flex items-center gap-1.5">
                         <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
-                        <span class="hidden sm:inline">Riwayat</span>
+                        <span>Riwayat</span>
                     </button>
-                    <button type="button" onclick="openSheetsUrlModal()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700" title="Atur URL Web App Google Sheets">
+                    <button type="button" onclick="openSheetsUrlModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700" title="Atur URL Web App Google Sheets">
                         <i class="fa-solid fa-link"></i>
                     </button>
                 </div>
@@ -324,10 +324,10 @@
         </div>
 
         <!-- Baris 3: Pengaturan Cakupan Output (2/3 Halaman), Mode Blanko, Unduh Word & Cetak PDF -->
-        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 bg-black/25 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-                <div class="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-xl border border-white/10">
-                    <i class="fa-solid fa-layer-group text-amber-300 text-[11px]"></i>
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 bg-black/25 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+                    <i class="fa-solid fa-layer-group text-amber-300"></i>
                     <span class="text-slate-300 font-medium">Output:</span>
                     <select id="output-mode-select" onchange="setOutputMode(this.value)" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
                         <option value="partisi" selected class="bg-slate-900">Perencanaan &amp; Pelaksanaan (Aspek 1 &amp; 3 • 2 Hal)</option>
@@ -337,36 +337,36 @@
                     </select>
                 </div>
 
-                <div class="hidden sm:flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-xl border border-white/10">
-                    <i class="fa-solid fa-pen-ruler text-blue-300 text-[11px]"></i>
+                <div class="hidden md:flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+                    <i class="fa-solid fa-pen-ruler text-blue-300"></i>
                     <span class="text-slate-300 font-medium">Blanko Bukti:</span>
-                    <select id="blanko-note-mode" class="bg-transparent text-slate-100 font-medium focus:outline-none cursor-pointer">
+                    <select id="blanko-note-mode" class="bg-transparent text-slate-100 font-semibold focus:outline-none cursor-pointer">
                         <option value="empty" selected class="bg-slate-900">Kosong (Putih)</option>
                         <option value="dotted" class="bg-slate-900">Garis Titik-Titik</option>
                     </select>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
                 <!-- Pratinjau Nama File -->
-                <div class="hidden xl:flex items-center gap-1.5 text-[11px] bg-white/5 px-2.5 py-1 rounded-xl border border-white/10 text-slate-300">
-                    <i class="fa-solid fa-file-word text-blue-400"></i>
-                    <code id="filename-preview" class="text-blue-200 font-mono truncate max-w-[310px]">Instrumen_Monev_ASAS_SMP.docx</code>
+                <div class="hidden 2xl:flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-slate-300">
+                    <i class="fa-solid fa-file-word text-blue-400 text-sm"></i>
+                    <code id="filename-preview" class="text-blue-200 font-mono font-medium truncate max-w-[330px]">Instrumen_Monev_ASAS_SMP.docx</code>
                     <span id="session-id-wrapper" class="hidden items-center gap-1.5">
                         <span class="text-slate-600 mx-0.5">|</span>
                         <span>ID: <strong id="session-id-badge" class="text-emerald-400 font-mono">BARU</strong></span>
                     </span>
                 </div>
 
-                <button type="button" onclick="downloadWordDocx()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold flex items-center gap-1.5 shadow-sm shadow-blue-950/50 transition active:scale-95">
-                    <i class="fa-solid fa-file-word"></i>
+                <button type="button" onclick="downloadWordDocx()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold flex items-center gap-2 shadow-md shadow-blue-950/50 transition active:scale-95">
+                    <i class="fa-solid fa-file-word text-sm"></i>
                     <span>Unduh Word (.docx)</span>
                 </button>
-                <button type="button" onclick="printWithSmartTitle()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold flex items-center gap-1.5 border border-white/15 transition active:scale-95">
+                <button type="button" onclick="printWithSmartTitle()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold flex items-center gap-2 border border-white/15 transition active:scale-95">
                     <i class="fa-solid fa-print text-amber-300"></i>
                     <span>Cetak / PDF</span>
                 </button>
-                <button type="button" onclick="openResetModal()" class="w-8 h-8 rounded-xl bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/30 flex items-center justify-center transition" title="Kosongkan Formulir Aktif">
+                <button type="button" onclick="openResetModal()" class="w-9 h-9 rounded-xl bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/30 flex items-center justify-center transition" title="Kosongkan Formulir Aktif">
                     <i class="fa-solid fa-rotate-left"></i>
                 </button>
             </div>
@@ -422,7 +422,7 @@
                         <i class="fa-solid fa-layer-group"></i>
                     </div>
                     <div>
-                        <div class="text-sm font-extrabold text-slate-900">7 Instrumen</div>
+                        <div class="text-sm font-extrabold text-slate-900">9 Instrumen</div>
                         <div class="text-[11px] text-slate-500">Terintegrasi 1 Aplikasi</div>
                     </div>
                 </div>
@@ -455,15 +455,21 @@
                 </div>
             </div>
 
-            <!-- Kartu Pilihan 7 Instrumen Monev -->
+            <!-- Kartu Pilihan 9 Instrumen Monev -->
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Pilih Instrumen Monitoring &amp; Evaluasi</h2>
                     <p class="text-xs text-slate-500">Klik salah satu kartu di bawah ini untuk membuka lembar kerja instrumen</p>
                 </div>
-                <span class="text-xs font-semibold text-blue-800 bg-blue-100/80 border border-blue-200 px-3 py-1 rounded-full">
-                    <i class="fa-solid fa-calendar-day mr-1"></i><span id="home-today-badge"></span>
-                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="downloadHomeSummaryDocx()" class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+                        <i class="fa-solid fa-file-word text-amber-300"></i>
+                        <span>Unduh Daftar 9 Instrumen (.docx)</span>
+                    </button>
+                    <span class="text-xs font-semibold text-blue-800 bg-blue-100/80 border border-blue-200 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-calendar-day mr-1"></i><span id="home-today-badge"></span>
+                    </span>
+                </div>
             </div>
             <div id="home-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- Diisi otomatis via JS -->
@@ -485,6 +491,10 @@
                         <i class="fa-solid fa-file-word"></i>
                         <span>Unduh Panduan (.docx)</span>
                     </button>
+                    <button type="button" onclick="printGuidePdf()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition">
+                        <i class="fa-solid fa-print text-amber-300"></i>
+                        <span>Cetak / PDF Panduan</span>
+                    </button>
                     <button type="button" onclick="showView('form')" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
                         <span>Ke Formulir Monev</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -496,14 +506,19 @@
                 <div class="border-b border-slate-200 pb-4">
                     <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold uppercase tracking-wider">Petunjuk Operasional</span>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Panduan Penggunaan Aplikasi Monev Terpadu SMP</h2>
-                    <p class="text-sm text-slate-600 mt-1">Dinas Pendidikan Kabupaten Garut • Versi Terintegrasi Penuh &amp; Presisi Halaman</p>
+                    <p class="text-sm text-slate-600 mt-1">Dinas Pendidikan Kabupaten Garut • Versi Terintegrasi 9 Instrumen &amp; Presisi Halaman</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                     <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/50 border border-blue-200/80">
                         <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center mb-3 shadow-xs">1</div>
-                        <h3 class="font-bold text-blue-950 mb-1.5">Pilih Instrumen &amp; Istilah</h3>
-                        <p class="text-slate-700 text-xs leading-relaxed">Buka <strong>Menu Instrumen</strong> di pojok kiri atas untuk memilih satu dari 7 instrumen. Gunakan sakelar <strong>Asesmen / Penilaian</strong> untuk menyesuaikan istilah <code>ASAS/ASAT/ASAJ</code> menjadi <code>PSAS/PSAT/PSAJ</code> sesuai kebijakan sekolah.</p>
+                        <h3 class="font-bold text-blue-950 mb-1.5">Pilih 1 dari 9 Instrumen &amp; Istilah</h3>
+                        <p class="text-slate-700 text-xs leading-relaxed">Buka <strong>Menu Instrumen</strong> di pojok kiri atas untuk memilih satu dari 9 instrumen (termasuk <em>Pendampingan KSP &amp; PBD</em> serta <em>Supervisi Manajerial &amp; Berita Acara</em>). Gunakan sakelar <strong>Asesmen / Penilaian</strong> untuk menyesuaikan istilah <code>ASAS/ASAT/ASAJ</code> menjadi <code>PSAS/PSAT/PSAJ</code>.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/50 border border-emerald-200/80">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3 shadow-xs">2</div>
+                        <h3 class="font-bold text-emerald-950 mb-1.5">Isi Identitas &amp; Jumlah Murid</h3>
+                        <p class="text-slate-700 text-xs leading-relaxed">Identitas sekolah dan pengawas otomatis tersalin ke seluruh 9 instrumen dan blok tanda tangan. Tersedia pilihan input jumlah murid <strong>Hitung Otomatis</strong> maupun <strong>Mode Blanko Titik-Titik</strong>. Tanggal kunjungan &amp; titi mangsa otomatis terisi tanggal hari ini.</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/50 border border-emerald-200/80">
                         <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3 shadow-xs">2</div>
@@ -588,7 +603,7 @@
                     <div class="flex items-center justify-between mb-1.5">
                         <h2 class="text-xs sm:text-sm font-bold uppercase text-blue-950">A. Identitas Sekolah Binaan &amp; Pelaksanaan</h2>
                         <span class="no-print text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
-                            <i class="fa-solid fa-rotate mr-1"></i>Sinkron Otomatis 7 Instrumen
+                            <i class="fa-solid fa-rotate mr-1"></i>Sinkron Otomatis 9 Instrumen
                         </span>
                     </div>
                     <table class="monev-table text-xs">
@@ -873,95 +888,164 @@
         </div>
     </div>
 
+    <!-- MODAL PENGATURAN URL GOOGLE APPS SCRIPT -->
+    <div id="sheets-url-modal" class="no-print fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5 text-blue-900">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Koneksi Web App Google Sheets</h3>
+                        <p class="text-[11px] text-slate-500">URL backend Google Apps Script untuk penyimpanan awan</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSheetsUrlModal()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <label class="block font-semibold text-slate-700">URL Web App (`.../exec`):</label>
+                <input type="url" id="input-sheets-url" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono text-[11px] focus:outline-none focus:border-blue-600" placeholder="https://script.google.com/macros/s/.../exec">
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="resetDefaultSheetsUrl()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+                        Reset Default
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeSheetsUrlModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Batal</button>
+                        <button type="button" onclick="saveSheetsUrl()" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold">Simpan URL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RIWAYAT GOOGLE SHEETS -->
+    <div id="history-modal" class="no-print fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Riwayat Arsip Monev (Google Sheets)</h3>
+                        <p class="text-[11px] text-slate-500">Pilih arsip kunjungan untuk dibuka kembali atau buat sesi baru</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeHistoryModal()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+                <input type="text" id="history-search-input" oninput="filterHistoryTable()" placeholder="Cari nama sekolah, instrumen, atau tanggal..." class="flex-1 min-w-[200px] border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-600">
+                <button type="button" onclick="startNewMonevSession()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    <span>Buat Sesi Baru</span>
+                </button>
+            </div>
+            <div id="history-list-container" class="flex-1 overflow-y-auto border border-slate-200 rounded-xl"></div>
+        </div>
+    </div>
+
     <script>
         // =========================================================================
-        // 1. STATE GLOBAL & KONSTANTA LAMBANG KABUPATEN GARUT
+        // 1. STATE GLOBAL & LAMBANG RESMI PEMERINTAH KABUPATEN GARUT
         // =========================================================================
+        const DEFAULT_GAS_URL = "";
         let currentView = "home";
         let currentProgramKey = "asas";
         let currentTermMode = "asesmen";
         let currentOrientation = "portrait";
         let currentOutputMode = "partisi";
         let studentInputMode = "auto";
-        let uiZoom = 1;
         let autoHideSidebar = true;
+        let uiZoom = 1;
+        let currentSessionId = "";
+        let cachedHistoryRows = [];
         const programDrafts = {};
 
         const GARUT_LOGO_SVG = `
-        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <svg viewBox="0 0 240 250" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
             <defs>
+                <!-- Perisai Resmi Segi Lima Lengkung Kab. Garut -->
                 <clipPath id="garut-shield-clip">
-                    <path d="M 60,18 Q 110,36 160,18 L 180,44 Q 166,76 170,124 Q 170,162 110,192 Q 50,162 50,124 Q 54,76 40,44 Z"/>
+                    <path d="M 56,22 Q 120,44 184,22 L 204,50 Q 190,86 193,138 Q 192,182 120,214 Q 48,182 47,138 Q 50,86 36,50 Z"/>
                 </clipPath>
-                <path id="garut-ribbon-text-path" d="M 32,163 Q 110,224 188,163"/>
+                <path id="garut-ribbon-text-path" d="M 32,182 Q 120,248 208,182"/>
             </defs>
-            <!-- Ujung Pita Belakang Kiri & Kanan -->
-            <polygon points="24,132 45,148 53,164 29,156" fill="#d92b2b" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
-            <polygon points="196,132 175,148 167,164 191,156" fill="#d92b2b" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Lipatan Gelap Pita -->
-            <polygon points="45,148 56,154 53,168 41,160" fill="#991b1b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-            <polygon points="175,148 164,154 167,168 179,160" fill="#991b1b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Ekor Pita Merah Kiri & Kanan -->
+            <polygon points="22,146 47,165 55,184 26,174" fill="#dc2626" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="218,146 193,165 185,184 214,174" fill="#dc2626" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Lipatan Bayangan Pita -->
+            <polygon points="47,165 60,173 56,188 42,179" fill="#991b1b" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="193,165 180,173 184,188 198,179" fill="#991b1b" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+
             <!-- Isi Perisai Kabupaten Garut -->
             <g clip-path="url(#garut-shield-clip)">
-                <!-- Langit Biru Cerah -->
-                <rect x="30" y="10" width="160" height="190" fill="#1d9bf0"/>
-                <!-- Bintang Kuning Emas -->
-                <polygon points="110,36 115.5,52 132,52 118.5,62 123.5,78 110,68 96.5,78 101.5,62 88,52 104.5,52" fill="#facc15"/>
-                <!-- 5 Puncak Gunung Ungu Tua -->
-                <polygon points="35,118 58,86 76,105 110,74 140,104 156,84 185,118" fill="#2e2a72"/>
-                <!-- Sungai Putih & Garis Biru Bergelombang -->
-                <path d="M 35,114 Q 60,106 85,114 T 135,114 T 185,114 L 185,134 Q 160,126 135,134 T 85,134 T 35,134 Z" fill="#ffffff"/>
-                <path d="M 35,122 Q 60,114 85,122 T 135,122 T 185,122" fill="none" stroke="#1d9bf0" stroke-width="4.5"/>
+                <!-- Langit Biru Langit Cerah -->
+                <rect x="28" y="12" width="184" height="210" fill="#0ea5e9"/>
+                <!-- Bintang Segi Lima Kuning Emas -->
+                <polygon points="120,42 126.2,60.5 145.5,60.5 130,72 135.8,90.5 120,79 104.2,90.5 110,72 94.5,60.5 113.8,60.5" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                <!-- 5 Puncak Gunung Ungu Tua (Cikuray, Papandayan, Guntur, Talagabodas, Galunggung) -->
+                <polygon points="34,132 58,96 78,116 120,82 156,115 176,94 206,132" fill="#312e81"/>
+                <!-- Sungai Cimanuk Putih & 2 Gelombang Biru -->
+                <path d="M 34,127 Q 62,118 90,127 T 146,127 T 206,127 L 206,150 Q 176,141 146,150 T 90,150 T 34,150 Z" fill="#ffffff"/>
+                <path d="M 34,134 Q 62,125 90,134 T 146,134 T 206,134" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+                <path d="M 34,142 Q 62,133 90,142 T 146,142 T 206,142" fill="none" stroke="#0284c7" stroke-width="3.5"/>
                 <!-- Daratan Hijau Subur -->
-                <path d="M 35,131 Q 60,123 85,131 T 135,131 T 185,131 L 185,200 L 35,200 Z" fill="#16a34a"/>
-                <!-- Buah Jeruk Garut Kuning -->
-                <path d="M 110,141 C 122,144 128,153 126,164 C 124,173 116,176 110,175 C 104,176 96,173 94,164 C 92,153 98,144 110,141 Z" fill="#fde047"/>
+                <path d="M 34,148 Q 62,139 90,148 T 146,148 T 206,148 L 206,220 L 34,220 Z" fill="#16a34a"/>
+                <!-- Daun & Buah Jeruk Garut Kuning Keemasan -->
+                <path d="M 120,157 Q 130,150 137,155 Q 130,161 120,159 Z" fill="#15803d"/>
+                <path d="M 120,159 C 134,162 141,173 138,185 C 135,195 127,199 120,198 C 113,199 105,195 102,185 C 99,173 106,162 120,159 Z" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
             </g>
+
             <!-- Bingkai Perisai Hitam Tegas -->
-            <path d="M 60,18 Q 110,36 160,18 L 180,44 Q 166,76 170,124 Q 170,162 110,192 Q 50,162 50,124 Q 54,76 40,44 Z" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 56,22 Q 120,44 184,22 L 204,50 Q 190,86 193,138 Q 192,182 120,214 Q 48,182 47,138 Q 50,86 36,50 Z" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+
             <!-- Pita Merah Melengkung Depan -->
-            <path d="M 24,162 Q 110,224 196,162 L 185,147 Q 110,202 35,147 Z" fill="#d92b2b" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M 22,180 Q 120,248 218,180 L 206,163 Q 120,224 34,163 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
             <!-- Semboyan TATA TENGTREM KERTA RAHARJA -->
-            <text font-family="Arial, Helvetica, sans-serif" font-size="9.6" font-weight="bold" fill="#ffffff" letter-spacing="0.4">
+            <text font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#ffffff" letter-spacing="0.5">
                 <textPath href="#garut-ribbon-text-path" startOffset="50%" text-anchor="middle">TATA TENGTREM KERTA RAHARJA</textPath>
             </text>
         </svg>`;
 
-        function renderGarutLogoPngDataUrl(sizePx = 180) {
+        function renderGarutLogoPngDataUrl(sizePx = 200) {
             return new Promise(resolve => {
                 try {
                     const canvas = document.createElement("canvas");
                     canvas.width = sizePx;
-                    canvas.height = sizePx;
+                    canvas.height = Math.round(sizePx * (250 / 240));
                     const ctx = canvas.getContext("2d");
                     if (!ctx) return resolve(null);
 
-                    const s = sizePx / 220;
+                    const s = sizePx / 240;
                     ctx.save();
                     ctx.scale(s, s);
 
-                    // Ujung Pita Belakang
-                    ctx.fillStyle = "#d92b2b";
-                    ctx.strokeStyle = "#1e293b";
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath(); ctx.moveTo(24, 132); ctx.lineTo(45, 148); ctx.lineTo(53, 164); ctx.lineTo(29, 156); ctx.closePath(); ctx.fill(); ctx.stroke();
-                    ctx.beginPath(); ctx.moveTo(196, 132); ctx.lineTo(175, 148); ctx.lineTo(167, 164); ctx.lineTo(191, 156); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    // Ekor Pita Belakang
+                    ctx.fillStyle = "#dc2626";
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath(); ctx.moveTo(22, 146); ctx.lineTo(47, 165); ctx.lineTo(55, 184); ctx.lineTo(26, 174); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(218, 146); ctx.lineTo(193, 165); ctx.lineTo(185, 184); ctx.lineTo(214, 174); ctx.closePath(); ctx.fill(); ctx.stroke();
 
                     // Lipatan Pita
                     ctx.fillStyle = "#991b1b";
-                    ctx.beginPath(); ctx.moveTo(45, 148); ctx.lineTo(56, 154); ctx.lineTo(53, 168); ctx.lineTo(41, 160); ctx.closePath(); ctx.fill(); ctx.stroke();
-                    ctx.beginPath(); ctx.moveTo(175, 148); ctx.lineTo(164, 154); ctx.lineTo(167, 168); ctx.lineTo(179, 160); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(47, 165); ctx.lineTo(60, 173); ctx.lineTo(56, 188); ctx.lineTo(42, 179); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(193, 165); ctx.lineTo(180, 173); ctx.lineTo(184, 188); ctx.lineTo(198, 179); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-                    // Clip Perisai
                     const drawShield = () => {
                         ctx.beginPath();
-                        ctx.moveTo(60, 18);
-                        ctx.quadraticCurveTo(110, 36, 160, 18);
-                        ctx.lineTo(180, 44);
-                        ctx.quadraticCurveTo(166, 76, 170, 124);
-                        ctx.quadraticCurveTo(170, 162, 110, 192);
-                        ctx.quadraticCurveTo(50, 162, 50, 124);
-                        ctx.quadraticCurveTo(54, 76, 40, 44);
+                        ctx.moveTo(56, 22);
+                        ctx.quadraticCurveTo(120, 44, 184, 22);
+                        ctx.lineTo(204, 50);
+                        ctx.quadraticCurveTo(190, 86, 193, 138);
+                        ctx.quadraticCurveTo(192, 182, 120, 214);
+                        ctx.quadraticCurveTo(48, 182, 47, 138);
+                        ctx.quadraticCurveTo(50, 86, 36, 50);
                         ctx.closePath();
                     };
 
@@ -970,104 +1054,114 @@
                     ctx.clip();
 
                     // Langit Biru
-                    ctx.fillStyle = "#1d9bf0";
-                    ctx.fillRect(30, 10, 160, 190);
+                    ctx.fillStyle = "#0ea5e9";
+                    ctx.fillRect(28, 12, 184, 210);
 
                     // Bintang Kuning
                     ctx.fillStyle = "#facc15";
                     ctx.beginPath();
-                    const starPts = [[110,36],[115.5,52],[132,52],[118.5,62],[123.5,78],[110,68],[96.5,78],[101.5,62],[88,52],[104.5,52]];
+                    const starPts = [[120,42],[126.2,60.5],[145.5,60.5],[130,72],[135.8,90.5],[120,79],[104.2,90.5],[110,72],[94.5,60.5],[113.8,60.5]];
                     starPts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
                     ctx.closePath();
                     ctx.fill();
 
                     // 5 Puncak Gunung Ungu Tua
-                    ctx.fillStyle = "#2e2a72";
+                    ctx.fillStyle = "#312e81";
                     ctx.beginPath();
-                    [[35,118],[58,86],[76,105],[110,74],[140,104],[156,84],[185,118]].forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+                    [[34,132],[58,96],[78,116],[120,82],[156,115],[176,94],[206,132]].forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
                     ctx.closePath();
                     ctx.fill();
 
-                    // Sungai Putih & Garis Biru
+                    // Sungai Putih & 2 Gelombang Biru
                     ctx.fillStyle = "#ffffff";
                     ctx.beginPath();
-                    ctx.moveTo(35, 114);
-                    ctx.quadraticCurveTo(60, 106, 85, 114);
-                    ctx.quadraticCurveTo(110, 122, 135, 114);
-                    ctx.quadraticCurveTo(160, 106, 185, 114);
-                    ctx.lineTo(185, 134);
-                    ctx.quadraticCurveTo(160, 126, 135, 134);
-                    ctx.quadraticCurveTo(110, 142, 85, 134);
-                    ctx.quadraticCurveTo(60, 126, 35, 134);
+                    ctx.moveTo(34, 127);
+                    ctx.quadraticCurveTo(62, 118, 90, 127);
+                    ctx.quadraticCurveTo(118, 136, 146, 127);
+                    ctx.quadraticCurveTo(176, 118, 206, 127);
+                    ctx.lineTo(206, 150);
+                    ctx.quadraticCurveTo(176, 141, 146, 150);
+                    ctx.quadraticCurveTo(118, 159, 90, 150);
+                    ctx.quadraticCurveTo(62, 141, 34, 150);
                     ctx.closePath();
                     ctx.fill();
 
-                    ctx.strokeStyle = "#1d9bf0";
-                    ctx.lineWidth = 4.5;
-                    ctx.beginPath();
-                    ctx.moveTo(35, 122);
-                    ctx.quadraticCurveTo(60, 114, 85, 122);
-                    ctx.quadraticCurveTo(110, 130, 135, 122);
-                    ctx.quadraticCurveTo(160, 114, 185, 122);
-                    ctx.stroke();
+                    ctx.strokeStyle = "#0284c7";
+                    ctx.lineWidth = 3.5;
+                    [134, 142].forEach(yOff => {
+                        ctx.beginPath();
+                        ctx.moveTo(34, yOff);
+                        ctx.quadraticCurveTo(62, yOff - 9, 90, yOff);
+                        ctx.quadraticCurveTo(118, yOff + 9, 146, yOff);
+                        ctx.quadraticCurveTo(176, yOff - 9, 206, yOff);
+                        ctx.stroke();
+                    });
 
                     // Daratan Hijau
                     ctx.fillStyle = "#16a34a";
                     ctx.beginPath();
-                    ctx.moveTo(35, 131);
-                    ctx.quadraticCurveTo(60, 123, 85, 131);
-                    ctx.quadraticCurveTo(110, 139, 135, 131);
-                    ctx.quadraticCurveTo(160, 123, 185, 131);
-                    ctx.lineTo(185, 200);
-                    ctx.lineTo(35, 200);
+                    ctx.moveTo(34, 148);
+                    ctx.quadraticCurveTo(62, 139, 90, 148);
+                    ctx.quadraticCurveTo(118, 157, 146, 148);
+                    ctx.quadraticCurveTo(176, 139, 206, 148);
+                    ctx.lineTo(206, 220);
+                    ctx.lineTo(34, 220);
                     ctx.closePath();
                     ctx.fill();
 
-                    // Buah Jeruk Garut Kuning
+                    // Daun & Buah Jeruk Garut Kuning
+                    ctx.fillStyle = "#15803d";
+                    ctx.beginPath();
+                    ctx.moveTo(120, 157);
+                    ctx.quadraticCurveTo(130, 150, 137, 155);
+                    ctx.quadraticCurveTo(130, 161, 120, 159);
+                    ctx.closePath();
+                    ctx.fill();
+
                     ctx.fillStyle = "#fde047";
                     ctx.beginPath();
-                    ctx.moveTo(110, 141);
-                    ctx.bezierCurveTo(122, 144, 128, 153, 126, 164);
-                    ctx.bezierCurveTo(124, 173, 116, 176, 110, 175);
-                    ctx.bezierCurveTo(104, 176, 96, 173, 94, 164);
-                    ctx.bezierCurveTo(92, 153, 98, 144, 110, 141);
+                    ctx.moveTo(120, 159);
+                    ctx.bezierCurveTo(134, 162, 141, 173, 138, 185);
+                    ctx.bezierCurveTo(135, 195, 127, 199, 120, 198);
+                    ctx.bezierCurveTo(113, 199, 105, 195, 102, 185);
+                    ctx.bezierCurveTo(99, 173, 106, 162, 120, 159);
                     ctx.closePath();
                     ctx.fill();
                     ctx.restore();
 
                     // Outline Perisai
-                    ctx.strokeStyle = "#1e293b";
-                    ctx.lineWidth = 3.2;
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.lineWidth = 3.6;
                     drawShield();
                     ctx.stroke();
 
                     // Pita Merah Depan
-                    ctx.fillStyle = "#d92b2b";
-                    ctx.strokeStyle = "#1e293b";
-                    ctx.lineWidth = 2.5;
+                    ctx.fillStyle = "#dc2626";
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.lineWidth = 2.6;
                     ctx.beginPath();
-                    ctx.moveTo(24, 162);
-                    ctx.quadraticCurveTo(110, 224, 196, 162);
-                    ctx.lineTo(185, 147);
-                    ctx.quadraticCurveTo(110, 202, 35, 147);
+                    ctx.moveTo(22, 180);
+                    ctx.quadraticCurveTo(120, 248, 218, 180);
+                    ctx.lineTo(206, 163);
+                    ctx.quadraticCurveTo(120, 224, 34, 163);
                     ctx.closePath();
                     ctx.fill();
                     ctx.stroke();
 
                     // Teks Melengkung TATA TENGTREM KERTA RAHARJA
                     const motto = "TATA TENGTREM KERTA RAHARJA";
-                    ctx.font = "bold 9.5px Arial, sans-serif";
+                    ctx.font = "bold 10px Arial, sans-serif";
                     ctx.fillStyle = "#ffffff";
                     ctx.textAlign = "center";
                     ctx.textBaseline = "middle";
-                    const startT = 0.13;
-                    const endT = 0.87;
+                    const startT = 0.12;
+                    const endT = 0.88;
                     for (let i = 0; i < motto.length; i++) {
                         const t = startT + (endT - startT) * (i / (motto.length - 1));
-                        const x = (1 - t) * (1 - t) * 32 + 2 * (1 - t) * t * 110 + t * t * 188;
-                        const y = (1 - t) * (1 - t) * 163 + 2 * (1 - t) * t * 224 + t * t * 163;
-                        const dx = 2 * (1 - t) * (110 - 32) + 2 * t * (188 - 110);
-                        const dy = 2 * (1 - t) * (224 - 163) + 2 * t * (163 - 224);
+                        const x = (1 - t) * (1 - t) * 32 + 2 * (1 - t) * t * 120 + t * t * 208;
+                        const y = (1 - t) * (1 - t) * 182 + 2 * (1 - t) * t * 248 + t * t * 182;
+                        const dx = 2 * (1 - t) * (120 - 32) + 2 * t * (208 - 120);
+                        const dy = 2 * (1 - t) * (248 - 182) + 2 * t * (182 - 248);
                         const angle = Math.atan2(dy, dx);
                         ctx.save();
                         ctx.translate(x, y);
@@ -1085,7 +1179,7 @@
         }
 
         // =========================================================================
-        // 2. DATA LENGKAP 7 INSTRUMEN MONEV TERPADU JENJANG SMP
+        // 2. DATA LENGKAP 9 INSTRUMEN MONEV TERPADU JENJANG SMP
         // =========================================================================
         const programsData = {
             asas: {
@@ -1535,6 +1629,134 @@
                         ]
                     }
                 ]
+            },
+            ksp_pbd: {
+                key: "ksp_pbd",
+                code: "KSP_PBD",
+                shortName: "8. Pendampingan KSP & PBD",
+                icon: "fa-compass-drafting",
+                badgeBg: "bg-teal-600",
+                softBg: "bg-teal-50 text-teal-800 border border-teal-200",
+                accentBorder: "hover:border-teal-400",
+                desc: "Pendampingan Kurikulum Satuan Pendidikan (KSP) & Perencanaan Berbasis Data (Rapor Pendidikan, RKT, RKAS).",
+                title: "INSTRUMEN PENDAMPINGAN KURIKULUM SATUAN PENDIDIKAN (KSP) & PERENCANAAN BERBASIS DATA (PBD)",
+                reg: "Acuan: Permendikbudristek No. 12 Tahun 2024 (Kurikulum), Panduan Pengembangan KSP, & Panduan PBD Rapor Pendidikan Kemendikdasmen",
+                koordinatorLabel: "6. Ketua Tim Pengembang Kurikulum (TPK) / Bendahara BOS",
+                sasaranLabel: "7. Dokumen Sasaran (KSP, Rapor Pendidikan, RKT, RKAS)",
+                aspects: [
+                    {
+                        num: 1,
+                        title: "ASPEK 1 — ANALISIS KONTEKS & RAPOR PENDIDIKAN (IDENTIFIKASI PBD)",
+                        items: [
+                            { text: "SK Tim Pengembang Kurikulum (TPK) dan Tim Perencanaan Berbasis Data (PBD) sekolah tersedia.", notes: { 4: "SK TPK & Tim PBD lengkap melibatkan kepala sekolah, guru, tendik, dan komite.", 3: "SK TPK tersedia namun tim PBD belum tercantum eksplisit.", 2: "SK masih menggunakan susunan tim tahun sebelumnya.", 1: "Belum memiliki SK Tim Pengembang Kurikulum & PBD." } },
+                            { text: "Sekolah mengunduh dan menganalisis capaian indikator prioritas Rapor Pendidikan tahun berjalan.", notes: { 4: "Rapor Pendidikan telah diunduh dan dianalisis indikator literasi, numerasi, karakter & iklim keamanan.", 3: "Rapor Pendidikan sudah diunduh dan dibahas bersama guru.", 2: "Baru mengunduh Rapor Pendidikan tanpa analisis akar masalah.", 1: "Belum mengunduh/menganalisis Rapor Pendidikan." } },
+                            { text: "Identifikasi akar masalah dilakukan dari indikator level 1 dan level 2 Rapor Pendidikan.", notes: { 4: "Akar masalah teridentifikasi akurat berbasis data Rapor Pendidikan dan refleksi internal.", 3: "Sebagian besar akar masalah utama telah dipetakan.", 2: "Identifikasi masalah masih bersifat asumsi umum belum berbasis data.", 1: "Belum melakukan identifikasi akar masalah." } },
+                            { text: "Analisis karakteristik satuan pendidikan (murid, pendidik, sosial-budaya, potensi daerah) aktual.", notes: { 4: "Analisis karakteristik sekolah dalam Bab I KSP mutakhir, faktual, dan mencerminkan potensi Garut.", 3: "Analisis karakteristik sekolah sudah diperbarui sesuai kondisi terkini.", 2: "Analisis karakteristik masih menyalin dokumen tahun lalu.", 1: "Belum menyusun analisis karakteristik satuan pendidikan." } },
+                            { text: "Penyelarasan Visi, Misi, dan Tujuan satuan pendidikan dengan dimensi profil lulusan & hasil PBD.", notes: { 4: "Visi, misi, dan tujuan sekolah selaras dengan 8 dimensi profil lulusan serta arah pembenahan PBD.", 3: "Visi dan misi ditinjau bersama warga sekolah.", 2: "Tujuan satuan pendidikan belum dirumuskan terukur.", 1: "Visi, misi, dan tujuan belum ditinjau ulang." } },
+                            { text: "Pelibatan komite sekolah, orang tua, dan pemangku kepentingan dalam penyusunan KSP & PBD.", notes: { 4: "Notula, daftar hadir, dan berita acara lokakarya KSP/PBD melibatkan komite dan orang tua.", 3: "Melibatkan perwakilan guru dan komite sekolah.", 2: "Penyusunan hanya dilakukan oleh tim inti kurikulum saja.", 1: "Tidak ada pelibatan pemangku kepentingan dalam penyusunan." } }
+                        ]
+                    },
+                    {
+                        num: 2,
+                        title: "ASPEK 2 — KUALITAS DOKUMEN KSP, RKT & ARKAS (REFLEKSI & BENAHI)",
+                        items: [
+                            { text: "Pengorganisasian pembelajaran (intrakurikuler, kokurikuler, ekstrakurikuler, pembiasaan) sesuai struktur.", notes: { 4: "Struktur kurikulum, alokasi JP, kokurikuler lintas disiplin, dan ekstrakurikuler sesuai regulasi.", 3: "Pengorganisasian pembelajaran lengkap dan sesuai struktur kurikulum SMP.", 2: "Perencanaan kokurikuler belum dirinci tema dan alokasi waktunya.", 1: "Pengorganisasian pembelajaran belum sesuai regulasi." } },
+                            { text: "Perencanaan pembelajaran (ATP & Modul Ajar/RPP) memuat prinsip pembelajaran mendalam & asesmen.", notes: { 4: "Dokumen KSP melampirkan contoh ATP dan Modul Ajar berprinsip pembelajaran mendalam.", 3: "Contoh ATP dan perangkat ajar tersedia dalam lampiran KSP.", 2: "Perangkat ajar masih mengacu format lama.", 1: "Belum melampirkan acuan perencanaan pembelajaran." } },
+                            { text: "Kalender pendidikan sekolah disusun selaras kalender Dinas Pendidikan Kabupaten Garut.", notes: { 4: "Kalender pendidikan memuat minggu efektif, asesmen, kokurikuler, dan hari libur resmi.", 3: "Kalender pendidikan sesuai kalender Dinas Pendidikan.", 2: "Rincian minggu efektif per semester belum dihitung rinci.", 1: "Belum menyusun kalender pendidikan satuan pendidikan." } },
+                            { text: "Rencana Kerja Tahunan (RKT) memuat program benahi yang menjawab akar masalah Rapor Pendidikan.", notes: { 4: "Setiap kegiatan pembenahan pada RKT terhubung langsung dengan indikator Rapor Pendidikan.", 3: "RKT sudah mengadopsi rekomendasi benahi PBD.", 2: "Sebagian program RKT belum selaras dengan prioritas pembenahan Rapor Pendidikan.", 1: "RKT disusun tanpa mengacu hasil Rapor Pendidikan." } },
+                            { text: "Sinkronisasi program RKT ke dalam RKAS/ARKAS yang transparan dan akuntabel.", notes: { 4: "Seluruh kegiatan berbiaya pada RKT teranggarkan tepat pada kode rekening ARKAS.", 3: "RKT dan RKAS sudah sinkron pada program prioritas mutu.", 2: "Masih terdapat kegiatan RKT yang belum terakomodasi dalam RKAS.", 1: "RKT dan RKAS tidak sinkron." } },
+                            { text: "Pengesahan dokumen KSP oleh Kepala Sekolah, Komite Sekolah, dan Dinas Pendidikan Kab. Garut.", notes: { 4: "Lembar pengesahan KSP lengkap ditandatangani Kepala Sekolah, Komite, dan diverifikasi Pengawas/Dinas.", 3: "KSP telah ditandatangani Kepala Sekolah dan Komite.", 2: "KSP masih berupa draf final menunggu pengesahan.", 1: "Dokumen KSP belum disahkan." } }
+                        ]
+                    },
+                    {
+                        num: 3,
+                        title: "ASPEK 3 — IMPLEMENTASI KSP & REALISASI PROGRAM BENAHI PBD",
+                        items: [
+                            { text: "Sosialisasi dokumen KSP dan prioritas pembenahan mutu kepada seluruh guru, tendik, dan orang tua.", notes: { 4: "KSP dan program prioritas mutu disosialisasikan resmi di awal tahun pelajaran.", 3: "Sosialisasi dilakukan dalam rapat dinas awal tahun.", 2: "Sosialisasi baru terbatas pada guru mata pelajaran tertentu.", 1: "Belum dilakukan sosialisasi KSP dan PBD." } },
+                            { text: "Implementasi kegiatan kokurikuler dan pembiasaan karakter berjalan terjadwal dan bermakna.", notes: { 4: "Kegiatan kokurikuler dan 7 kebiasaan anak hebat terlaksana konsisten dan terdokumentasi.", 3: "Kokurikuler dan ekstrakurikuler berjalan sesuai jadwal.", 2: "Pelaksanaan kokurikuler belum terdokumentasi portofolio karyanya.", 1: "Kegiatan kokurikuler belum terlaksana." } },
+                            { text: "Optimalisasi Komunitas Belajar (Kombel) dalam sekolah untuk peningkatan kompetensi literasi-numerasi.", notes: { 4: "Kombel aktif minimal 2 kali sebulan membahas praktik pembelajaran mendalam dan PBD.", 3: "Kombel sekolah terjadwal dan berjalan rutin.", 2: "Kegiatan Kombel masih bersifat insidental.", 1: "Kombel sekolah belum aktif." } },
+                            { text: "Pemanfaatan Platform Rapor Pendidikan, Ruang GTK, dan sumber belajar digital oleh pendidik.", notes: { 4: "Mayoritas guru aktif memanfaatkan Ruang GTK dan perangkat ajar digital untuk perbaikan kelas.", 3: "Sebagian besar guru mengakses sumber belajar digital.", 2: "Pemanfaatan platform digital baru oleh sebagian kecil guru.", 1: "Belum ada pemanfaatan platform pendidikan secara terprogram." } },
+                            { text: "Pelaksanaan program penguatan iklim keamanan, kebinekaan, dan inklusivitas di sekolah.", notes: { 4: "Program anti-perundungan (TPPK), toleransi, dan layanan inklusif berjalan nyata.", 3: "Kegiatan penguatan karakter dan iklim aman sekolah terlaksana.", 2: "Program masih sebatas pemasangan poster/spanduk.", 1: "Belum ada program penguatan iklim satuan pendidikan." } },
+                            { text: "Realisasi belanja BOS pada ARKAS sesuai jadwal dan mendukung peningkatan mutu pembelajaran.", notes: { 4: "Serapan dan realisasi ARKAS tepat waktu, sesuai juknis BOS, dan memprioritaskan mutu.", 3: "Realisasi ARKAS berjalan sesuai rencana triwulanan.", 2: "Terdapat pergeseran anggaran yang belum diperbarui.", 1: "Realisasi ARKAS tidak sesuai perencanaan." } }
+                        ]
+                    },
+                    {
+                        num: 4,
+                        title: "ASPEK 4 — EVALUASI, REFLEKSI & TINDAK LANJUT KSP–PBD",
+                        items: [
+                            { text: "Pelaksanaan evaluasi keterlaksanaan KSP secara berkala (per semester dan akhir tahun).", notes: { 4: "Evaluasi KSP dilakukan setiap akhir semester melibatkan guru, murid, dan orang tua.", 3: "Evaluasi kurikulum dilaksanakan pada rapat kerja semester.", 2: "Evaluasi dilakukan secara lisan tanpa instrumen evaluasi.", 1: "Belum melaksanakan evaluasi keterlaksanaan KSP." } },
+                            { text: "Pemantauan progres ketercapaian indikator pembenahan PBD dan RKT per triwulan.", notes: { 4: "Sekolah memiliki catatan pemantauan triwulanan atas capaian target RKT.", 3: "Pemantauan progres RKT dilakukan setiap semester.", 2: "Pemantauan hanya dilakukan menjelang akhir tahun anggaran.", 1: "Belum ada pemantauan progres RKT." } },
+                            { text: "Pelaporan realisasi penggunaan dana BOS/ARKAS secara transparan kepada warga sekolah & komite.", notes: { 4: "Laporan realisasi BOS dipublikasikan di papan informasi sekolah dan dilaporkan tepat waktu.", 3: "Pelaporan BOS daring dan luring terlaksana tertib.", 2: "Publikasi laporan BOS di papan informasi belum diperbarui.", 1: "Pelaporan realisasi anggaran belum transparan." } },
+                            { text: "Identifikasi kendala implementasi KSP dan perumusan solusi perbaikan pembelajaran.", notes: { 4: "Kendala implementasi KSP dipetakan dan ditindaklanjuti melalui coaching/supervisi klinis.", 3: "Kendala utama telah dibahas dalam rapat dewan guru.", 2: "Catatan kendala belum disertai rencana solusi terukur.", 1: "Belum ada identifikasi kendala implementasi KSP." } },
+                            { text: "Dokumentasi portofolio praktik baik kurikulum, kokurikuler, dan peningkatan mutu sekolah.", notes: { 4: "Portofolio praktik baik terdokumentasi rapi dalam bentuk fisik dan digital.", 3: "Dokumentasi kegiatan kurikulum tersimpan dengan baik.", 2: "Dokumentasi masih tersebar di masing-masing koordinator.", 1: "Belum ada pengarsipan dokumentasi praktik baik." } },
+                            { text: "Penyusunan rekomendasi revisi KSP dan RKT untuk tahun pelajaran berikutnya berbasis bukti.", notes: { 4: "Rekomendasi revisi KSP dan RKT berbasis data evaluasi tersusun siap ditindaklanjuti.", 3: "Catatan perbaikan KSP tahun depan telah dirumuskan tim kurikulum.", 2: "Rekomendasi masih bersifat umum.", 1: "Belum menyusun rekomendasi pengembangan KSP & PBD." } }
+                        ]
+                    }
+                ]
+            },
+            manajerial_ba: {
+                key: "manajerial_ba",
+                code: "SUPERVISI_MANAJERIAL",
+                shortName: "9. Supervisi Manajerial & BA",
+                icon: "fa-briefcase",
+                badgeBg: "bg-slate-700",
+                softBg: "bg-slate-100 text-slate-800 border border-slate-300",
+                accentBorder: "hover:border-slate-500",
+                desc: "Rekapitulasi & Berita Acara Kunjungan (Supervisi Manajerial Tata Kelola Satuan Pendidikan).",
+                title: "INSTRUMEN SUPERVISI MANAJERIAL & BERITA ACARA KUNJUNGAN PENGAWAS SEKOLAH",
+                reg: "Acuan: Permendikbudristek No. 47 Tahun 2023 (Standar Pengelolaan), Perdirjen GTK No. 4831/B/HK.03.01/2023, & Standar Nasional Pendidikan",
+                koordinatorLabel: "6. Kepala Tata Usaha / Koordinator Manajerial",
+                sasaranLabel: "7. Fokus Pendampingan & Jumlah PTK (Guru/Tendik)",
+                aspects: [
+                    {
+                        num: 1,
+                        title: "ASPEK 1 — KEPEMIMPINAN PEMBELAJARAN & TATA KELOLA SEKOLAH",
+                        items: [
+                            { text: "Ketersediaan dokumen perencanaan sekolah (RKJM 4 tahunan, RKT, dan RKAS) yang mutakhir.", notes: { 4: "RKJM, RKT, dan RKAS tersusun lengkap, selaras visi-misi, dan disahkan resmi.", 3: "Dokumen perencanaan jangka menengah dan tahunan tersedia.", 2: "RKJM belum diperbarui menyesuaikan perkembangan regulasi terbaru.", 1: "Dokumen perencanaan sekolah belum lengkap." } },
+                            { text: "Efektivitas struktur organisasi sekolah, uraian tugas (tupoksi), dan pendelegasian wewenang.", notes: { 4: "Struktur organisasi jelas, SK pembagian tugas terbit tepat waktu, dan tupoksi dipahami.", 3: "SK pembagian tugas guru dan tendik tersedia lengkap.", 2: "Beberapa uraian tugas koordinator masih tumpang tindih.", 1: "Belum ada pembagian tugas manajerial yang jelas." } },
+                            { text: "Pelaksanaan supervisi akademik dan tendik oleh Kepala Sekolah secara terjadwal dan terdokumentasi.", notes: { 4: "Program, instrumen, jadwal, catatan observasi, dan umpan balik supervisi KS lengkap.", 3: "Supervisi kelas oleh Kepala Sekolah terlaksana sesuai jadwal.", 2: "Supervisi dilakukan namun dokumentasi umpan balik/tindak lanjut masih minim.", 1: "Kepala Sekolah belum melaksanakan supervisi terjadwal." } },
+                            { text: "Pengelolaan iklim kerja kolaboratif, disiplin PTK, dan budaya refleksi di satuan pendidikan.", notes: { 4: "Kehadiran PTK tinggi, komunikasi harmonis, dan rapat refleksi mutu berjalan rutin.", 3: "Kedisiplinan dan budaya kerja PTK berjalan baik.", 2: "Masih diperlukan peningkatan konsistensi kehadiran/disiplin sebagian PTK.", 1: "Iklim kerja kolaboratif dan disiplin belum terbangun baik." } },
+                            { text: "Pemutakhiran data pokok pendidikan (Dapodik), SIMPKB/Ruang GTK, dan manajemen aset sekolah.", notes: { 4: "Dapodik sinkron 100%, data PTK valid, dan buku inventaris barang/aset mutakhir.", 3: "Sinkronisasi Dapodik dan pencatatan inventaris berjalan tertib.", 2: "Beberapa data sarpras/aset pada Dapodik belum diperbarui.", 1: "Pemutakhiran data sekolah tidak tertib." } },
+                            { text: "Kemitraan strategis dengan Komite Sekolah, orang tua, Puskesmas, dan masyarakat sekitar.", notes: { 4: "Kemitraan aktif mendukung program sekolah (kesehatan, keamanan, literasi, karakter).", 3: "Komite sekolah berperan aktif dalam mendukung kegiatan sekolah.", 2: "Kemitraan masih terbatas pada rapat awal tahun saja.", 1: "Belum membangun kemitraan strategis dengan pemangku kepentingan." } }
+                        ]
+                    },
+                    {
+                        num: 2,
+                        title: "ASPEK 2 — PENGELOLAAN PTK, SARPRAS & KEUANGAN SEKOLAH",
+                        items: [
+                            { text: "Perencanaan dan pemenuhan kebutuhan PTK serta distribusi beban mengajar sesuai linieritas.", notes: { 4: "Distribusi jam mengajar proporsional sesuai sertifikasi/linieritas dan aturan beban kerja.", 3: "Pembagian tugas mengajar sesuai kebutuhan rombel.", 2: "Masih terdapat ketimpangan beban jam mengajar antar guru.", 1: "Distribusi beban kerja PTK belum tertata." } },
+                            { text: "Fasilitasi pengembangan kompetensi berkelanjutan (PKB) bagi guru dan tenaga kependidikan.", notes: { 4: "Sekolah memfasilitasi pelatihan, Kombel, MGMP, dan peningkatan literasi digital PTK.", 3: "Guru diberi kesempatan mengikuti MGMP dan diklat daring.", 2: "Pengembangan kompetensi baru diikuti oleh sebagian kecil PTK.", 1: "Belum ada program fasilitasi PKB bagi PTK." } },
+                            { text: "Pengelolaan dan pemeliharaan sarana prasarana (ruang kelas, lab, perpustakaan, sanitasi/toilet).", notes: { 4: "Ruang belajar, lab, perpustakaan, dan toilet bersih, terawat, dan berfungsi optimal.", 3: "Sarpras utama dalam kondisi layak dan bersih.", 2: "Beberapa fasilitas sanitasi/ruang penunjang memerlukan perbaikan segera.", 1: "Pemeliharaan sarana prasarana kurang diperhatikan." } },
+                            { text: "Pengelolaan lingkungan sekolah aman, sehat (UKS/kantin sehat), hijau, dan ramah anak.", notes: { 4: "Lingkungan asri, pengelolaan sampah berjalan, UKS aktif, dan bebas perundungan/asap rokok.", 3: "Lingkungan sekolah bersih dan aman bagi peserta didik.", 2: "Pengelolaan kebersihan kantin/lingkungan perlu ditingkatkan.", 1: "Lingkungan sekolah kurang aman dan kurang terawat." } },
+                            { text: "Tata kelola administrasi ketatausahaan (persuratan, buku induk murid, arsip kepegawaian).", notes: { 4: "Buku induk murid, agenda surat masuk/keluar, dan arsip PTK tertib dan mudah ditelusuri.", 3: "Administrasi ketatausahaan berjalan tertib.", 2: "Pengisian buku induk murid belum mutakhir untuk kelas berjalan.", 1: "Administrasi ketatausahaan tidak tertib." } },
+                            { text: "Akuntabilitas dan transparansi pengelolaan keuangan sekolah (BOS Reguler/Kinerja) sesuai Juknis.", notes: { 4: "SPJ, BKU, bukti transaksi, pajak, dan pelaporan BOS tertib 100% tanpa temuan.", 3: "Administrasi keuangan BOS lengkap sesuai ketentuan.", 2: "Beberapa bukti pendukung transaksi perlu dirapikan pengarsipannya.", 1: "Pengelolaan administrasi keuangan belum sesuai ketentuan." } }
+                        ]
+                    },
+                    {
+                        num: 3,
+                        title: "ASPEK 3 — LAYANAN KESISWAAN, BK & EKSTRAKURIKULER",
+                        items: [
+                            { text: "Pengelolaan administrasi kesiswaan, mutasi murid, dan pemantauan kehadiran harian peserta didik.", notes: { 4: "Rekap kehadiran murid dipantau harian dan ketidakhadiran segera ditindaklanjuti wali kelas.", 3: "Pencatatan kehadiran dan mutasi murid tertib.", 2: "Rekap bulanan kehadiran murid belum dianalisis tren absensinya.", 1: "Pemantauan kehadiran murid tidak tertib." } },
+                            { text: "Efektivitas layanan Bimbingan dan Konseling (BK) dalam pendampingan akademik, sosial, dan karier.", notes: { 4: "Program layanan BK terstruktur (klasikal, kelompok, individual) dan terdokumentasi baik.", 3: "Layanan BK berjalan baik menangani kebutuhan murid.", 2: "Layanan BK masih bersifat kuratif (menangani kasus pelanggaran saja).", 1: "Belum ada program layanan BK yang berjalan." } },
+                            { text: "Kinerja Tim Pencegahan dan Penanganan Kekerasan (TPPK) dalam mewujudkan sekolah aman.", notes: { 4: "TPPK aktif melakukan pencegahan, sosialisasi, dan memiliki alur penanganan pengaduan.", 3: "SK TPPK terbit dan alur pengaduan disosialisasikan.", 2: "TPPK sudah dibentuk namun belum memiliki program kerja rutin.", 1: "Belum membentuk TPPK sekolah." } },
+                            { text: "Pembinaan OSIS dan kegiatan ekstrakurikuler (Pramuka, olahraga, seni, KIR, keagamaan).", notes: { 4: "OSIS dan ragam ekstrakurikuler aktif berprestasi dengan pembina dan jadwal tetap.", 3: "Kegiatan OSIS dan ekstrakurikuler rutin terlaksana.", 2: "Ekstrakurikuler berjalan terbatas pada beberapa cabang saja.", 1: "Kegiatan ekstrakurikuler tidak berjalan." } },
+                            { text: "Program pembiasaan karakter positif, literasi sekolah, dan penguatan profil lulusan.", notes: { 4: "Pembiasaan pagi (literasi, ibadah, senam/kebersihan, 7 kebiasaan hebat) berjalan konsisten.", 3: "Program pembiasaan karakter dan literasi terlaksana rutin.", 2: "Pembiasaan berjalan namun belum dievaluasi keterlaksanaannya.", 1: "Belum ada program pembiasaan karakter terstruktur." } },
+                            { text: "Layanan inklusif dan akomodasi yang layak bagi peserta didik berkebutuhan khusus / rentan putus sekolah.", notes: { 4: "Murid rentan/berkebutuhan khusus terdata dan mendapat pendampingan akademik & sosial.", 3: "Sekolah memberikan perhatian khusus bagi murid yang membutuhkan bantuan.", 2: "Pendataan murid rentan putus sekolah belum terstruktur.", 1: "Belum ada layanan pendampingan inklusif." } }
+                        ]
+                    },
+                    {
+                        num: 4,
+                        title: "ASPEK 4 — BERITA ACARA KUNJUNGAN, REFLEKSI & KOMITMEN TINDAK LANJUT",
+                        items: [
+                            { text: "Keterbukaan dan kesiapan pimpinan sekolah dalam menerima pendampingan serta verifikasi data.", notes: { 4: "Kepala Sekolah dan tim sangat terbuka, kooperatif, dan menyiapkan seluruh bukti fisik.", 3: "Pimpinan sekolah kooperatif selama proses pendampingan.", 2: "Sebagian dokumen bukti fisik baru disiapkan saat kunjungan berlangsung.", 1: "Kesiapan dan keterbukaan data saat kunjungan kurang memadai." } },
+                            { text: "Kualitas dialog reflektif antara Pengawas Sekolah, Kepala Sekolah, dan tim manajemen.", notes: { 4: "Dialog berlangsung konstruktif, berbasis data, dan menghasilkan kesadaran perbaikan bersama.", 3: "Diskusi berjalan lancar membahas capaian dan kendala sekolah.", 2: "Dialog masih bersifat satu arah menerima masukan pengawas.", 1: "Tidak terjadi dialog reflektif yang bermakna." } },
+                            { text: "Kesepakatan identifikasi praktik baik sekolah yang layak diimbaskan ke sekolah binaan lain.", notes: { 4: "Praktik baik unggulan sekolah teridentifikasi jelas dan siap diimbaskan di MKKS/MGMP.", 3: "Praktik baik sekolah telah dicatat dalam berita acara kunjungan.", 2: "Praktik baik belum terdokumentasi secara sistematis.", 1: "Belum teridentifikasi praktik baik sekolah." } },
+                            { text: "Kesepakatan rencana tindak lanjut (RTL) perbaikan tata kelola manajerial yang terukur.", notes: { 4: "RTL manajerial disepakati lengkap dengan target, penanggung jawab, dan linimasa jelas.", 3: "Rencana perbaikan telah disepakati bersama Kepala Sekolah.", 2: "Komitmen perbaikan masih bersifat umum tanpa batas waktu.", 1: "Belum ada kesepakatan rencana tindak lanjut." } },
+                            { text: "Tindak lanjut hasil rekomendasi kunjungan pengawas pada periode pendampingan sebelumnya.", notes: { 4: "Seluruh rekomendasi kunjungan sebelumnya telah ditindaklanjuti 100% dengan bukti nyata.", 3: "Sebagian besar rekomendasi kunjungan sebelumnya telah dilaksanakan.", 2: "Baru sebagian kecil rekomendasi sebelumnya yang ditindaklanjuti.", 1: "Rekomendasi kunjungan sebelumnya belum ditindaklanjuti." } },
+                            { text: "Pengesahan Berita Acara Kunjungan oleh Kepala Sekolah dan Pengawas Sekolah.", notes: { 4: "Berita Acara Kunjungan ditandatangani kedua belah pihak dan diarsipkan dalam buku tamu/supervisi.", 3: "Berita acara kunjungan disahkan bersama di akhir sesi.", 2: "Berita acara masih menunggu kelengkapan lampiran dokumen.", 1: "Berita acara kunjungan belum disahkan." } }
+                        ]
+                    }
+                ]
             }
         };
 
@@ -1786,104 +2008,100 @@
                 sel.style.color = "#0f172a";
                 const rowNum = sel.getAttribute("data-row");
                 const noteEl = document.getElementById(`note-asp-${aspNum}-row-${rowNum}`);
-                if (noteEl) noteEl.textContent = "";
+                if (noteEl) noteEl.innerHTML = "";
             });
             recalculateScores();
-            showToast(`Skor & catatan Aspek ${aspNum} dikosongkan.`);
+            showToast(`Skor dan catatan Aspek ${aspNum} dikosongkan.`);
         }
 
         function getSelectedAspectsList() {
-            if (currentOutputMode === "aspek12") return [1, 2];
             if (currentOutputMode === "partisi") return [1, 3];
+            if (currentOutputMode === "aspek12") return [1, 2];
             if (currentOutputMode === "aspek123") return [1, 2, 3];
             return [1, 2, 3, 4];
         }
 
+        function applyOutputVisibility() {
+            const activeAspects = getSelectedAspectsList();
+            const isFull = currentOutputMode === "lengkap";
+
+            [1, 2, 3, 4].forEach(num => {
+                const sec = document.getElementById(`aspect-section-${num}`);
+                const row = document.getElementById(`recap-row-${num}`);
+                const visible = activeAspects.includes(num);
+                if (sec) sec.classList.toggle("hidden", !visible);
+                if (row) row.classList.toggle("hidden", !visible);
+            });
+
+            const temuanWrap = document.getElementById("section-temuan-wrap");
+            const rtlWrap = document.getElementById("section-rtl-wrap");
+            const pengesahanTitle = document.getElementById("section-pengesahan-title");
+            if (temuanWrap) temuanWrap.classList.toggle("hidden", !isFull);
+            if (rtlWrap) rtlWrap.classList.toggle("hidden", !isFull);
+            if (pengesahanTitle) {
+                pengesahanTitle.textContent = isFull
+                    ? "F. Catatan Kunjungan & Pengesahan"
+                    : "D. Catatan Kunjungan & Pengesahan";
+            }
+        }
+
         function recalculateScores() {
             const activeAspects = getSelectedAspectsList();
-            let totalObt = 0;
-            let totalMax = 0;
+            let grandObtained = 0;
+            let grandMax = 0;
 
             [1, 2, 3, 4].forEach(num => {
                 const selects = document.querySelectorAll(`select.score-select[data-aspect="${num}"]`);
                 let obt = 0;
                 let count = 0;
-                selects.forEach(s => {
-                    if (["1", "2", "3", "4"].includes(s.value)) {
-                        obt += parseInt(s.value, 10);
+                selects.forEach(sel => {
+                    const v = sel.value;
+                    if (v === "4" || v === "3" || v === "2" || v === "1") {
+                        obt += parseInt(v, 10);
                         count += 1;
                     }
                 });
                 const max = count * 4;
                 const pct = max > 0 ? (obt / max) * 100 : 0;
 
-                const obtEl = document.getElementById(`recap-obt-${num}`);
-                const maxEl = document.getElementById(`recap-max-${num}`);
-                const pctEl = document.getElementById(`recap-pct-${num}`);
-                if (obtEl) obtEl.textContent = obt;
-                if (maxEl) maxEl.textContent = max;
-                if (pctEl) pctEl.textContent = pct.toFixed(1).replace(".", ",") + "%";
+                const oEl = document.getElementById(`recap-obt-${num}`);
+                const mEl = document.getElementById(`recap-max-${num}`);
+                const pEl = document.getElementById(`recap-pct-${num}`);
+                if (oEl) oEl.textContent = obt;
+                if (mEl) mEl.textContent = max;
+                if (pEl) pEl.textContent = pct.toFixed(1).replace(".", ",") + "%";
 
                 if (activeAspects.includes(num)) {
-                    totalObt += obt;
-                    totalMax += max;
+                    grandObtained += obt;
+                    grandMax += max;
                 }
             });
 
-            const grandPct = totalMax > 0 ? (totalObt / totalMax) * 100 : 0;
-            const gObt = document.getElementById("recap-obt-total");
-            const gMax = document.getElementById("recap-max-total");
-            const gPct = document.getElementById("recap-pct-total");
+            const totalPct = grandMax > 0 ? (grandObtained / grandMax) * 100 : 0;
+            const totO = document.getElementById("recap-obt-total");
+            const totM = document.getElementById("recap-max-total");
+            const totP = document.getElementById("recap-pct-total");
             const predEl = document.getElementById("recap-predikat-total");
 
-            if (gObt) gObt.textContent = totalObt;
-            if (gMax) gMax.textContent = totalMax;
-            if (gPct) gPct.textContent = grandPct.toFixed(1).replace(".", ",") + "%";
+            if (totO) totO.textContent = grandObtained;
+            if (totM) totM.textContent = grandMax;
+            if (totP) totP.textContent = totalPct.toFixed(1).replace(".", ",") + "%";
 
             if (predEl) {
-                if (totalMax === 0) predEl.textContent = "-";
-                else if (grandPct >= 90) predEl.textContent = "Sangat Baik (Pertahankan Praktik Baik)";
-                else if (grandPct >= 80) predEl.textContent = "Baik (Penguatan Spesifik)";
-                else if (grandPct >= 70) predEl.textContent = "Cukup (Pembinaan Terarah)";
-                else if (grandPct >= 60) predEl.textContent = "Perlu Perbaikan Intensif";
-                else predEl.textContent = "Prioritas Pendampingan";
+                if (grandMax === 0) predEl.textContent = "-";
+                else if (totalPct >= 90) predEl.textContent = "Sangat Baik (Pertahankan Praktik Baik)";
+                else if (totalPct >= 80) predEl.textContent = "Baik (Penguatan Aspek Spesifik)";
+                else if (totalPct >= 70) predEl.textContent = "Cukup (Pembinaan Terarah)";
+                else if (totalPct >= 60) predEl.textContent = "Perlu Perbaikan Intensif";
+                else predEl.textContent = "Prioritas Pendampingan Intensif";
             }
         }
 
-        function applyOutputVisibility() {
-            const activeAspects = getSelectedAspectsList();
-            const isFullMode = currentOutputMode === "lengkap";
-
-            [1, 2, 3, 4].forEach(num => {
-                const sec = document.getElementById(`aspect-section-${num}`);
-                const row = document.getElementById(`recap-row-${num}`);
-                const show = activeAspects.includes(num);
-                if (sec) sec.classList.toggle("hidden", !show);
-                if (row) row.classList.toggle("hidden", !show);
-            });
-
-            const temuanWrap = document.getElementById("section-temuan-wrap");
-            const rtlWrap = document.getElementById("section-rtl-wrap");
-            const pengesahanTitle = document.getElementById("section-pengesahan-title");
-            if (temuanWrap) temuanWrap.classList.toggle("hidden", !isFullMode);
-            if (rtlWrap) rtlWrap.classList.toggle("hidden", !isFullMode);
-            if (pengesahanTitle) {
-                pengesahanTitle.textContent = isFullMode
-                    ? "F. Catatan Kunjungan & Pengesahan"
-                    : "D. Catatan Kunjungan & Pengesahan";
-            }
-        }
-
-        // =========================================================================
-        // 6. TABEL RTL DINAMIS & PERPINDAHAN PROGRAM
-        // =========================================================================
         function initRtlRows(count = 3) {
             const tbody = document.getElementById("rtl-tbody");
             if (!tbody) return;
             tbody.innerHTML = "";
-            for (let i = 1; i <= count; i++) {
-                addRtlRow();
-            }
+            for (let i = 0; i < count; i++) addRtlRow();
         }
 
         function addRtlRow() {
@@ -1894,22 +2112,49 @@
             tr.innerHTML = `
                 <td class="text-center font-semibold">${idx}</td>
                 <td><div contenteditable="true" data-placeholder="Temuan prioritas..."></div></td>
-                <td><div contenteditable="true" data-placeholder="Langkah tindak lanjut..."></div></td>
-                <td><div contenteditable="true" data-placeholder="Kepsek / Wakasek..."></div></td>
-                <td><div contenteditable="true" data-placeholder="Maks. 1 pekan"></div></td>
-                <td><div contenteditable="true" data-placeholder="Dokumen / Foto"></div></td>
+                <td><div contenteditable="true" data-placeholder="Rencana tindak lanjut..."></div></td>
+                <td><div contenteditable="true" data-placeholder="PIC / Jabatan..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Target waktu..."></div></td>
+                <td><div contenteditable="true" data-placeholder="Dokumen bukti..."></div></td>
             `;
             tbody.appendChild(tr);
         }
 
+        let toastTimer = null;
+        function showToast(msg, type = "success") {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            const iconEl = document.getElementById("toast-icon");
+            if (!toast || !msgEl || !iconEl) return;
+
+            msgEl.textContent = msg;
+            iconEl.className = type === "error"
+                ? "fa-solid fa-circle-xmark text-rose-400 text-sm"
+                : "fa-solid fa-circle-check text-emerald-400 text-sm";
+
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.remove("translate-y-2", "opacity-0"), 10);
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-2", "opacity-0");
+                setTimeout(() => toast.classList.add("hidden"), 300);
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 6. SIMPAN DRAFT PER INSTRUMEN & PERPINDAHAN ANTAR 9 INSTRUMEN
+        // =========================================================================
         function saveCurrentDraft() {
             const selects = {};
-            document.querySelectorAll("select.score-select").forEach(s => {
-                selects[`${s.getAttribute("data-aspect")}-${s.getAttribute("data-row")}`] = s.value;
-            });
             const notes = {};
-            document.querySelectorAll("[id^='note-asp-']").forEach(n => {
-                notes[n.id] = n.innerHTML;
+            document.querySelectorAll("select.score-select").forEach(sel => {
+                const a = sel.getAttribute("data-aspect");
+                const r = sel.getAttribute("data-row");
+                selects[`${a}-${r}`] = sel.value;
+            });
+            document.querySelectorAll("[id^='note-asp-']").forEach(el => {
+                notes[el.id] = el.innerHTML;
             });
             programDrafts[currentProgramKey] = {
                 koordinator: document.getElementById("id-koordinator")?.innerHTML || "",
@@ -2135,11 +2380,11 @@
             }
             if (btnP && btnL) {
                 btnP.className = currentOrientation === "portrait"
-                    ? "px-2.5 py-1 rounded-lg bg-slate-700 text-white font-semibold transition"
-                    : "px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition";
+                    ? "px-3 py-1 rounded-lg bg-slate-700 text-white font-semibold transition"
+                    : "px-3 py-1 rounded-lg text-slate-200 hover:text-white transition";
                 btnL.className = currentOrientation === "landscape"
-                    ? "px-2.5 py-1 rounded-lg bg-slate-700 text-white font-semibold transition"
-                    : "px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition";
+                    ? "px-3 py-1 rounded-lg bg-slate-700 text-white font-semibold transition"
+                    : "px-3 py-1 rounded-lg text-slate-200 hover:text-white transition";
             }
         }
 
@@ -2149,11 +2394,11 @@
             const btnP = document.getElementById("term-btn-penilaian");
             if (btnA && btnP) {
                 btnA.className = currentTermMode === "asesmen"
-                    ? "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold shadow-xs transition"
-                    : "px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition";
+                    ? "px-3 py-1 rounded-lg bg-blue-600 text-white font-semibold shadow-xs transition"
+                    : "px-3 py-1 rounded-lg text-slate-200 hover:text-white transition";
                 btnP.className = currentTermMode === "penilaian"
-                    ? "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold shadow-xs transition"
-                    : "px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition";
+                    ? "px-3 py-1 rounded-lg bg-blue-600 text-white font-semibold shadow-xs transition"
+                    : "px-3 py-1 rounded-lg text-slate-200 hover:text-white transition";
             }
             renderNavigationTabs();
             renderHomeCards();
@@ -2186,6 +2431,8 @@
         }
 
         function confirmResetActiveForm() {
+            currentSessionId = "";
+            updateSessionBadge();
             delete programDrafts[currentProgramKey];
             switchProgram(currentProgramKey, true);
             initRtlRows(3);
@@ -2197,26 +2444,465 @@
             showToast("Formulir aktif berhasil dikosongkan.");
         }
 
-        function showToast(msg, type = "success") {
-            const toast = document.getElementById("toast");
-            const msgEl = document.getElementById("toast-message");
-            const iconEl = document.getElementById("toast-icon");
-            if (!toast || !msgEl) return;
-            msgEl.textContent = msg;
-            if (iconEl) {
-                iconEl.className = type === "error"
-                    ? "fa-solid fa-circle-exclamation text-rose-400 text-sm"
-                    : "fa-solid fa-circle-check text-emerald-400 text-sm";
+        // =========================================================================
+        // 8B. INTEGRASI DATABASE GOOGLE SHEETS (SIMPAN, RIWAYAT, MUAT & HAPUS)
+        // =========================================================================
+        function getGasWebAppUrl() {
+            try {
+                const custom = localStorage.getItem("monev_gas_webapp_url");
+                if (custom && custom.trim().startsWith("http")) return custom.trim();
+            } catch (e) {}
+            return DEFAULT_GAS_URL;
+        }
+
+        function updateSessionBadge() {
+            const badge = document.getElementById("session-id-badge");
+            if (badge) badge.textContent = currentSessionId || "BARU";
+        }
+
+        function openSheetsUrlModal() {
+            const modal = document.getElementById("sheets-url-modal");
+            const input = document.getElementById("input-sheets-url");
+            if (input) input.value = getGasWebAppUrl();
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
             }
-            toast.classList.remove("hidden");
-            requestAnimationFrame(() => {
-                toast.classList.remove("translate-y-2", "opacity-0");
+        }
+
+        function closeSheetsUrlModal() {
+            const modal = document.getElementById("sheets-url-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function saveSheetsUrl() {
+            const val = (document.getElementById("input-sheets-url")?.value || "").trim();
+            if (!val.startsWith("http")) {
+                showToast("Masukkan URL Web App Google Apps Script yang valid.", "error");
+                return;
+            }
+            try { localStorage.setItem("monev_gas_webapp_url", val); } catch (e) {}
+            closeSheetsUrlModal();
+            showToast("URL Web App Google Sheets berhasil disimpan.");
+        }
+
+        function resetDefaultSheetsUrl() {
+            try { localStorage.removeItem("monev_gas_webapp_url"); } catch (e) {}
+            const input = document.getElementById("input-sheets-url");
+            if (input) input.value = DEFAULT_GAS_URL;
+            showToast("URL dikembalikan ke tautan Web App default.");
+        }
+
+        function collectFullMonevPayload() {
+            saveCurrentDraft();
+            const prog = programsData[currentProgramKey] || programsData.asas;
+            const l7 = parseInt(document.getElementById("stu-7-lk")?.value || "0", 10) || 0;
+            const p7 = parseInt(document.getElementById("stu-7-pr")?.value || "0", 10) || 0;
+            const l8 = parseInt(document.getElementById("stu-8-lk")?.value || "0", 10) || 0;
+            const p8 = parseInt(document.getElementById("stu-8-pr")?.value || "0", 10) || 0;
+            const l9 = parseInt(document.getElementById("stu-9-lk")?.value || "0", 10) || 0;
+            const p9 = parseInt(document.getElementById("stu-9-pr")?.value || "0", 10) || 0;
+
+            const scores = {};
+            const notes = {};
+            [1, 2, 3, 4].forEach(a => {
+                for (let r = 1; r <= 6; r++) {
+                    const sel = document.querySelector(`select.score-select[data-aspect="${a}"][data-row="${r}"]`);
+                    const noteEl = document.getElementById(`note-asp-${a}-row-${r}`);
+                    scores[`${a}-${r}`] = sel ? sel.value : "";
+                    notes[`${a}-${r}`] = noteEl ? noteEl.innerHTML : "";
+                }
             });
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add("translate-y-2", "opacity-0");
-                setTimeout(() => toast.classList.add("hidden"), 300);
-            }, 2600);
+
+            const rtlRows = Array.from(document.querySelectorAll("#rtl-tbody tr")).map(tr => {
+                const tds = tr.querySelectorAll("td");
+                return [
+                    tds[1]?.innerHTML || "",
+                    tds[2]?.innerHTML || "",
+                    tds[3]?.innerHTML || "",
+                    tds[4]?.innerHTML || "",
+                    tds[5]?.innerHTML || ""
+                ];
+            });
+
+            const getAspSummary = (num) => {
+                const o = document.getElementById(`recap-obt-${num}`)?.textContent || "0";
+                const m = document.getElementById(`recap-max-${num}`)?.textContent || "0";
+                const p = document.getElementById(`recap-pct-${num}`)?.textContent || "0,0%";
+                return `${o}/${m} (${p})`;
+            };
+
+            return {
+                idMonev: currentSessionId,
+                currentProgramKey,
+                currentTermMode,
+                currentOrientation,
+                currentOutputMode,
+                studentInputMode,
+                meta: {
+                    jenisInstrumen: applyTermFilter(prog.shortName),
+                    namaSekolah: document.getElementById("id-nama-sekolah")?.innerText.trim() || "",
+                    npsn: document.getElementById("id-npsn")?.innerText.trim() || "",
+                    kecamatan: document.getElementById("id-kecamatan")?.innerText.trim() || "",
+                    alamatSekolah: document.getElementById("id-alamat-sekolah")?.innerText.trim() || "",
+                    namaKepsek: document.getElementById("id-nama-kepsek")?.innerText.trim() || "",
+                    nipKepsek: document.getElementById("id-nip-kepsek")?.innerText.trim() || "",
+                    stu7Lk: l7, stu7Pr: p7,
+                    stu8Lk: l8, stu8Pr: p8,
+                    stu9Lk: l9, stu9Pr: p9,
+                    jmlVII: l7 + p7,
+                    jmlVIII: l8 + p8,
+                    jmlIX: l9 + p9,
+                    totalSiswa: l7 + p7 + l8 + p8 + l9 + p9,
+                    siswaBlankoText: document.getElementById("id-siswa-blanko-text")?.innerHTML || "",
+                    koordinator: document.getElementById("id-koordinator")?.innerHTML || "",
+                    sasaran: document.getElementById("id-sasaran")?.innerHTML || "",
+                    tglPelaksanaan: document.getElementById("id-tgl-pelaksanaan")?.innerHTML || "",
+                    tanggalMonev: document.getElementById("id-tgl-monev")?.innerText.trim() || "",
+                    titiMangsa: document.getElementById("sign-titi-mangsa")?.innerText.trim() || "",
+                    namaPengawas: document.getElementById("id-nama-pengawas")?.innerText.trim() || "",
+                    nipPengawas: document.getElementById("id-nip-pengawas")?.innerText.trim() || ""
+                },
+                recap: {
+                    d1: getAspSummary(1),
+                    d2: getAspSummary(2),
+                    d3: getAspSummary(3),
+                    d4: getAspSummary(4),
+                    totalObt: document.getElementById("recap-obt-total")?.textContent || "0",
+                    totalMax: document.getElementById("recap-max-total")?.textContent || "0",
+                    totalPct: document.getElementById("recap-pct-total")?.textContent || "0,0%",
+                    predikat: document.getElementById("recap-predikat-total")?.textContent || ""
+                },
+                scores,
+                notes,
+                temuan: {
+                    f1: document.getElementById("temuan-1-faktual")?.innerHTML || "",
+                    r1: document.getElementById("temuan-1-rekom")?.innerHTML || "",
+                    f2: document.getElementById("temuan-2-faktual")?.innerHTML || "",
+                    r2: document.getElementById("temuan-2-rekom")?.innerHTML || "",
+                    f3: document.getElementById("temuan-3-faktual")?.innerHTML || "",
+                    r3: document.getElementById("temuan-3-rekom")?.innerHTML || ""
+                },
+                rtlRows,
+                catatanAkhir: document.getElementById("catatan-pengawas-akhir")?.innerHTML || ""
+            };
+        }
+
+        async function saveToGoogleSheets() {
+            if (currentView !== "form") showView("form");
+            const btn = document.getElementById("btn-save-sheets");
+            const origHtml = btn ? btn.innerHTML : "";
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan...</span>';
+            }
+
+            try {
+                const payload = collectFullMonevPayload();
+                if (typeof google !== "undefined" && google.script && google.script.run) {
+                    await new Promise((resolve, reject) => {
+                        google.script.run
+                            .withSuccessHandler(res => {
+                                if (res && res.success) {
+                                    currentSessionId = res.idMonev || currentSessionId;
+                                    updateSessionBadge();
+                                    showToast(res.message || "Tersimpan ke Google Sheets!");
+                                    resolve(res);
+                                } else {
+                                    reject(new Error(res?.message || "Gagal menyimpan data."));
+                                }
+                            })
+                            .withFailureHandler(err => reject(err))
+                            .saveMonevToDatabase(payload);
+                    });
+                } else {
+                    const url = getGasWebAppUrl();
+                    const resp = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "save", payload })
+                    });
+                    const res = await resp.json();
+                    if (res && res.success) {
+                        currentSessionId = res.idMonev || currentSessionId;
+                        updateSessionBadge();
+                        showToast(res.message || "Tersimpan ke Google Sheets!");
+                    } else {
+                        throw new Error(res?.message || "Gagal menyimpan ke Google Sheets.");
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal simpan Sheets: " + err.message, "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
+        }
+
+        function openHistoryModal() {
+            const modal = document.getElementById("history-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+            fetchHistoryList();
+        }
+
+        function closeHistoryModal() {
+            const modal = document.getElementById("history-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        async function fetchHistoryList() {
+            const container = document.getElementById("history-list-container");
+            if (container) {
+                container.innerHTML = '<div class="p-8 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat daftar riwayat dari Google Sheets...</div>';
+            }
+            try {
+                let list = [];
+                if (typeof google !== "undefined" && google.script && google.script.run) {
+                    list = await new Promise((resolve, reject) => {
+                        google.script.run
+                            .withSuccessHandler(res => resolve(res || []))
+                            .withFailureHandler(err => reject(err))
+                            .getHistoryList();
+                    });
+                } else {
+                    const url = getGasWebAppUrl() + "?action=history";
+                    const resp = await fetch(url);
+                    const json = await resp.json();
+                    if (!json.success) throw new Error(json.message || "Gagal mengambil riwayat.");
+                    list = json.data || [];
+                }
+                cachedHistoryRows = list;
+                renderHistoryTable(list);
+            } catch (err) {
+                if (container) {
+                    container.innerHTML = `<div class="p-6 text-center text-xs text-rose-600">Gagal memuat riwayat: ${err.message}</div>`;
+                }
+            }
+        }
+
+        function filterHistoryTable() {
+            const q = (document.getElementById("history-search-input")?.value || "").toLowerCase().trim();
+            if (!q) return renderHistoryTable(cachedHistoryRows);
+            const filtered = cachedHistoryRows.filter(item =>
+                String(item.namaSekolah || "").toLowerCase().includes(q) ||
+                String(item.jenisInstrumen || "").toLowerCase().includes(q) ||
+                String(item.tanggalMonev || "").toLowerCase().includes(q) ||
+                String(item.idMonev || "").toLowerCase().includes(q)
+            );
+            renderHistoryTable(filtered);
+        }
+
+        function renderHistoryTable(rows) {
+            const container = document.getElementById("history-list-container");
+            if (!container) return;
+            if (!rows || rows.length === 0) {
+                container.innerHTML = '<div class="p-8 text-center text-xs text-slate-500">Belum ada data riwayat Monev tersimpan di Google Sheets.</div>';
+                return;
+            }
+            let html = `
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                        <tr>
+                            <th class="p-2.5 border-b border-slate-200">Sekolah Binaan</th>
+                            <th class="p-2.5 border-b border-slate-200">Instrumen</th>
+                            <th class="p-2.5 border-b border-slate-200">Tanggal Monev</th>
+                            <th class="p-2.5 border-b border-slate-200 text-center">Capaian</th>
+                            <th class="p-2.5 border-b border-slate-200 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+            `;
+            rows.forEach(r => {
+                html += `
+                    <tr class="hover:bg-blue-50/60">
+                        <td class="p-2.5">
+                            <div class="font-bold text-slate-900">${r.namaSekolah}</div>
+                            <div class="text-[10px] font-mono text-slate-400">${r.idMonev} • ${r.waktuSimpan}</div>
+                        </td>
+                        <td class="p-2.5">
+                            <div class="font-semibold text-blue-900">${r.jenisInstrumen}</div>
+                            <div class="text-[10px] text-slate-500">${r.cakupanOutput}</div>
+                        </td>
+                        <td class="p-2.5 text-slate-700">${r.tanggalMonev}</td>
+                        <td class="p-2.5 text-center font-bold text-emerald-700">${r.persentaseAkhir}</td>
+                        <td class="p-2.5 text-right whitespace-nowrap space-x-1">
+                            <button type="button" onclick="loadHistorySession('${r.idMonev}')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Buka</button>
+                            <button type="button" onclick="deleteHistorySession('${r.idMonev}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200" title="Hapus">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += "</tbody></table>";
+            container.innerHTML = html;
+        }
+
+        async function loadHistorySession(idMonev) {
+            try {
+                let res = null;
+                if (typeof google !== "undefined" && google.script && google.script.run) {
+                    res = await new Promise((resolve, reject) => {
+                        google.script.run
+                            .withSuccessHandler(r => resolve(r))
+                            .withFailureHandler(err => reject(err))
+                            .loadMonevById(idMonev);
+                    });
+                } else {
+                    const url = getGasWebAppUrl() + "?action=load&id=" + encodeURIComponent(idMonev);
+                    const resp = await fetch(url);
+                    res = await resp.json();
+                }
+
+                if (!res || !res.success || !res.payload) {
+                    throw new Error(res?.message || "Data tidak ditemukan.");
+                }
+
+                const p = res.payload;
+                currentSessionId = p.idMonev || idMonev;
+                updateSessionBadge();
+
+                if (p.currentTermMode) setTermMode(p.currentTermMode);
+                if (p.currentOrientation) setOrientation(p.currentOrientation);
+                if (p.currentOutputMode) {
+                    const outSel = document.getElementById("output-mode-select");
+                    if (outSel) outSel.value = p.currentOutputMode;
+                    setOutputMode(p.currentOutputMode);
+                }
+
+                switchProgram(p.currentProgramKey || "asas", true);
+
+                const m = p.meta || {};
+                const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v || ""; };
+                const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v || ""; };
+                const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+
+                setTxt("id-nama-sekolah", m.namaSekolah);
+                setTxt("id-npsn", m.npsn);
+                setTxt("id-kecamatan", m.kecamatan);
+                setTxt("id-alamat-sekolah", m.alamatSekolah);
+                setTxt("id-nama-kepsek", m.namaKepsek);
+                setTxt("id-nip-kepsek", m.nipKepsek);
+                setTxt("id-nama-pengawas", m.namaPengawas);
+                setTxt("id-nip-pengawas", m.nipPengawas);
+                setTxt("id-tgl-monev", m.tanggalMonev);
+                setTxt("sign-titi-mangsa", m.titiMangsa || m.tanggalMonev);
+
+                setVal("stu-7-lk", m.stu7Lk || "");
+                setVal("stu-7-pr", m.stu7Pr || "");
+                setVal("stu-8-lk", m.stu8Lk || "");
+                setVal("stu-8-pr", m.stu8Pr || "");
+                setVal("stu-9-lk", m.stu9Lk || "");
+                setVal("stu-9-pr", m.stu9Pr || "");
+                recalcStudents();
+
+                if (p.studentInputMode && p.studentInputMode !== studentInputMode) {
+                    toggleStudentInputMode();
+                }
+                if (m.siswaBlankoText) setHtml("id-siswa-blanko-text", m.siswaBlankoText);
+
+                setHtml("id-koordinator", m.koordinator);
+                setHtml("id-sasaran", m.sasaran);
+                setHtml("id-tgl-pelaksanaan", m.tglPelaksanaan);
+
+                Object.entries(p.scores || {}).forEach(([k, val]) => {
+                    const [a, r] = k.split("-");
+                    const sel = document.querySelector(`select.score-select[data-aspect="${a}"][data-row="${r}"]`);
+                    if (sel) {
+                        sel.value = val || "";
+                        onScoreSelectChange(sel);
+                    }
+                });
+
+                Object.entries(p.notes || {}).forEach(([k, html]) => {
+                    const [a, r] = k.split("-");
+                    const el = document.getElementById(`note-asp-${a}-row-${r}`);
+                    if (el) el.innerHTML = html || "";
+                });
+
+                if (p.temuan) {
+                    setHtml("temuan-1-faktual", p.temuan.f1);
+                    setHtml("temuan-1-rekom", p.temuan.r1);
+                    setHtml("temuan-2-faktual", p.temuan.f2);
+                    setHtml("temuan-2-rekom", p.temuan.r2);
+                    setHtml("temuan-3-faktual", p.temuan.f3);
+                    setHtml("temuan-3-rekom", p.temuan.r3);
+                }
+
+                if (Array.isArray(p.rtlRows) && p.rtlRows.length > 0) {
+                    const tbody = document.getElementById("rtl-tbody");
+                    if (tbody) {
+                        tbody.innerHTML = "";
+                        p.rtlRows.forEach(rowVals => {
+                            addRtlRow();
+                            const lastTr = tbody.lastElementChild;
+                            const tds = lastTr.querySelectorAll("td");
+                            for (let c = 0; c < 5; c++) {
+                                const div = tds[c + 1]?.querySelector("div");
+                                if (div) div.innerHTML = rowVals[c] || "";
+                            }
+                        });
+                    }
+                }
+
+                setHtml("catatan-pengawas-akhir", p.catatanAkhir);
+                syncSharedFieldsToSignature();
+                recalculateScores();
+                closeHistoryModal();
+                showView("form");
+                showToast("Arsip Monev berhasil dimuat!");
+            } catch (err) {
+                showToast("Gagal memuat arsip: " + err.message, "error");
+            }
+        }
+
+        async function deleteHistorySession(idMonev) {
+            try {
+                if (typeof google !== "undefined" && google.script && google.script.run) {
+                    await new Promise((resolve, reject) => {
+                        google.script.run
+                            .withSuccessHandler(res => resolve(res))
+                            .withFailureHandler(err => reject(err))
+                            .deleteMonevById(idMonev);
+                    });
+                } else {
+                    const url = getGasWebAppUrl();
+                    await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "delete", idMonev })
+                    });
+                }
+                if (currentSessionId === idMonev) {
+                    currentSessionId = "";
+                    updateSessionBadge();
+                }
+                showToast("Riwayat berhasil dihapus dari Google Sheets.");
+                fetchHistoryList();
+            } catch (err) {
+                showToast("Gagal menghapus riwayat: " + err.message, "error");
+            }
+        }
+
+        function startNewMonevSession() {
+            currentSessionId = "";
+            updateSessionBadge();
+            confirmResetActiveForm();
+            closeHistoryModal();
+            showView("form");
+            showToast("Sesi Monev baru siap diisi.");
         }
 
         // =========================================================================
@@ -2242,11 +2928,123 @@
         }
 
         function printWithSmartTitle() {
-            if (currentView !== "form") showView("form");
             const oldTitle = document.title;
+            if (currentView === "home") {
+                document.title = "Daftar_9_Instrumen_Monev_Terpadu_SMP_Disdik_Garut";
+                window.print();
+                setTimeout(() => { document.title = oldTitle; }, 600);
+                return;
+            }
+            if (currentView === "guide") {
+                printGuidePdf();
+                return;
+            }
             document.title = buildSmartFilename("pdf").replace(/\.pdf$/i, "");
             window.print();
             setTimeout(() => { document.title = oldTitle; }, 600);
+        }
+
+        function printGuidePdf() {
+            if (currentView !== "guide") showView("guide");
+            const oldTitle = document.title;
+            document.title = "Panduan_Penggunaan_Aplikasi_Monev_Terpadu_SMP";
+            window.print();
+            setTimeout(() => { document.title = oldTitle; }, 600);
+        }
+
+        async function buildKopGarutDocxElements() {
+            const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ImageRun } = window.docx;
+            const logoPngDataUrl = await renderGarutLogoPngDataUrl(200);
+            const borderNone = { style: BorderStyle.NONE, size: 0, color: "auto" };
+
+            if (logoPngDataUrl && typeof ImageRun !== "undefined") {
+                const base64Part = logoPngDataUrl.split(",")[1];
+                const binaryStr = atob(base64Part);
+                const imgBytes = new Uint8Array(binaryStr.length);
+                for (let i = 0; i < binaryStr.length; i++) {
+                    imgBytes[i] = binaryStr.charCodeAt(i);
+                }
+
+                const kopBorders = {
+                    top: borderNone,
+                    left: borderNone,
+                    right: borderNone,
+                    bottom: { style: BorderStyle.DOUBLE, size: 12, color: "0f172a" }
+                };
+
+                return [
+                    new Table({
+                        width: { size: 100, type: WidthType.PERCENTAGE },
+                        rows: [
+                            new TableRow({
+                                cantSplit: true,
+                                children: [
+                                    new TableCell({
+                                        width: { size: 15, type: WidthType.PERCENTAGE },
+                                        borders: kopBorders,
+                                        verticalAlign: "center",
+                                        margins: { top: 0, bottom: 70, left: 20, right: 40 },
+                                        children: [
+                                            new Paragraph({
+                                                alignment: AlignmentType.CENTER,
+                                                spacing: { before: 0, after: 0 },
+                                                children: [
+                                                    new ImageRun({
+                                                        data: imgBytes,
+                                                        transformation: { width: 58, height: 60 }
+                                                    })
+                                                ]
+                                            })
+                                        ]
+                                    }),
+                                    new TableCell({
+                                        width: { size: 85, type: WidthType.PERCENTAGE },
+                                        borders: kopBorders,
+                                        verticalAlign: "center",
+                                        margins: { top: 0, bottom: 70, left: 20, right: 60 },
+                                        children: [
+                                            new Paragraph({
+                                                alignment: AlignmentType.CENTER,
+                                                spacing: { before: 0, after: 15 },
+                                                children: [new TextRun({ text: "PEMERINTAH KABUPATEN GARUT", bold: true, size: 22, font: "Calibri" })]
+                                            }),
+                                            new Paragraph({
+                                                alignment: AlignmentType.CENTER,
+                                                spacing: { before: 0, after: 15 },
+                                                children: [new TextRun({ text: "DINAS PENDIDIKAN", bold: true, size: 28, font: "Calibri" })]
+                                            }),
+                                            new Paragraph({
+                                                alignment: AlignmentType.CENTER,
+                                                spacing: { before: 0, after: 0 },
+                                                children: [new TextRun({ text: "Jalan Pembangunan No. 179 Telp. (0262) 233155 Fax. (0262) 540203 Garut 44151", size: 17, font: "Calibri" })]
+                                            })
+                                        ]
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                ];
+            }
+
+            return [
+                new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 20 },
+                    children: [new TextRun({ text: "PEMERINTAH KABUPATEN GARUT", bold: true, size: 22, font: "Calibri" })]
+                }),
+                new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 20 },
+                    children: [new TextRun({ text: "DINAS PENDIDIKAN", bold: true, size: 28, font: "Calibri" })]
+                }),
+                new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 100 },
+                    border: { bottom: { style: BorderStyle.DOUBLE, size: 12, color: "0f172a" } },
+                    children: [new TextRun({ text: "Jalan Pembangunan No. 179 Telp. (0262) 233155 Fax. (0262) 540203 Garut 44151", size: 18, font: "Calibri" })]
+                })
+            ];
         }
 
         async function downloadWordDocx() {
@@ -2254,19 +3052,22 @@
                 showToast("Library Word belum siap. Pastikan perangkat terhubung internet.", "error");
                 return;
             }
-            if (currentView !== "form") showView("form");
+            if (currentView === "home") {
+                return downloadHomeSummaryDocx();
+            }
+            if (currentView === "guide") {
+                return downloadGuideDocx();
+            }
 
             try {
-                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, PageBreak, TabStopType, HeightRule, ImageRun } = window.docx;
+                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, PageBreak, TabStopType, HeightRule } = window.docx;
 
                 const prog = programsData[currentProgramKey];
                 const isFullMode = currentOutputMode === "lengkap";
                 const activeAspects = getSelectedAspectsList();
                 const blankoStyle = document.getElementById("blanko-note-mode")?.value || "empty";
-                const logoPngDataUrl = await renderGarutLogoPngDataUrl(180);
 
                 const borderSolid = { style: BorderStyle.SINGLE, size: 6, color: "334155" };
-                const borderNone = { style: BorderStyle.NONE, size: 0, color: "auto" };
                 const cellBorders = { top: borderSolid, bottom: borderSolid, left: borderSolid, right: borderSolid };
 
                 const makeCell = (text, opts = {}) => {
@@ -2293,123 +3094,37 @@
                     });
                 };
 
-                const page1Children = [];
-                // Kop Surat Resmi dengan Lambang Kabupaten Garut (Proporsional & Presisi)
-                if (logoPngDataUrl && typeof ImageRun !== "undefined") {
-                    const base64Part = logoPngDataUrl.split(",")[1];
-                    const binaryStr = atob(base64Part);
-                    const imgBytes = new Uint8Array(binaryStr.length);
-                    for (let i = 0; i < binaryStr.length; i++) {
-                        imgBytes[i] = binaryStr.charCodeAt(i);
-                    }
-
-                    const kopBorders = {
-                        top: borderNone,
-                        left: borderNone,
-                        right: borderNone,
-                        bottom: { style: BorderStyle.DOUBLE, size: 12, color: "0f172a" }
-                    };
-
-                    page1Children.push(
-                        new Table({
-                            width: { size: 100, type: WidthType.PERCENTAGE },
-                            rows: [
-                                new TableRow({
-                                    cantSplit: true,
-                                    children: [
-                                        new TableCell({
-                                            width: { size: 14, type: WidthType.PERCENTAGE },
-                                            borders: kopBorders,
-                                            verticalAlign: "center",
-                                            margins: { top: 0, bottom: 70, left: 20, right: 40 },
-                                            children: [
-                                                new Paragraph({
-                                                    alignment: AlignmentType.CENTER,
-                                                    spacing: { before: 0, after: 0 },
-                                                    children: [
-                                                        new ImageRun({
-                                                            data: imgBytes,
-                                                            transformation: { width: 56, height: 56 }
-                                                        })
-                                                    ]
-                                                })
-                                            ]
-                                        }),
-                                        new TableCell({
-                                            width: { size: 86, type: WidthType.PERCENTAGE },
-                                            borders: kopBorders,
-                                            verticalAlign: "center",
-                                            margins: { top: 0, bottom: 70, left: 20, right: 60 },
-                                            children: [
-                                                new Paragraph({
-                                                    alignment: AlignmentType.CENTER,
-                                                    spacing: { before: 0, after: 15 },
-                                                    children: [new TextRun({ text: "PEMERINTAH KABUPATEN GARUT", bold: true, size: 22, font: "Calibri" })]
-                                                }),
-                                                new Paragraph({
-                                                    alignment: AlignmentType.CENTER,
-                                                    spacing: { before: 0, after: 15 },
-                                                    children: [new TextRun({ text: "DINAS PENDIDIKAN", bold: true, size: 28, font: "Calibri" })]
-                                                }),
-                                                new Paragraph({
-                                                    alignment: AlignmentType.CENTER,
-                                                    spacing: { before: 0, after: 0 },
-                                                    children: [new TextRun({ text: "Jalan Pembangunan No. 179 Telp. (0262) 233155 Fax. (0262) 540203 Garut 44151", size: 17, font: "Calibri" })]
-                                                })
-                                            ]
-                                        })
-                                    ]
-                                })
-                            ]
-                        })
-                    );
-                } else {
-                    page1Children.push(
-                        new Paragraph({
-                            alignment: AlignmentType.CENTER,
-                            spacing: { before: 0, after: 20 },
-                            children: [new TextRun({ text: "PEMERINTAH KABUPATEN GARUT", bold: true, size: 22, font: "Calibri" })]
-                        }),
-                        new Paragraph({
-                            alignment: AlignmentType.CENTER,
-                            spacing: { before: 0, after: 20 },
-                            children: [new TextRun({ text: "DINAS PENDIDIKAN", bold: true, size: 28, font: "Calibri" })]
-                        }),
-                        new Paragraph({
-                            alignment: AlignmentType.CENTER,
-                            spacing: { before: 0, after: 100 },
-                            border: { bottom: { style: BorderStyle.DOUBLE, size: 12, color: "0f172a" } },
-                            children: [new TextRun({ text: "Jalan Pembangunan No. 179 Telp. (0262) 233155 Fax. (0262) 540203 Garut 44151", size: 18, font: "Calibri" })]
-                        })
-                    );
-                }
-
-                page1Children.push(
-                    new Paragraph({
-                        alignment: AlignmentType.CENTER,
-                        spacing: { before: 70, after: 15 },
-                        children: [new TextRun({ text: applyTermFilter(prog.title), bold: true, size: 21, font: "Calibri" })]
-                    }),
-                    new Paragraph({
-                        alignment: AlignmentType.CENTER,
-                        spacing: { before: 0, after: 65 },
-                        children: [new TextRun({ text: "JENJANG SEKOLAH MENENGAH PERTAMA (SMP) • TAHUN PELAJARAN 2026/2027", bold: true, size: 18, color: "1e3a8a", font: "Calibri" })]
-                    })
-                );
-
-                // Bagian A Identitas
-                const namaSekolah = document.getElementById("id-nama-sekolah")?.innerText.trim() || "........................................................................";
-                const npsn = document.getElementById("id-npsn")?.innerText.trim() || "..............";
+                const page1Children = await buildKopGarutDocxElements();
+                const namaSekolah = document.getElementById("id-nama-sekolah")?.innerText.trim() || "..................................................";
+                const npsn = document.getElementById("id-npsn")?.innerText.trim() || "................";
                 const kec = document.getElementById("id-kecamatan")?.innerText.trim() || "....................................";
-                const alamat = document.getElementById("id-alamat-sekolah")?.innerText.trim() || "........................................................................";
+                const alamat = document.getElementById("id-alamat-sekolah")?.innerText.trim() || "..................................................";
                 const kepsek = document.getElementById("id-nama-kepsek")?.innerText.trim() || "..................................................";
                 const nipKepsek = document.getElementById("id-nip-kepsek")?.innerText.trim() || "........................................";
                 const koor = document.getElementById("id-koordinator")?.innerText.trim() || "..................................................";
                 const sasaran = document.getElementById("id-sasaran")?.innerText.trim() || "..................................................";
-                const tglPel = document.getElementById("id-tgl-pelaksanaan")?.innerText.trim() || "....................................";
+                const tglPel = document.getElementById("id-tgl-pelaksanaan")?.innerText.trim() || "............................";
                 const tglMonev = document.getElementById("id-tgl-monev")?.innerText.trim() || getTodayIndonesianDate();
                 const pengawas = document.getElementById("id-nama-pengawas")?.innerText.trim() || "Ida Faridlah, M.Ag.";
                 const nipPengawas = document.getElementById("id-nip-pengawas")?.innerText.trim() || "197205141998022002";
+
+                page1Children.push(
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 100, after: 20 },
+                        children: [new TextRun({ text: applyTermFilter(prog.title), bold: true, size: 22, font: "Calibri" })]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 0, after: 20 },
+                        children: [new TextRun({ text: "JENJANG SEKOLAH MENENGAH PERTAMA (SMP) • TAHUN PELAJARAN 2026/2027", bold: true, size: 19, color: "1e3a8a", font: "Calibri" })]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 0, after: 90 },
+                        children: [new TextRun({ text: prog.reg, italics: true, size: 17, color: "475569", font: "Calibri" })]
+                    })
+                );
 
                 let siswaText = "";
                 if (studentInputMode === "auto") {
@@ -2746,29 +3461,46 @@
                 return;
             }
             const { Document, Packer, Paragraph, TextRun, AlignmentType } = window.docx;
+            const kopElements = await buildKopGarutDocxElements();
             const doc = new Document({
                 sections: [{
+                    properties: {
+                        page: { margin: { top: 700, bottom: 700, left: 850, right: 850 } }
+                    },
                     children: [
+                        ...kopElements,
                         new Paragraph({
                             alignment: AlignmentType.CENTER,
-                            spacing: { after: 120 },
-                            children: [new TextRun({ text: "PANDUAN PENGGUNAAN APLIKASI MONEV TERPADU SMP", bold: true, size: 28, font: "Calibri" })]
+                            spacing: { before: 140, after: 160 },
+                            children: [new TextRun({ text: "PANDUAN PENGGUNAAN APLIKASI MONEV TERPADU SMP (9 INSTRUMEN)", bold: true, size: 26, font: "Calibri" })]
                         }),
                         new Paragraph({
-                            spacing: { after: 100 },
-                            children: [new TextRun({ text: "1. Pilih Instrumen Monev melalui tombol Menu Instrumen atau kartu Beranda (ASAS, ASAT, ASAJ, Monev TKA, PPDB/SPMB, MPLS Ramah, atau Supervisi Pembelajaran).", size: 22, font: "Calibri" })]
+                            spacing: { after: 110 },
+                            children: [
+                                new TextRun({ text: "1. Memilih 9 Instrumen Monev: ", bold: true, size: 22, font: "Calibri" }),
+                                new TextRun({ text: "Buka Menu Instrumen di pojok kiri atas atau pilih kartu di Beranda (1. ASAS, 2. ASAT, 3. ASAJ Kelas IX, 4. Monev TKA, 5. PPDB/SPMB, 6. MPLS Ramah, 7. Supervisi Pembelajaran Mendalam, 8. Pendampingan KSP & PBD, serta 9. Supervisi Manajerial & Berita Acara).", size: 22, font: "Calibri" })
+                            ]
                         }),
                         new Paragraph({
-                            spacing: { after: 100 },
-                            children: [new TextRun({ text: "2. Isi Bagian A (Identitas Sekolah Binaan & Pengawas Sekolah). Data identitas otomatis tersalin ke seluruh 7 instrumen dan blok tanda tangan.", size: 22, font: "Calibri" })]
+                            spacing: { after: 110 },
+                            children: [
+                                new TextRun({ text: "2. Sinkronisasi Identitas Otomatis: ", bold: true, size: 22, font: "Calibri" }),
+                                new TextRun({ text: "Isi Bagian A (Identitas Sekolah Binaan & Pengawas Sekolah). Data identitas otomatis tersalin ke seluruh 9 instrumen dan blok tanda tangan pengesahan.", size: 22, font: "Calibri" })
+                            ]
                         }),
                         new Paragraph({
-                            spacing: { after: 100 },
-                            children: [new TextRun({ text: "3. Pilih skor (4, 3, 2, 1, atau NA) atau pilih kalimat bukti pada dropdown untuk pengisian dua arah otomatis.", size: 22, font: "Calibri" })]
+                            spacing: { after: 110 },
+                            children: [
+                                new TextRun({ text: "3. Penskoran Dua Arah: ", bold: true, size: 22, font: "Calibri" }),
+                                new TextRun({ text: "Pilih skor (4, 3, 2, 1, atau NA) untuk mengisi kalimat bukti secara otomatis, atau pilih kalimat bukti pada dropdown untuk menetapkan skornya.", size: 22, font: "Calibri" })
+                            ]
                         }),
                         new Paragraph({
-                            spacing: { after: 100 },
-                            children: [new TextRun({ text: "4. Pilih cakupan Output (Aspek 1 & 3, Aspek 1 & 2, Aspek 1–3, atau Aspek 1–4 Lengkap) lalu klik Unduh Word (.docx) atau Cetak / PDF.", size: 22, font: "Calibri" })]
+                            spacing: { after: 110 },
+                            children: [
+                                new TextRun({ text: "4. Unduh Word (.docx) & PDF di Semua Halaman: ", bold: true, size: 22, font: "Calibri" }),
+                                new TextRun({ text: "Pilih cakupan Output (2 Halaman atau 3 Halaman Lengkap) pada lembar instrumen, lalu klik Unduh Word (.docx) atau Cetak / PDF. Tombol unduh juga tersedia langsung di halaman Beranda dan Panduan Penggunaan.", size: 22, font: "Calibri" })
+                            ]
                         })
                     ]
                 }]
@@ -2783,6 +3515,68 @@
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast("Panduan penggunaan (.docx) berhasil diunduh!");
+        }
+
+        async function downloadHomeSummaryDocx() {
+            if (typeof window.docx === "undefined") {
+                showToast("Library Word belum siap.", "error");
+                return;
+            }
+            const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle } = window.docx;
+            const kopElements = await buildKopGarutDocxElements();
+            const borderSolid = { style: BorderStyle.SINGLE, size: 6, color: "334155" };
+            const cellBorders = { top: borderSolid, bottom: borderSolid, left: borderSolid, right: borderSolid };
+
+            const headerRow = new TableRow({
+                tableHeader: true,
+                cantSplit: true,
+                children: [
+                    new TableCell({ width: { size: 7, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "No.", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 33, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Nama Instrumen Monev", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 60, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Ruang Lingkup & Acuan Regulasi", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] })
+                ]
+            });
+
+            const rows = Object.values(programsData).map((p, idx) => new TableRow({
+                cantSplit: true,
+                children: [
+                    new TableCell({ width: { size: 7, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: String(idx + 1), bold: true, size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 33, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [new Paragraph({ children: [new TextRun({ text: applyTermFilter(p.shortName), bold: true, size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 60, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [
+                        new Paragraph({ children: [new TextRun({ text: applyTermFilter(p.desc), size: 18, font: "Calibri" })] }),
+                        new Paragraph({ children: [new TextRun({ text: p.reg, italics: true, size: 16, color: "475569", font: "Calibri" })] })
+                    ] })
+                ]
+            }));
+
+            const doc = new Document({
+                sections: [{
+                    properties: { page: { margin: { top: 700, bottom: 700, left: 800, right: 800 } } },
+                    children: [
+                        ...kopElements,
+                        new Paragraph({
+                            alignment: AlignmentType.CENTER,
+                            spacing: { before: 120, after: 120 },
+                            children: [new TextRun({ text: "DAFTAR 9 INSTRUMEN MONITORING & EVALUASI TERPADU JENJANG SMP", bold: true, size: 24, font: "Calibri" })]
+                        }),
+                        new Table({
+                            width: { size: 100, type: WidthType.PERCENTAGE },
+                            rows: [headerRow, ...rows]
+                        })
+                    ]
+                }]
+            });
+
+            const blob = await Packer.toBlob(doc);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Daftar_9_Instrumen_Monev_Terpadu_SMP_Garut.docx";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("Daftar 9 Instrumen (.docx) berhasil diunduh!");
         }
 
         // =========================================================================
