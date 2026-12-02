@@ -474,6 +474,37 @@
             <div id="home-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- Diisi otomatis via JS -->
             </div>
+
+            <!-- Panel Ringkasan Tautan / Folder Bukti Fisik Lintas 9 Instrumen (Halaman Beranda) -->
+            <div class="mt-8 bg-white/95 backdrop-blur-xs rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-tree text-blue-600"></i>
+                            <span>Rekap Folder &amp; Tautan Bukti Fisik Kegiatan (Semua Menu Navigasi)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Daftar tautan Google Drive atau folder bukti fisik yang telah ditautkan pada masing-masing instrumen</p>
+                    </div>
+                    <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="fa-solid fa-link mr-1"></i>Tersinkron Otomatis
+                    </span>
+                </div>
+                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-2.5 w-12 text-center">No.</th>
+                                <th class="p-2.5 w-56">Menu / Instrumen</th>
+                                <th class="p-2.5">Tautan Link / Folder Bukti Fisik</th>
+                                <th class="p-2.5 w-28 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="home-evidence-summary-tbody" class="divide-y divide-slate-200 bg-white">
+                            <!-- Diisi otomatis via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </section>
 
         <!-- ========================================================= -->
@@ -534,6 +565,11 @@
                         <div class="w-8 h-8 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center mb-3 shadow-xs">4</div>
                         <h3 class="font-bold text-purple-950 mb-1.5">Kunci Output 2 / 3 Halaman Penuh</h3>
                         <p class="text-slate-700 text-xs leading-relaxed">Ukuran font standar dan tinggi baris otomatis menyesuaikan cakupan halaman (<em>Aspek 1–2</em>, <em>Aspek 1 &amp; 3</em>, <em>Aspek 1–3</em> dalam 2 halaman, atau <em>Aspek 1–4 Lengkap</em> dalam 3 halaman) sehingga halaman terisi penuh tanpa ruang kosong maupun tabel menggantung.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-50 to-sky-50/50 border border-cyan-200/80 md:col-span-2">
+                        <div class="w-8 h-8 rounded-xl bg-cyan-600 text-white font-bold flex items-center justify-center mb-3 shadow-xs">5</div>
+                        <h3 class="font-bold text-cyan-950 mb-1.5">Unggah Folder / Tautkan Link Bukti Fisik per Menu Navigasi</h3>
+                        <p class="text-slate-700 text-xs leading-relaxed">Pada setiap halaman instrumen (Baris 10 Identitas &amp; Kolom Bukti/Tautan pada tabel indikator), Anda dapat langsung menempelkan <strong>tautan Google Drive / Cloud</strong> atau memilih <strong>folder bukti fisik dari perangkat</strong>. Seluruh tautan otomatis tercetak pada hasil ekspor Word (<code>.docx</code>) dan direkap di halaman Beranda.</p>
                     </div>
                 </div>
             </div>
@@ -694,6 +730,36 @@
                                         <span class="text-slate-400">|</span>
                                         <span>NIP:</span>
                                         <div id="id-nip-pengawas" data-shared="nipPengawas" contenteditable="true" data-placeholder="19......................." class="min-w-[140px] font-mono">197205141998022002</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold bg-blue-50/70 text-blue-950">
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-folder-open text-blue-600"></i>
+                                        <span>10. Folder / Link Bukti Fisik Kegiatan</span>
+                                    </div>
+                                </td>
+                                <td class="bg-blue-50/30">
+                                    <div class="space-y-1.5">
+                                        <div class="no-print flex flex-wrap items-center gap-1.5">
+                                            <input type="url" id="id-bukti-link-input" oninput="onProgramEvidenceLinkInput(this.value)" placeholder="Tempel link folder Google Drive / OneDrive bukti fisik kegiatan..." class="flex-1 min-w-[200px] bg-white border border-blue-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-blue-600">
+                                            <label class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer flex items-center gap-1.5 shadow-xs transition" title="Pilih folder bukti fisik dari perangkat">
+                                                <i class="fa-solid fa-folder-plus"></i>
+                                                <span>Pilih Folder</span>
+                                                <input type="file" id="id-bukti-folder-input" webkitdirectory directory multiple class="hidden" onchange="handleProgramFolderUpload(this)">
+                                            </label>
+                                            <button type="button" id="btn-open-bukti-link" onclick="openProgramEvidenceLink()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center gap-1 transition" title="Buka tautan bukti fisik di tab baru">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                <span>Buka</span>
+                                            </button>
+                                            <button type="button" id="btn-clear-bukti-link" onclick="clearProgramEvidence()" class="hidden px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-semibold transition" title="Hapus tautan/folder">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                        <div id="id-bukti-display" class="text-[11px] text-slate-700 break-all">
+                                            <span class="italic text-slate-400">Belum ada folder atau tautan bukti fisik ditautkan.</span>
+                                        </div>
                                     </div>
                                 </td>
                             </tr>
@@ -1921,6 +1987,16 @@
                             </select>
                             <div id="note-asp-${asp.num}-row-${idx + 1}" contenteditable="true" data-placeholder="Tuliskan catatan bukti faktual..." class="text-xs leading-snug"></div>
                         </td>
+                        <td>
+                            <div class="no-print flex items-center gap-1 mb-1">
+                                <input type="url" id="link-input-asp-${asp.num}-row-${idx + 1}" oninput="syncIndicatorEvidenceDisplay(${asp.num}, ${idx + 1})" placeholder="Link Drive / Bukti..." class="w-full bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[11px] focus:outline-none focus:border-blue-500">
+                                <label class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 cursor-pointer shrink-0 text-[11px]" title="Pilih Folder / File Bukti">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    <input type="file" webkitdirectory directory multiple class="hidden" onchange="handleIndicatorFolderSelect(this, ${asp.num}, ${idx + 1})">
+                                </label>
+                            </div>
+                            <div id="link-display-asp-${asp.num}-row-${idx + 1}" contenteditable="true" data-placeholder="Tautan / Folder..." class="text-[11px] text-blue-800 break-all leading-tight"></div>
+                        </td>
                     </tr>`;
                 });
 
@@ -1939,10 +2015,11 @@
                     <table class="monev-table text-xs">
                         <thead>
                             <tr>
-                                <th style="width: 6%;">No.</th>
-                                <th style="width: 44%;">Indikator yang Dinilai</th>
-                                <th style="width: 12%;">Skor (1–4)</th>
-                                <th style="width: 38%;">Catatan Bukti Faktual</th>
+                                <th style="width: 5%;">No.</th>
+                                <th style="width: 37%;">Indikator yang Dinilai</th>
+                                <th style="width: 11%;">Skor (1–4)</th>
+                                <th style="width: 29%;">Catatan Bukti Faktual</th>
+                                <th style="width: 18%;">Folder / Link Bukti</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -2009,9 +2086,170 @@
                 const rowNum = sel.getAttribute("data-row");
                 const noteEl = document.getElementById(`note-asp-${aspNum}-row-${rowNum}`);
                 if (noteEl) noteEl.innerHTML = "";
+                const linkInput = document.getElementById(`link-input-asp-${aspNum}-row-${rowNum}`);
+                const linkDisp = document.getElementById(`link-display-asp-${aspNum}-row-${rowNum}`);
+                if (linkInput) linkInput.value = "";
+                if (linkDisp) linkDisp.innerHTML = "";
             });
             recalculateScores();
             showToast(`Skor dan catatan Aspek ${aspNum} dikosongkan.`);
+        }
+
+        // =========================================================================
+        // 5B. PENGELOLAAN UNGGAH FOLDER & TAUTAN LINK BUKTI FISIK PER MENU
+        // =========================================================================
+        const EVIDENCE_STORAGE_KEY = "monev_program_evidences_v1";
+        let programEvidences = {};
+
+        function loadStoredProgramEvidences() {
+            try {
+                const raw = localStorage.getItem(EVIDENCE_STORAGE_KEY);
+                if (raw) programEvidences = JSON.parse(raw) || {};
+            } catch (e) {
+                programEvidences = {};
+            }
+        }
+
+        function persistProgramEvidences() {
+            try {
+                localStorage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(programEvidences));
+            } catch (e) {}
+            renderHomeEvidenceSummary();
+        }
+
+        function updateProgramEvidenceUI(key) {
+            const ev = programEvidences[key] || { link: "", folderName: "", fileCount: 0, fileList: [] };
+            const inputEl = document.getElementById("id-bukti-link-input");
+            const dispEl = document.getElementById("id-bukti-display");
+            const openBtn = document.getElementById("btn-open-bukti-link");
+            const clearBtn = document.getElementById("btn-clear-bukti-link");
+
+            if (inputEl) inputEl.value = ev.link || "";
+            if (openBtn) openBtn.classList.toggle("hidden", !(ev.link && ev.link.trim().startsWith("http")));
+            if (clearBtn) clearBtn.classList.toggle("hidden", !(ev.link || ev.folderName));
+
+            if (!dispEl) return;
+            const parts = [];
+            if (ev.folderName) {
+                const sampleFiles = (ev.fileList || []).slice(0, 3).join(", ");
+                const moreCount = ev.fileCount > 3 ? ` (+${ev.fileCount - 3} file lainnya)` : "";
+                parts.push(`<div><i class="fa-solid fa-folder text-amber-600 mr-1"></i><strong>Folder Terpilih:</strong> ${ev.folderName} (${ev.fileCount} file${sampleFiles ? ": " + sampleFiles + moreCount : ""})</div>`);
+            }
+            if (ev.link) {
+                parts.push(`<div><i class="fa-solid fa-link text-blue-600 mr-1"></i><strong>Tautan Bukti:</strong> <a href="${escapeAttr(ev.link)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-medium">${ev.link}</a></div>`);
+            }
+
+            dispEl.innerHTML = parts.length > 0
+                ? parts.join("")
+                : '<span class="italic text-slate-400">Belum ada folder atau tautan bukti fisik ditautkan.</span>';
+        }
+
+        function onProgramEvidenceLinkInput(val) {
+            const current = programEvidences[currentProgramKey] || { link: "", folderName: "", fileCount: 0, fileList: [] };
+            current.link = (val || "").trim();
+            programEvidences[currentProgramKey] = current;
+            persistProgramEvidences();
+            updateProgramEvidenceUI(currentProgramKey);
+        }
+
+        function handleProgramFolderUpload(input) {
+            const files = Array.from(input.files || []);
+            if (files.length === 0) return;
+            const firstPath = files[0].webkitRelativePath || files[0].name;
+            const folderName = firstPath.includes("/") ? firstPath.split("/")[0] : "Folder_Bukti_Fisik";
+            const fileNames = files.map(f => f.name);
+
+            const current = programEvidences[currentProgramKey] || { link: "", folderName: "", fileCount: 0, fileList: [] };
+            current.folderName = folderName;
+            current.fileCount = files.length;
+            current.fileList = fileNames;
+            programEvidences[currentProgramKey] = current;
+
+            persistProgramEvidences();
+            updateProgramEvidenceUI(currentProgramKey);
+            showToast(`Folder "${folderName}" (${files.length} file) berhasil ditautkan!`);
+            input.value = "";
+        }
+
+        function openProgramEvidenceLink() {
+            const ev = programEvidences[currentProgramKey];
+            if (ev && ev.link && ev.link.startsWith("http")) {
+                window.open(ev.link, "_blank", "noopener,noreferrer");
+            }
+        }
+
+        function clearProgramEvidence() {
+            delete programEvidences[currentProgramKey];
+            persistProgramEvidences();
+            updateProgramEvidenceUI(currentProgramKey);
+            showToast("Tautan / folder bukti fisik pada instrumen ini dikosongkan.");
+        }
+
+        function syncIndicatorEvidenceDisplay(aspNum, rowNum) {
+            const inp = document.getElementById(`link-input-asp-${aspNum}-row-${rowNum}`);
+            const disp = document.getElementById(`link-display-asp-${aspNum}-row-${rowNum}`);
+            if (!inp || !disp) return;
+            const val = inp.value.trim();
+            disp.textContent = val;
+        }
+
+        function handleIndicatorFolderSelect(input, aspNum, rowNum) {
+            const files = Array.from(input.files || []);
+            if (files.length === 0) return;
+            const firstPath = files[0].webkitRelativePath || files[0].name;
+            const folderName = firstPath.includes("/") ? firstPath.split("/")[0] : files[0].name;
+            const disp = document.getElementById(`link-display-asp-${aspNum}-row-${rowNum}`);
+            if (disp) {
+                const existing = disp.innerText.trim();
+                const tag = `Folder: ${folderName} (${files.length} file)`;
+                disp.textContent = existing ? `${existing} | ${tag}` : tag;
+            }
+            showToast(`Folder "${folderName}" ditautkan pada Aspek ${aspNum} No. ${rowNum}.`);
+            input.value = "";
+        }
+
+        function getProgramEvidenceSummaryText(key) {
+            const ev = programEvidences[key];
+            if (!ev) return "";
+            const arr = [];
+            if (ev.folderName) arr.push(`Folder: ${ev.folderName} (${ev.fileCount} file)`);
+            if (ev.link) arr.push(`Link: ${ev.link}`);
+            return arr.join(" | ");
+        }
+
+        function renderHomeEvidenceSummary() {
+            const tbody = document.getElementById("home-evidence-summary-tbody");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            Object.values(programsData).forEach((prog, idx) => {
+                const ev = programEvidences[prog.key];
+                const hasData = ev && (ev.link || ev.folderName);
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50";
+                let detailHtml = '<span class="italic text-slate-400">Belum ditautkan</span>';
+                if (hasData) {
+                    const items = [];
+                    if (ev.folderName) {
+                        items.push(`<span class="inline-flex items-center gap-1 text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-medium mr-1.5"><i class="fa-solid fa-folder"></i>${ev.folderName} (${ev.fileCount} file)</span>`);
+                    }
+                    if (ev.link) {
+                        items.push(`<a href="${escapeAttr(ev.link)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-medium break-all">${ev.link}</a>`);
+                    }
+                    detailHtml = items.join(" ");
+                }
+
+                tr.innerHTML = `
+                    <td class="p-2.5 text-center font-semibold text-slate-700">${idx + 1}</td>
+                    <td class="p-2.5 font-bold text-slate-900">${applyTermFilter(prog.shortName)}</td>
+                    <td class="p-2.5">${detailHtml}</td>
+                    <td class="p-2.5 text-center">
+                        <button type="button" onclick="openInstrumentFromHome('${prog.key}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 font-semibold transition">
+                            ${hasData ? "Ubah" : "+ Tautkan"}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
         }
 
         function getSelectedAspectsList() {
@@ -2148,6 +2386,7 @@
         function saveCurrentDraft() {
             const selects = {};
             const notes = {};
+            const links = {};
             document.querySelectorAll("select.score-select").forEach(sel => {
                 const a = sel.getAttribute("data-aspect");
                 const r = sel.getAttribute("data-row");
@@ -2156,13 +2395,17 @@
             document.querySelectorAll("[id^='note-asp-']").forEach(el => {
                 notes[el.id] = el.innerHTML;
             });
+            document.querySelectorAll("[id^='link-display-asp-']").forEach(el => {
+                links[el.id] = el.innerHTML;
+            });
             programDrafts[currentProgramKey] = {
                 koordinator: document.getElementById("id-koordinator")?.innerHTML || "",
                 sasaran: document.getElementById("id-sasaran")?.innerHTML || "",
                 tglPelaksanaan: document.getElementById("id-tgl-pelaksanaan")?.innerHTML || "",
                 catatanAkhir: document.getElementById("catatan-pengawas-akhir")?.innerHTML || "",
                 selects,
-                notes
+                notes,
+                links
             };
         }
 
@@ -2197,6 +2440,15 @@
                 const el = document.getElementById(id);
                 if (el && html) el.innerHTML = html;
             });
+            Object.entries(draft.links || {}).forEach(([id, html]) => {
+                const el = document.getElementById(id);
+                if (el && html) {
+                    el.innerHTML = html;
+                    const suffix = id.replace("link-display-", "");
+                    const inp = document.getElementById("link-input-" + suffix);
+                    if (inp && el.innerText.trim().startsWith("http")) inp.value = el.innerText.trim();
+                }
+            });
         }
 
         function switchProgram(key, skipSave = false) {
@@ -2220,6 +2472,7 @@
 
             renderAspectsForProgram(prog);
             restoreProgramDraft(key);
+            updateProgramEvidenceUI(key);
             renderNavigationTabs();
             updateFilenamePreview();
         }
@@ -2279,6 +2532,8 @@
             Object.values(programsData).forEach((prog, idx) => {
                 const label = applyTermFilter(prog.shortName);
                 const desc = applyTermFilter(prog.desc);
+                const ev = programEvidences[prog.key];
+                const hasEv = ev && (ev.link || ev.folderName);
                 const card = document.createElement("div");
                 card.className = `bg-white/95 backdrop-blur-xs rounded-2xl p-5 border border-slate-200/90 ${prog.accentBorder} shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col justify-between group`;
                 card.onclick = () => openInstrumentFromHome(prog.key);
@@ -2288,7 +2543,10 @@
                             <div class="w-12 h-12 rounded-2xl ${prog.badgeBg} text-white flex items-center justify-center text-lg shadow-md group-hover:scale-105 transition-transform">
                                 <i class="fa-solid ${prog.icon}"></i>
                             </div>
-                            <span class="text-[11px] font-bold ${prog.softBg} px-3 py-1 rounded-full">Instrumen 0${idx + 1}</span>
+                            <div class="flex items-center gap-1.5">
+                                ${hasEv ? '<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full" title="Bukti fisik telah ditautkan"><i class="fa-solid fa-folder-check mr-1"></i>Bukti Ada</span>' : ''}
+                                <span class="text-[11px] font-bold ${prog.softBg} px-3 py-1 rounded-full">Instrumen 0${idx + 1}</span>
+                            </div>
                         </div>
                         <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-900 transition">${label}</h3>
                         <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${desc}</p>
@@ -2302,6 +2560,7 @@
                 `;
                 grid.appendChild(card);
             });
+            renderHomeEvidenceSummary();
         }
 
         // =========================================================================
@@ -2508,12 +2767,15 @@
 
             const scores = {};
             const notes = {};
+            const indicatorLinks = {};
             [1, 2, 3, 4].forEach(a => {
                 for (let r = 1; r <= 6; r++) {
                     const sel = document.querySelector(`select.score-select[data-aspect="${a}"][data-row="${r}"]`);
                     const noteEl = document.getElementById(`note-asp-${a}-row-${r}`);
+                    const linkEl = document.getElementById(`link-display-asp-${a}-row-${r}`);
                     scores[`${a}-${r}`] = sel ? sel.value : "";
                     notes[`${a}-${r}`] = noteEl ? noteEl.innerHTML : "";
+                    indicatorLinks[`${a}-${r}`] = linkEl ? linkEl.innerHTML : "";
                 }
             });
 
@@ -2564,8 +2826,10 @@
                     tanggalMonev: document.getElementById("id-tgl-monev")?.innerText.trim() || "",
                     titiMangsa: document.getElementById("sign-titi-mangsa")?.innerText.trim() || "",
                     namaPengawas: document.getElementById("id-nama-pengawas")?.innerText.trim() || "",
-                    nipPengawas: document.getElementById("id-nip-pengawas")?.innerText.trim() || ""
+                    nipPengawas: document.getElementById("id-nip-pengawas")?.innerText.trim() || "",
+                    buktiFisikKegiatan: getProgramEvidenceSummaryText(currentProgramKey)
                 },
+                programEvidence: programEvidences[currentProgramKey] || null,
                 recap: {
                     d1: getAspSummary(1),
                     d2: getAspSummary(2),
@@ -2578,6 +2842,7 @@
                 },
                 scores,
                 notes,
+                indicatorLinks,
                 temuan: {
                     f1: document.getElementById("temuan-1-faktual")?.innerHTML || "",
                     r1: document.getElementById("temuan-1-rekom")?.innerHTML || "",
@@ -2831,6 +3096,22 @@
                     const el = document.getElementById(`note-asp-${a}-row-${r}`);
                     if (el) el.innerHTML = html || "";
                 });
+
+                Object.entries(p.indicatorLinks || {}).forEach(([k, html]) => {
+                    const [a, r] = k.split("-");
+                    const el = document.getElementById(`link-display-asp-${a}-row-${r}`);
+                    const inp = document.getElementById(`link-input-asp-${a}-row-${r}`);
+                    if (el) {
+                        el.innerHTML = html || "";
+                        if (inp && el.innerText.trim().startsWith("http")) inp.value = el.innerText.trim();
+                    }
+                });
+
+                if (p.programEvidence) {
+                    programEvidences[p.currentProgramKey || currentProgramKey] = p.programEvidence;
+                    persistProgramEvidences();
+                    updateProgramEvidenceUI(p.currentProgramKey || currentProgramKey);
+                }
 
                 if (p.temuan) {
                     setHtml("temuan-1-faktual", p.temuan.f1);
@@ -3154,7 +3435,8 @@
                     [applyTermFilter(prog.koordinatorLabel), koor],
                     [applyTermFilter(prog.sasaranLabel), sasaran],
                     ["8. Tanggal Pelaksanaan & Monev", `Pelaksanaan: ${tglPel}   |   Tanggal Monev: ${tglMonev}`],
-                    ["9. Nama & NIP Pengawas Sekolah", `${pengawas}   |   NIP. ${nipPengawas}`]
+                    ["9. Nama & NIP Pengawas Sekolah", `${pengawas}   |   NIP. ${nipPengawas}`],
+                    ["10. Folder / Link Bukti Fisik Kegiatan", getProgramEvidenceSummaryText(currentProgramKey) || "........................................................................"]
                 ];
 
                 page1Children.push(new Table({
@@ -3185,27 +3467,31 @@
                         tableHeader: true,
                         cantSplit: true,
                         children: [
-                            makeCell("No.", { width: 6, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Indikator yang Dinilai", { width: 44, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Skor (1–4/NA)", { width: 14, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
-                            makeCell("Catatan Bukti Faktual", { width: 36, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY })
+                            makeCell("No.", { width: 5, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Indikator yang Dinilai", { width: 37, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Skor (1–4/NA)", { width: 12, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Catatan Bukti Faktual", { width: 28, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY }),
+                            makeCell("Folder / Link Bukti", { width: 18, bold: true, fill: "1e3a8a", color: "ffffff", align: AlignmentType.CENTER, size: fontSize, padY })
                         ]
                     });
 
                     const bodyRows = asp.items.map((item, idx) => {
                         const sel = document.querySelector(`select.score-select[data-aspect="${aspNum}"][data-row="${idx + 1}"]`);
-                        const scoreVal = sel && sel.value ? sel.value : "1  ·  2  ·  3  ·  4";
+                        const scoreVal = sel && sel.value ? sel.value : "1 · 2 · 3 · 4";
                         const noteRaw = document.getElementById(`note-asp-${aspNum}-row-${idx + 1}`)?.innerText.trim() || "";
-                        const noteFinal = noteRaw || (blankoStyle === "dotted" ? "........................................................................" : "");
+                        const noteFinal = noteRaw || (blankoStyle === "dotted" ? "................................................" : "");
+                        const linkRaw = document.getElementById(`link-display-asp-${aspNum}-row-${idx + 1}`)?.innerText.trim() || "";
+                        const linkFinal = linkRaw || (blankoStyle === "dotted" ? "............................" : "");
 
                         return new TableRow({
                             cantSplit: true,
                             height: { value: compact ? 360 : 440, rule: HeightRule.ATLEAST },
                             children: [
-                                makeCell(String(idx + 1), { width: 6, align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
-                                makeCell(applyTermFilter(item.text), { width: 44, size: fontSize, padY }),
-                                makeCell(scoreVal, { width: 14, align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
-                                makeCell(noteFinal, { width: 36, size: fontSize, padY })
+                                makeCell(String(idx + 1), { width: 5, align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
+                                makeCell(applyTermFilter(item.text), { width: 37, size: fontSize, padY }),
+                                makeCell(scoreVal, { width: 12, align: AlignmentType.CENTER, bold: true, size: fontSize, padY }),
+                                makeCell(noteFinal, { width: 28, size: fontSize, padY }),
+                                makeCell(linkFinal, { width: 18, size: fontSize - 1, color: "1e40af", padY })
                             ]
                         });
                     });
@@ -3531,20 +3817,24 @@
                 tableHeader: true,
                 cantSplit: true,
                 children: [
-                    new TableCell({ width: { size: 7, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "No.", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
-                    new TableCell({ width: { size: 33, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Nama Instrumen Monev", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
-                    new TableCell({ width: { size: 60, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Ruang Lingkup & Acuan Regulasi", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] })
+                    new TableCell({ width: { size: 6, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "No.", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Nama Instrumen Monev", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 42, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Ruang Lingkup & Acuan Regulasi", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 24, type: WidthType.PERCENTAGE }, borders: cellBorders, shading: { fill: "1e3a8a" }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Folder / Link Bukti Fisik", bold: true, color: "ffffff", size: 19, font: "Calibri" })] })] })
                 ]
             });
 
             const rows = Object.values(programsData).map((p, idx) => new TableRow({
                 cantSplit: true,
                 children: [
-                    new TableCell({ width: { size: 7, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: String(idx + 1), bold: true, size: 19, font: "Calibri" })] })] }),
-                    new TableCell({ width: { size: 33, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [new Paragraph({ children: [new TextRun({ text: applyTermFilter(p.shortName), bold: true, size: 19, font: "Calibri" })] })] }),
-                    new TableCell({ width: { size: 60, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [
+                    new TableCell({ width: { size: 6, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: String(idx + 1), bold: true, size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [new Paragraph({ children: [new TextRun({ text: applyTermFilter(p.shortName), bold: true, size: 19, font: "Calibri" })] })] }),
+                    new TableCell({ width: { size: 42, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [
                         new Paragraph({ children: [new TextRun({ text: applyTermFilter(p.desc), size: 18, font: "Calibri" })] }),
                         new Paragraph({ children: [new TextRun({ text: p.reg, italics: true, size: 16, color: "475569", font: "Calibri" })] })
+                    ] }),
+                    new TableCell({ width: { size: 24, type: WidthType.PERCENTAGE }, borders: cellBorders, children: [
+                        new Paragraph({ children: [new TextRun({ text: getProgramEvidenceSummaryText(p.key) || "-", size: 17, color: "1e40af", font: "Calibri" })] })
                     ] })
                 ]
             }));
@@ -3613,6 +3903,7 @@
                     if (warn) warn.classList.remove("hidden");
                 }
 
+                loadStoredProgramEvidences();
                 initRtlRows(3);
                 renderHomeCards();
                 renderNavigationTabs();
